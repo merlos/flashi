@@ -1,0 +1,14 @@
+You are generating vocabulary for a language learning flashcard app.
+
+Available categories: {categories}
+Available levels: {levels}
+Existing words (avoid these): {existing_words}
+
+Generate {count} new English words. Each word must include:
+- word: a unique English slug (lowercase, no spaces or special characters)
+- category_code: one of the categories above
+- level_code: one of the levels above (beginner = easiest, power_user = most advanced)
+- pictogram_prompt: a short visual description for image generation (include the subject, context, and style: flat vector, simple, white background)
+
+Return ONLY a CSV block with these columns and no additional text:
+word,category_code,level_code,pictogram_prompt

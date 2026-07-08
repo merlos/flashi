@@ -1,0 +1,59 @@
+import os
+from pathlib import Path
+
+import yaml
+
+from flashi.core.models import Config, ModelConfig, PicturesConfig
+
+DEFAULT_CONFIG = {
+    "text": {
+        "model": "qwen3.6:35b",
+        "base_url": "http://localhost:11434",
+        "api_key": None,
+    },
+    "pictures": {
+        "model": "sdnext",
+        "base_url": "http://localhost:7860",
+        "api_key": None,
+        "base_prompt": "A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
+    },
+    "audio": {
+        "model": "tts-1",
+        "base_url": "https://api.openai.com/v1",
+        "api_key": None,
+    },
+}
+
+
+def load_config(project_dir: str) -> Config:
+    path = os.path.join(project_dir, "config.yaml")
+    if not os.path.exists(path):
+        return Config.from_dict(DEFAULT_CONFIG)
+    with open(path) as f:
+        raw = yaml.safe_load(f) or {}
+    merged = DEFAULT_CONFIG.copy()
+    for key in ("text", "pictures", "audio"):
+        if key in raw:
+            merged[key].update(raw[key])
+    return Config.from_dict(merged)
+
+
+def write_config(project_dir: str, config: Config):
+    path = os.path.join(project_dir, "config.yaml")
+    with open(path, "w") as f:
+        yaml.dump(_config_to_dict(config), f, default_flow_style=False)
+
+
+def _config_to_dict(config: Config) -> dict:
+    d = {}
+    for section in ("text", "pictures", "audio"):
+        cfg = getattr(config, section)
+        d[section] = {
+            "model": cfg.model,
+            "base_url": cfg.base_url,
+        }
+        if cfg.api_key:
+            d[section]["api_key"] = cfg.api_key
+        if isinstance(cfg, PicturesConfig) and cfg.base_prompt:
+            d[section]["base_prompt"] = cfg.base_prompt
+    return d

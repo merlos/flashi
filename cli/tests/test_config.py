@@ -1,0 +1,50 @@
+import os
+import tempfile
+
+import yaml
+
+from flashi.core.config import load_config, write_config, DEFAULT_CONFIG
+from flashi.core.models import Config, ModelConfig, PicturesConfig
+
+
+class TestLoadConfig:
+    def test_no_config_file_returns_defaults(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cfg = load_config(tmpdir)
+            assert cfg.text.model == DEFAULT_CONFIG["text"]["model"]
+            assert cfg.pictures.base_prompt == DEFAULT_CONFIG["pictures"]["base_prompt"]
+            assert cfg.audio.model == DEFAULT_CONFIG["audio"]["model"]
+
+    def test_loads_and_merges(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            custom = {"text": {"model": "custom-model", "base_url": "http://custom"}}
+            with open(os.path.join(tmpdir, "config.yaml"), "w") as f:
+                yaml.dump(custom, f)
+            cfg = load_config(tmpdir)
+            assert cfg.text.model == "custom-model"
+            assert cfg.text.base_url == "http://custom"
+            # Unset fields fall back to defaults
+            assert cfg.pictures.base_prompt == DEFAULT_CONFIG["pictures"]["base_prompt"]
+
+    def test_empty_config_file_returns_defaults(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with open(os.path.join(tmpdir, "config.yaml"), "w") as f:
+                yaml.dump({}, f)
+            cfg = load_config(tmpdir)
+            assert cfg.text.model == DEFAULT_CONFIG["text"]["model"]
+
+
+class TestWriteConfig:
+    def test_writes_and_reads_back(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cfg = Config(
+                text=ModelConfig(model="m1", base_url="http://m1", api_key="key1"),
+                pictures=PicturesConfig(model="m2", base_url="http://m2", base_prompt="bp: "),
+                audio=ModelConfig(model="m3", base_url="http://m3"),
+            )
+            write_config(tmpdir, cfg)
+            loaded = load_config(tmpdir)
+            assert loaded.text.model == "m1"
+            assert loaded.text.api_key == "key1"
+            assert loaded.pictures.base_prompt == "bp: "
+            assert loaded.audio.model == "m3"

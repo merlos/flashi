@@ -1,0 +1,16 @@
+Translate the following English word into {target_language} ({target_lang_code}).
+
+Word: {word}
+Category: {category_code}
+Level: {level_code}
+Pictogram: {pictogram_prompt}
+
+Return a JSON object with these exact fields:
+- translation: the translated word in {target_language}
+- translation_with_article: the translated word preceded by its definite article in {target_language}
+- genre: the grammatical gender in {target_language} (one of: masculine, feminine, neuter, common)
+
+Example for Spanish:
+{{"translation": "coche", "translation_with_article": "el coche", "genre": "masculine"}}
+
+Return ONLY the JSON object, no additional text.

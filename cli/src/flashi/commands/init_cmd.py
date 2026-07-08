@@ -1,0 +1,41 @@
+import os
+import shutil
+
+import click
+
+from flashi.core.config import Config, ModelConfig, PicturesConfig, write_config
+from flashi.core.template_loader import TEMPLATES_DIR
+
+
+def run_init(project_dir: str):
+    if os.path.exists(project_dir):
+        click.echo(f"Error: folder '{project_dir}' already exists", err=True)
+        raise click.Abort()
+
+    dist_dir = os.path.join(project_dir, "dist")
+    os.makedirs(dist_dir)
+
+    # Copy CSV templates to dist/
+    for name in ("langs.csv", "categories.csv", "levels.csv"):
+        src = os.path.join(TEMPLATES_DIR, name)
+        dst = os.path.join(dist_dir, name)
+        shutil.copy2(src, dst)
+
+    # Copy words.csv to project root
+    src = os.path.join(TEMPLATES_DIR, "words.csv")
+    dst = os.path.join(project_dir, "words.csv")
+    shutil.copy2(src, dst)
+
+    # Write default config.yaml
+    config = Config(
+        text=ModelConfig(model="qwen3.6:35b", base_url="http://localhost:11434"),
+        pictures=PicturesConfig(
+            model="sdnext",
+            base_url="http://localhost:7860",
+            base_prompt="A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
+        ),
+        audio=ModelConfig(model="tts-1", base_url="https://api.openai.com/v1"),
+    )
+    write_config(project_dir, config)
+
+    click.echo(f"Initialized flashi project in {project_dir}")
