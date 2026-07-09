@@ -8,11 +8,18 @@ from flashi.commands.paint import run_paint
 from flashi.commands.speak import run_speak
 from flashi.commands.update import run_update
 from flashi.commands.serve import run_serve
+from flashi.core.console import info
+from flashi.core.logger import set_verbose
 
 
-@click.group()
-def cli():
+@click.group(invoke_without_command=True)
+@click.option("--verbose", "-v", is_flag=True, help="Enable verbose debug logging.")
+@click.pass_context
+def cli(ctx, verbose):
     """flashi - Gamified flashcard app for language learning."""
+    set_verbose(verbose)
+    if ctx.invoked_subcommand is None:
+        info(cli.get_help(ctx))
 
 
 @cli.command()

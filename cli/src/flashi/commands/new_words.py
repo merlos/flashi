@@ -1,11 +1,11 @@
 import os
 import re
 
-import click
-
 from flashi.core.config import load_config
+from flashi.core.console import error, fatal, info, success
 from flashi.core.csv_utils import read_csv, append_csv, deduplicate_words
 from flashi.core.llm_client import complete_text
+from flashi.core.logger import log
 from flashi.core.models import Config
 from flashi.core.template_loader import load_prompt_template
 
@@ -18,8 +18,12 @@ def run_new_words(count: int):
     levels_path = os.path.join(project_dir, "dist", "levels.csv")
 
     existing_words = read_csv(words_path)
+    log(f"Loaded {len(existing_words)} existing words")
+
     categories = [r["code"] for r in read_csv(categories_path)]
     levels = [r["code"] for r in read_csv(levels_path)]
+    log(f"Categories: {categories}")
+    log(f"Levels: {levels}")
 
     existing_slugs = ", ".join(w["word"] for w in existing_words) if existing_words else "none"
     existing_slugs = existing_slugs[:2000]  # avoid huge prompts
@@ -30,14 +34,16 @@ def run_new_words(count: int):
         existing_words=existing_slugs or "none",
         count=count,
     )
+    log(f"Prompt template loaded, requesting {count} words")
 
-    click.echo(f"Generating {count} new words...")
+    info(f"Generating {count} new words...")
     result = complete_text(prompt, config.text)
+    log(f"LLM response length: {len(result)} chars")
 
     parsed = _parse_csv_from_text(result)
+    log(f"Parsed {len(parsed)} rows from LLM response")
     if not parsed:
-        click.echo("Error: LLM returned no parseable words", err=True)
-        raise click.Abort()
+        fatal("Error: LLM returned no parseable words")
 
     # Validate each row has required fields
     valid = []
@@ -60,15 +66,15 @@ def run_new_words(count: int):
     new_unique = deduped[len(existing_words):]
 
     if not new_unique:
-        click.echo("No new unique words generated (all were duplicates).")
+        info("No new unique words generated (all were duplicates).")
         return
 
     append_csv(words_path, new_unique)
-    click.echo(f"Added {len(new_unique)} new words to words.csv")
+    success(f"Added {len(new_unique)} new words to words.csv")
 
     duplicates_skipped = len(valid) - len(new_unique)
     if duplicates_skipped:
-        click.echo(f"  ({duplicates_skipped} duplicates skipped)")
+        info(f"  ({duplicates_skipped} duplicates skipped)")
 
 
 def _parse_csv_from_text(text: str) -> list[dict]:

@@ -1,33 +1,32 @@
 import os
 import shutil
 
-import click
-
 from flashi.core.config import Config, ModelConfig, PicturesConfig, write_config
+from flashi.core.console import fatal, success
+from flashi.core.logger import log
 from flashi.core.models import AudioConfig
 from flashi.core.template_loader import TEMPLATES_DIR
 
 
 def run_init(project_dir: str):
     if os.path.exists(project_dir):
-        click.echo(f"Error: folder '{project_dir}' already exists", err=True)
-        raise click.Abort()
+        fatal(f"Error: folder '{project_dir}' already exists")
 
     dist_dir = os.path.join(project_dir, "dist")
     os.makedirs(dist_dir)
+    log(f"Created dist directory: {dist_dir}")
 
-    # Copy CSV templates to dist/
     for name in ("langs.csv", "categories.csv", "levels.csv"):
         src = os.path.join(TEMPLATES_DIR, name)
         dst = os.path.join(dist_dir, name)
         shutil.copy2(src, dst)
+        log(f"Copied template: {name}")
 
-    # Copy words.csv to project root
     src = os.path.join(TEMPLATES_DIR, "words.csv")
     dst = os.path.join(project_dir, "words.csv")
     shutil.copy2(src, dst)
+    log("Copied words.csv template")
 
-    # Write default config.yaml
     config = Config(
         text=ModelConfig(model="qwen3.6:35b", base_url="http://localhost:11434"),
         pictures=PicturesConfig(
@@ -38,5 +37,6 @@ def run_init(project_dir: str):
         audio=AudioConfig(model="tts-1", base_url="https://api.openai.com/v1", voice="alloy"),
     )
     write_config(project_dir, config)
+    log("Wrote default config.yaml")
 
-    click.echo(f"Initialized flashi project in {project_dir}")
+    success(f"Initialized flashi project in {project_dir}")
