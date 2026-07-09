@@ -1,5 +1,6 @@
 import base64
 import json
+import time
 import urllib.request
 from typing import Optional
 
@@ -23,10 +24,17 @@ def complete_text(
         kwargs["api_key"] = model_config.api_key
     if response_format:
         kwargs["response_format"] = response_format
+    t0 = time.monotonic()
     resp = completion(**kwargs)
+    elapsed = time.monotonic() - t0
     raw_content = resp.choices[0].message.content
     if not raw_content:
         log(f"LLM returned empty content. Full response:\n{resp}")
+    usage = getattr(resp, "usage", None)
+    tok_in = int(getattr(usage, "prompt_tokens", 0) or 0)
+    tok_out = int(getattr(usage, "completion_tokens", 0) or 0)
+    if raw_content:
+        log(f"  tok_in={tok_in} tok_out={tok_out} time={elapsed:.1f}s")
     return raw_content or ""
 
 
