@@ -57,10 +57,9 @@ def run_translate(force: bool, lang: str | None):
 
         info(f"[{lang_id}] Translating {len(to_translate)} words to {lang_name}...")
         times = deque(maxlen=50)
-        total_start = time.monotonic()
-        translations = []
+        saved = 0
         for i, w in enumerate(to_translate):
-            log(f"  Translating '{w['word']}' ({i+1}/{len(to_translate)})")
+            info(f"  Translating '{w['word']}' ({i+1}/{len(to_translate)})")
             prompt = load_prompt_template("translate.txt").format(
                 target_language=lang_name,
                 target_lang_code=lang_id,
@@ -81,23 +80,25 @@ def run_translate(force: bool, lang: str | None):
                 warning(f"Warning: could not parse translation for '{w['word']}', skipping")
                 continue
 
-            times.append(elapsed)
-            if times:
-                avg = sum(times) / len(times)
-                remaining = avg * (len(to_translate) - i - 1)
-                log(f"  avg={avg:.1f}s/word  remaining={_format_eta(remaining)}")
-
-            translations.append({
+            entry = {
                 "word": w["word"],
                 "category_code": w["category_code"],
                 "level_code": w["level_code"],
                 "genre": data.get("genre", ""),
                 "translation": data.get("translation", ""),
                 "translation_with_article": data.get("translation_with_article", ""),
-            })
+            }
+            append_jsonl(out_path, [entry])
+            saved += 1
 
-        append_jsonl(out_path, translations)
-        success(f"[{lang_id}] Added {len(translations)} translations to {out_path}")
+            times.append(elapsed)
+            if times:
+                avg = sum(times) / len(times)
+                remaining = avg * (len(to_translate) - i - 1)
+                log(f"  avg={avg:.1f}s/word  remaining={_format_eta(remaining)}")
+
+        if saved:
+            success(f"[{lang_id}] Saved {saved} translations to {out_path}")
 
 
 def _extract_json(text: str) -> str:

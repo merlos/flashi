@@ -164,11 +164,7 @@ class TestTranslateJsonParseFailure:
             os.chdir(old_cwd)
 
         out_path = os.path.join(tmp_project, "dist", "es", "dictionary.jsonl")
-        assert os.path.exists(out_path)
-        with open(out_path) as f:
-            content = f.read()
-        # Should have written nothing (JSON parse failed -> skipped)
-        assert content == ""
+        assert not os.path.exists(out_path)
 
 
 # --- cli.py command handlers (full invocation) ---
