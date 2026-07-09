@@ -16,6 +16,7 @@ DEFAULT_CONFIG = {
         "base_url": "http://localhost:7860",
         "api_key": None,
         "base_prompt": "A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
+        "provider": "openai",
     },
     "audio": {
         "model": "tts-1",
@@ -55,6 +56,8 @@ def _config_to_dict(config: Config) -> dict:
         }
         if cfg.api_key:
             d[section]["api_key"] = cfg.api_key
+        if cfg.provider:
+            d[section]["provider"] = cfg.provider
         if isinstance(cfg, PicturesConfig) and cfg.base_prompt:
             d[section]["base_prompt"] = cfg.base_prompt
         if isinstance(cfg, AudioConfig) and cfg.voice:

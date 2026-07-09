@@ -17,10 +17,10 @@ def run_doctor():
         raise click.Abort()
 
     config = load_config(project_dir)
-    log(f"Config loaded: text={config.text.model}, pictures={config.pictures.model}, audio={config.audio.model}")
+    log(f"Config loaded: text={config.text.full_model()}, pictures={config.pictures.full_model()}, audio={config.audio.full_model()}")
     all_ok = True
 
-    inline(f"Testing text ({config.text.model} @ {config.text.base_url})... ")
+    inline(f"Testing text ({config.text.full_model()} @ {config.text.base_url})... ")
     try:
         result = complete_text("Say exactly: OK", config.text)
         log(f"Text LLM response: {result[:100]}")
@@ -35,7 +35,7 @@ def run_doctor():
         error(f"       {e}")
         all_ok = False
 
-    inline(f"Testing pictures ({config.pictures.model} @ {config.pictures.base_url})... ")
+    inline(f"Testing pictures ({config.pictures.full_model()} @ {config.pictures.base_url})... ")
     try:
         image_data = generate_image("A red circle on white background", config.pictures)
         log(f"Image data size: {len(image_data)} bytes")
@@ -50,7 +50,7 @@ def run_doctor():
         error(f"       {e}")
         all_ok = False
 
-    inline(f"Testing audio ({config.audio.model} @ {config.audio.base_url})... ")
+    inline(f"Testing audio ({config.audio.full_model()} @ {config.audio.base_url})... ")
     try:
         audio_data = generate_speech("Hello", config.audio)
         log(f"Audio data size: {len(audio_data)} bytes")

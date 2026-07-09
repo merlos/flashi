@@ -14,7 +14,7 @@ def complete_text(
     response_format: Optional[dict] = None,
 ) -> str:
     kwargs = {
-        "model": model_config.model,
+        "model": model_config.full_model(),
         "messages": [{"role": "user", "content": prompt}],
         "api_base": model_config.base_url,
     }
@@ -28,7 +28,7 @@ def complete_text(
 
 def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
     kwargs = {
-        "model": model_config.model,
+        "model": model_config.full_model(),
         "prompt": prompt,
         "api_base": model_config.base_url,
     }

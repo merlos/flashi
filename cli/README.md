@@ -40,6 +40,16 @@ flashi update
 flashi serve
 ```
 
+## Global Options
+
+All commands support `--verbose` / `-v` for debug logging:
+
+```bash
+flashi --verbose doctor
+flashi translate --verbose
+flashi -v new 10
+```
+
 ## Commands
 
 ### `flashi init <folder>`
@@ -141,11 +151,12 @@ flashi update --lang es
 
 Tests LLM connectivity and configuration.
 
-Loads `config.yaml`, then makes a simple request to each configured LLM endpoint (text, pictures, audio) to verify they are reachable and responding correctly.
+Loads `config.yaml`, then makes a simple request to each configured LLM endpoint (text, pictures, audio) to verify they are reachable and responding correctly. Displays the provider/model and base URL for each service.
 
 **Examples:**
 ```bash
 flashi doctor
+flashi doctor --verbose   # Show debug logs
 ```
 
 ### `flashi serve`
@@ -174,14 +185,16 @@ pictures:
   base_url: http://localhost:7860
   api_key: null
   base_prompt: "A simple flat vector illustration suitable for a flashcard app, white background, no text: "
+  provider: openai
 
 audio:
   model: tts-1
   base_url: https://api.openai.com/v1
   api_key: null
+  voice: alloy
 ```
 
-Each section configures an OpenAI-compatible API endpoint. Set `api_key` if required by your provider.
+Each section configures an OpenAI-compatible API endpoint. The `provider` field (used by pictures) tells litellm which provider API format to use for image generation. Set `api_key` if required by your provider.
 
 ## File Formats
 

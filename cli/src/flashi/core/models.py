@@ -79,6 +79,7 @@ class ModelConfig:
     model: str
     base_url: str
     api_key: Optional[str] = None
+    provider: Optional[str] = None
 
     @classmethod
     def from_dict(cls, d: dict) -> "ModelConfig":
@@ -86,7 +87,13 @@ class ModelConfig:
             model=d.get("model", ""),
             base_url=d.get("base_url", ""),
             api_key=d.get("api_key"),
+            provider=d.get("provider"),
         )
+
+    def full_model(self) -> str:
+        if self.provider:
+            return f"{self.provider}/{self.model}"
+        return self.model
 
 
 @dataclass
@@ -99,6 +106,7 @@ class PicturesConfig(ModelConfig):
             model=d.get("model", ""),
             base_url=d.get("base_url", ""),
             api_key=d.get("api_key"),
+            provider=d.get("provider"),
             base_prompt=d.get("base_prompt", ""),
         )
 
@@ -113,6 +121,7 @@ class AudioConfig(ModelConfig):
             model=d.get("model", ""),
             base_url=d.get("base_url", ""),
             api_key=d.get("api_key"),
+            provider=d.get("provider"),
             voice=d.get("voice", "alloy"),
         )
 

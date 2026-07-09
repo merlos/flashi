@@ -33,6 +33,7 @@ def run_init(project_dir: str):
             model="sdnext",
             base_url="http://localhost:7860",
             base_prompt="A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
+            provider="openai",
         ),
         audio=AudioConfig(model="tts-1", base_url="https://api.openai.com/v1", voice="alloy"),
     )
