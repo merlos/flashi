@@ -47,7 +47,7 @@ def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
 
 
 def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
-    if model_config.provider == "sdnext":
+    if model_config.provider == "sdnext" or model_config.model == "sdnext":
         return _generate_sdnext_image(prompt, model_config)
     kwargs = {
         "model": model_config.full_model(),
