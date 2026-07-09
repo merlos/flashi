@@ -57,7 +57,7 @@ def run_translate(force: bool, lang: str | None):
                 level_code=w["level_code"],
                 pictogram_prompt=w.get("pictogram_prompt", ""),
             )
-            result = complete_text(prompt, config.text, response_format={"type": "json_object"})
+            result = complete_text(prompt, config.text)
             try:
                 data = json.loads(_extract_json(result))
             except json.JSONDecodeError:
