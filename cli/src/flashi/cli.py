@@ -1,3 +1,5 @@
+import functools
+
 import click
 
 from flashi.commands.doctor_cmd import run_doctor
@@ -12,6 +14,16 @@ from flashi.core.console import info
 from flashi.core.logger import set_verbose
 
 
+def with_verbose(f):
+    @click.option("--verbose", "-v", is_flag=True, help="Enable verbose debug logging.")
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        verbose = kwargs.pop("verbose", False)
+        set_verbose(verbose)
+        return f(*args, **kwargs)
+    return wrapper
+
+
 @click.group(invoke_without_command=True)
 @click.option("--verbose", "-v", is_flag=True, help="Enable verbose debug logging.")
 @click.pass_context
@@ -24,6 +36,7 @@ def cli(ctx, verbose):
 
 @cli.command()
 @click.argument("folder", type=str)
+@with_verbose
 def init(folder):
     """Initialize a new flashi project in FOLDER.
 
@@ -40,6 +53,7 @@ def init(folder):
 
 @cli.command(name="new")
 @click.argument("words", type=int)
+@with_verbose
 def new_words(words):
     """Generate WORDS new vocabulary entries using AI.
 
@@ -58,6 +72,7 @@ def new_words(words):
 @cli.command()
 @click.option("--force", is_flag=True, help="Regenerate all translations, ignoring existing ones.")
 @click.option("--lang", type=str, default=None, help="Only translate for this language (e.g. 'es', 'fr').")
+@with_verbose
 def translate(force, lang):
     """Translate words into target languages.
 
@@ -77,6 +92,7 @@ def translate(force, lang):
 
 @cli.command()
 @click.option("--force", is_flag=True, help="Regenerate all images.")
+@with_verbose
 def paint(force):
     """Generate pictogram images for words.
 
@@ -96,6 +112,7 @@ def paint(force):
 @cli.command()
 @click.option("--force", is_flag=True, help="Regenerate all audio files.")
 @click.option("--lang", type=str, default=None, help="Only generate audio for this language.")
+@with_verbose
 def speak(force, lang):
     """Generate audio pronunciations for translated words.
 
@@ -116,6 +133,7 @@ def speak(force, lang):
 @cli.command()
 @click.option("--force", is_flag=True, help="Regenerate all content.")
 @click.option("--lang", type=str, default=None, help="Only update this language.")
+@with_verbose
 def update(force, lang):
     """Run translate, speak and paint in sequence.
 
@@ -133,6 +151,7 @@ def update(force, lang):
 
 
 @cli.command()
+@with_verbose
 def doctor():
     """Check LLM configuration and connectivity.
 
@@ -149,6 +168,7 @@ def doctor():
 
 
 @cli.command()
+@with_verbose
 def serve():
     """Start a local HTTP server for the dist/ folder.
 
