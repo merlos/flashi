@@ -24,10 +24,10 @@ def complete_text(
     if response_format:
         kwargs["response_format"] = response_format
     resp = completion(**kwargs)
-    content = resp.choices[0].message.content
-    if content is None:
+    raw_content = resp.choices[0].message.content
+    if not raw_content:
         log(f"LLM returned empty content. Full response:\n{resp}")
-    return content or ""
+    return raw_content or ""
 
 
 def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
