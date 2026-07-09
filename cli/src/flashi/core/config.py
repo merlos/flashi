@@ -19,10 +19,10 @@ DEFAULT_CONFIG = {
         "provider": "sdnext",
     },
     "audio": {
-        "model": "tts-1",
-        "base_url": "https://api.openai.com/v1",
+        "model": "kokoro",
+        "base_url": "http://localhost:8880/v1",
         "api_key": None,
-        "voice": "alloy",
+        "voice": "af_bella",
     },
 }
 
