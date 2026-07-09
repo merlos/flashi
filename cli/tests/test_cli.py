@@ -9,7 +9,7 @@ class TestCli:
         result = runner.invoke(cli, ["--help"])
         assert result.exit_code == 0
         assert "flashi" in result.output
-        for cmd in ["init", "new", "translate", "paint", "speak", "update", "serve"]:
+        for cmd in ["init", "new", "translate", "paint", "speak", "update", "serve", "doctor"]:
             assert cmd in result.output
 
     def test_init_help(self):
@@ -55,3 +55,9 @@ class TestCli:
         result = runner.invoke(cli, ["serve", "--help"])
         assert result.exit_code == 0
         assert "HTTP" in result.output or "serve" in result.output
+
+    def test_doctor_help(self):
+        runner = CliRunner()
+        result = runner.invoke(cli, ["doctor", "--help"])
+        assert result.exit_code == 0
+        assert "LLM" in result.output or "doctor" in result.output

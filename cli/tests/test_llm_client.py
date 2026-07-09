@@ -1,12 +1,14 @@
+import json
 from unittest.mock import patch, MagicMock
 
 import pytest
 
 from flashi.core.llm_client import complete_text, generate_image, generate_speech
-from flashi.core.models import ModelConfig
+from flashi.core.models import AudioConfig, ModelConfig
 
 
 MODEL_CONFIG = ModelConfig(model="test-model", base_url="http://test:11434")
+AUDIO_CONFIG = AudioConfig(model="test-model", base_url="http://test:11434")
 
 
 class TestCompleteText:
@@ -89,7 +91,7 @@ class TestGenerateSpeech:
         mock_response.read.return_value = b"audio_data"
         mock_urlopen.return_value.__enter__.return_value = mock_response
 
-        result = generate_speech("hello", MODEL_CONFIG)
+        result = generate_speech("hello", AUDIO_CONFIG)
         assert result == b"audio_data"
 
     @patch("flashi.core.llm_client.urllib.request.urlopen")
@@ -98,10 +100,23 @@ class TestGenerateSpeech:
         mock_response = MagicMock()
         mock_response.read.return_value = b"audio"
         mock_urlopen.return_value.__enter__.return_value = mock_response
-        cfg = ModelConfig(model="tts-1", base_url="http://test", api_key="key123")
+        cfg = AudioConfig(model="tts-1", base_url="http://test", api_key="key123")
 
         generate_speech("hello", cfg)
 
         call_args = mock_request.call_args
         headers = call_args[1]["headers"]
         assert headers["Authorization"] == "Bearer key123"
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    @patch("flashi.core.llm_client.urllib.request.Request")
+    def test_uses_voice_from_config(self, mock_request, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = b"audio"
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+        cfg = AudioConfig(model="tts-1", base_url="http://test", voice="af_bella")
+
+        generate_speech("hello", cfg)
+
+        call_body = json.loads(mock_request.call_args[1]["data"])
+        assert call_body["voice"] == "af_bella"

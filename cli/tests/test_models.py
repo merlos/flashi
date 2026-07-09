@@ -1,5 +1,5 @@
 from flashi.core.models import (
-    Lang, Category, Level, Word, Translation, ModelConfig, PicturesConfig, Config,
+    AudioConfig, Lang, Category, Level, Word, Translation, ModelConfig, PicturesConfig, Config,
 )
 
 
@@ -91,19 +91,33 @@ class TestPicturesConfig:
         assert pc.base_prompt == ""
 
 
+class TestAudioConfig:
+    def test_from_dict(self):
+        ac = AudioConfig.from_dict({
+            "model": "tts-1", "base_url": "http://test", "voice": "af_bella",
+        })
+        assert ac.voice == "af_bella"
+
+    def test_default_voice(self):
+        ac = AudioConfig.from_dict({"model": "tts-1", "base_url": "http://test"})
+        assert ac.voice == "alloy"
+
+
 class TestConfig:
     def test_from_dict_full(self):
         cfg = Config.from_dict({
             "text": {"model": "t1", "base_url": "http://t1"},
             "pictures": {"model": "p1", "base_url": "http://p1", "base_prompt": "bp: "},
-            "audio": {"model": "a1", "base_url": "http://a1"},
+            "audio": {"model": "a1", "base_url": "http://a1", "voice": "custom"},
         })
         assert cfg.text.model == "t1"
         assert cfg.pictures.base_prompt == "bp: "
         assert cfg.audio.model == "a1"
+        assert cfg.audio.voice == "custom"
 
     def test_from_dict_empty(self):
         cfg = Config.from_dict({})
         assert cfg.text.model == ""
         assert cfg.pictures.base_prompt == ""
-        assert cfg.audio.model == ""
+        assert isinstance(cfg.audio, AudioConfig)
+        assert cfg.audio.voice == "alloy"

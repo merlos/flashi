@@ -104,15 +104,29 @@ class PicturesConfig(ModelConfig):
 
 
 @dataclass
+class AudioConfig(ModelConfig):
+    voice: str = "alloy"
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "AudioConfig":
+        return cls(
+            model=d.get("model", ""),
+            base_url=d.get("base_url", ""),
+            api_key=d.get("api_key"),
+            voice=d.get("voice", "alloy"),
+        )
+
+
+@dataclass
 class Config:
     text: ModelConfig = field(default_factory=lambda: ModelConfig(model="", base_url=""))
     pictures: PicturesConfig = field(default_factory=lambda: PicturesConfig(model="", base_url=""))
-    audio: ModelConfig = field(default_factory=lambda: ModelConfig(model="", base_url=""))
+    audio: AudioConfig = field(default_factory=lambda: AudioConfig(model="", base_url=""))
 
     @classmethod
     def from_dict(cls, d: dict) -> "Config":
         return cls(
             text=ModelConfig.from_dict(d.get("text", {})),
             pictures=PicturesConfig.from_dict(d.get("pictures", {})),
-            audio=ModelConfig.from_dict(d.get("audio", {})),
+            audio=AudioConfig.from_dict(d.get("audio", {})),
         )

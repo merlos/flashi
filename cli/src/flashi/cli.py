@@ -1,5 +1,6 @@
 import click
 
+from flashi.commands.doctor_cmd import run_doctor
 from flashi.commands.init_cmd import run_init
 from flashi.commands.new_words import run_new_words
 from flashi.commands.translate import run_translate
@@ -122,6 +123,22 @@ def update(force, lang):
         flashi update --lang es
     """
     run_update(force, lang)
+
+
+@cli.command()
+def doctor():
+    """Check LLM configuration and connectivity.
+
+    Tests each configured LLM endpoint (text, pictures, audio)
+    by making a simple request and validating the response.
+
+    Useful for debugging connection issues with your LLM providers.
+
+    Examples:
+
+        flashi doctor
+    """
+    run_doctor()
 
 
 @cli.command()

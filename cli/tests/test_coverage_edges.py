@@ -219,6 +219,15 @@ class TestCliHandlerCoverage:
         assert result.exit_code == 0
         mock_run.assert_called_once()
 
+    @patch("flashi.cli.run_doctor")
+    def test_doctor_command(self, mock_run):
+        from click.testing import CliRunner
+        from flashi.cli import cli
+        runner = CliRunner()
+        result = runner.invoke(cli, ["doctor"])
+        assert result.exit_code == 0
+        mock_run.assert_called_once()
+
 
 def read_csv_for_test(path):
     import csv

@@ -19,7 +19,7 @@ def tmp_project():
                 "base_url": "http://test:7860",
                 "base_prompt": "test base prompt: ",
             },
-            "audio": {"model": "tts-1", "base_url": "http://test:8000"},
+            "audio": {"model": "tts-1", "base_url": "http://test:8000", "voice": "alloy"},
         }
         with open(os.path.join(tmpdir, "config.yaml"), "w") as f:
             yaml.dump(config, f)

@@ -5,7 +5,7 @@ from typing import Optional
 
 from litellm import completion, image_generation
 
-from flashi.core.models import ModelConfig
+from flashi.core.models import AudioConfig, ModelConfig
 
 
 def complete_text(
@@ -41,14 +41,14 @@ def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
     raise ValueError("No image data returned")
 
 
-def generate_speech(text: str, model_config: ModelConfig) -> bytes:
+def generate_speech(text: str, model_config: AudioConfig) -> bytes:
     headers = {"Content-Type": "application/json"}
     if model_config.api_key:
         headers["Authorization"] = f"Bearer {model_config.api_key}"
     body = json.dumps({
         "model": model_config.model,
         "input": text,
-        "voice": "alloy",
+        "voice": model_config.voice or "alloy",
         "response_format": "mp3",
     }).encode()
     req = urllib.request.Request(

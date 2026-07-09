@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from flashi.core.models import Config, ModelConfig, PicturesConfig
+from flashi.core.models import AudioConfig, Config, ModelConfig, PicturesConfig
 
 DEFAULT_CONFIG = {
     "text": {
@@ -21,6 +21,7 @@ DEFAULT_CONFIG = {
         "model": "tts-1",
         "base_url": "https://api.openai.com/v1",
         "api_key": None,
+        "voice": "alloy",
     },
 }
 
@@ -56,4 +57,6 @@ def _config_to_dict(config: Config) -> dict:
             d[section]["api_key"] = cfg.api_key
         if isinstance(cfg, PicturesConfig) and cfg.base_prompt:
             d[section]["base_prompt"] = cfg.base_prompt
+        if isinstance(cfg, AudioConfig) and cfg.voice:
+            d[section]["voice"] = cfg.voice
     return d

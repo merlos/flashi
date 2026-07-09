@@ -137,6 +137,17 @@ flashi update --force
 flashi update --lang es
 ```
 
+### `flashi doctor`
+
+Tests LLM connectivity and configuration.
+
+Loads `config.yaml`, then makes a simple request to each configured LLM endpoint (text, pictures, audio) to verify they are reachable and responding correctly.
+
+**Examples:**
+```bash
+flashi doctor
+```
+
 ### `flashi serve`
 
 Starts a local HTTP server serving the `dist/` directory.

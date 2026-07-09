@@ -4,7 +4,7 @@ import tempfile
 import yaml
 
 from flashi.core.config import load_config, write_config, DEFAULT_CONFIG
-from flashi.core.models import Config, ModelConfig, PicturesConfig
+from flashi.core.models import AudioConfig, Config, ModelConfig, PicturesConfig
 
 
 class TestLoadConfig:
@@ -14,6 +14,7 @@ class TestLoadConfig:
             assert cfg.text.model == DEFAULT_CONFIG["text"]["model"]
             assert cfg.pictures.base_prompt == DEFAULT_CONFIG["pictures"]["base_prompt"]
             assert cfg.audio.model == DEFAULT_CONFIG["audio"]["model"]
+            assert cfg.audio.voice == DEFAULT_CONFIG["audio"]["voice"]
 
     def test_loads_and_merges(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -40,7 +41,7 @@ class TestWriteConfig:
             cfg = Config(
                 text=ModelConfig(model="m1", base_url="http://m1", api_key="key1"),
                 pictures=PicturesConfig(model="m2", base_url="http://m2", base_prompt="bp: "),
-                audio=ModelConfig(model="m3", base_url="http://m3"),
+                audio=AudioConfig(model="m3", base_url="http://m3"),
             )
             write_config(tmpdir, cfg)
             loaded = load_config(tmpdir)
@@ -48,3 +49,4 @@ class TestWriteConfig:
             assert loaded.text.api_key == "key1"
             assert loaded.pictures.base_prompt == "bp: "
             assert loaded.audio.model == "m3"
+            assert loaded.audio.voice == "alloy"
