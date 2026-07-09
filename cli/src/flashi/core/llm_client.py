@@ -26,7 +26,29 @@ def complete_text(
     return resp.choices[0].message.content or ""
 
 
+def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
+    body = json.dumps({
+        "prompt": prompt,
+        "negative_prompt": "",
+        "width": 512,
+        "height": 512,
+    }).encode()
+    req = urllib.request.Request(
+        f"{model_config.base_url.rstrip('/')}/sdapi/v1/txt2img",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req) as resp:
+        data = json.loads(resp.read())
+    if data.get("images"):
+        return base64.b64decode(data["images"][0])
+    raise ValueError("No image data returned from sdnext")
+
+
 def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
+    if model_config.provider == "sdnext":
+        return _generate_sdnext_image(prompt, model_config)
     kwargs = {
         "model": model_config.full_model(),
         "prompt": prompt,

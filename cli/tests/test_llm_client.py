@@ -72,6 +72,34 @@ class TestGenerateImage:
         assert result == b"image"
         mock_base64.b64decode.assert_called_with("aW1hZ2U=")
 
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    @patch("flashi.core.llm_client.base64")
+    def test_sdnext_provider(self, mock_base64, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = json.dumps({
+            "images": ["aW1hZ2U="],
+        }).encode()
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+        mock_base64.b64decode.return_value = b"image"
+
+        cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
+        result = generate_image("a cat", cfg)
+        assert result == b"image"
+        mock_base64.b64decode.assert_called_with("aW1hZ2U=")
+
+        call_url = mock_urlopen.call_args[0][0].full_url
+        assert "sdapi/v1/txt2img" in call_url
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    def test_sdnext_no_image_data(self, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = json.dumps({"images": []}).encode()
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+
+        cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
+        with pytest.raises(ValueError, match="No image data returned from sdnext"):
+            generate_image("a cat", cfg)
+
     @patch("flashi.core.llm_client.image_generation")
     def test_raises_on_no_image_data(self, mock_image_gen):
         mock_resp = MagicMock()

@@ -16,7 +16,7 @@ DEFAULT_CONFIG = {
         "base_url": "http://localhost:7860",
         "api_key": None,
         "base_prompt": "A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
-        "provider": "openai",
+        "provider": "sdnext",
     },
     "audio": {
         "model": "tts-1",
