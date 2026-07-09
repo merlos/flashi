@@ -61,6 +61,8 @@ def run_translate(force: bool, lang: str | None):
             try:
                 data = json.loads(_extract_json(result))
             except json.JSONDecodeError:
+                log(f"Prompt sent:\n{prompt}")
+                log(f"Raw response:\n{result}")
                 warning(f"Warning: could not parse translation for '{w['word']}', skipping")
                 continue
 
