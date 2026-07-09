@@ -5,6 +5,7 @@ from typing import Optional
 
 from litellm import completion, image_generation
 
+from flashi.core.logger import log
 from flashi.core.models import AudioConfig, ModelConfig
 
 
@@ -23,7 +24,10 @@ def complete_text(
     if response_format:
         kwargs["response_format"] = response_format
     resp = completion(**kwargs)
-    return resp.choices[0].message.content or ""
+    content = resp.choices[0].message.content
+    if content is None:
+        log(f"LLM returned empty content. Full response:\n{resp}")
+    return content or ""
 
 
 def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
