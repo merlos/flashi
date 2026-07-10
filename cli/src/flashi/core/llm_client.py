@@ -45,6 +45,7 @@ def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
         "width": 512,
         "height": 512,
     }).encode()
+    t0 = time.monotonic()
     req = urllib.request.Request(
         f"{model_config.base_url.rstrip('/')}/sdapi/v1/txt2img",
         data=body,
@@ -53,8 +54,11 @@ def _generate_sdnext_image(prompt: str, model_config: ModelConfig) -> bytes:
     )
     with urllib.request.urlopen(req) as resp:
         data = json.loads(resp.read())
+    elapsed = time.monotonic() - t0
     if data.get("images"):
-        return base64.b64decode(data["images"][0])
+        img = base64.b64decode(data["images"][0])
+        log(f"  sdnext img={len(img)}b time={elapsed:.1f}s")
+        return img
     raise ValueError("No image data returned from sdnext")
 
 
@@ -68,9 +72,15 @@ def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
     }
     if model_config.api_key:
         kwargs["api_key"] = model_config.api_key
+    t0 = time.monotonic()
     resp = image_generation(**kwargs)
+    elapsed = time.monotonic() - t0
     image_data = resp.data[0].b64_json
+    usage = getattr(resp, "usage", None)
+    tok_in = int(getattr(usage, "prompt_tokens", 0) or 0)
+    tok_out = int(getattr(usage, "completion_tokens", 0) or 0)
     if image_data:
+        log(f"  tok_in={tok_in} tok_out={tok_out} time={elapsed:.1f}s img={len(image_data)}b")
         return base64.b64decode(image_data)
     raise ValueError("No image data returned")
 

@@ -5,19 +5,11 @@ import time
 from collections import deque
 
 from flashi.core.config import load_config
-from flashi.core.console import error, fatal, info, success, warning
+from flashi.core.console import error, fatal, format_eta, info, success, warning
 from flashi.core.csv_utils import read_csv, read_jsonl, append_jsonl
 from flashi.core.llm_client import complete_text
 from flashi.core.logger import log
 from flashi.core.template_loader import load_prompt_template
-
-
-def _format_eta(seconds: float) -> str:
-    hours = int(seconds // 3600)
-    minutes = int((seconds % 3600) // 60)
-    if hours:
-        return f"{hours}h {minutes:02d}m"
-    return f"{minutes}m"
 
 
 def run_translate(force: bool, lang: str | None):
@@ -95,7 +87,7 @@ def run_translate(force: bool, lang: str | None):
             if times:
                 avg = sum(times) / len(times)
                 remaining = avg * (len(to_translate) - i - 1)
-                log(f"  avg={avg:.1f}s/word  remaining={_format_eta(remaining)}")
+                log(f"  avg={avg:.1f}s/word  remaining={format_eta(remaining)}")
 
         if saved:
             success(f"[{lang_id}] Saved {saved} translations to {out_path}")

@@ -31,3 +31,11 @@ def step(title: str):
 
 def inline(msg: str):
     console.print(msg, end="")
+
+
+def format_eta(seconds: float) -> str:
+    hours = int(seconds // 3600)
+    minutes = int((seconds % 3600) // 60)
+    if hours:
+        return f"{hours}h {minutes:02d}m"
+    return f"{minutes}m"

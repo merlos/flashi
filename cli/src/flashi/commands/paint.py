@@ -1,7 +1,9 @@
 import os
+import time
+from collections import deque
 
 from flashi.core.config import load_config
-from flashi.core.console import info, success
+from flashi.core.console import format_eta, info, success
 from flashi.core.csv_utils import read_csv
 from flashi.core.llm_client import generate_image
 from flashi.core.logger import log
@@ -32,17 +34,26 @@ def run_paint(force: bool):
         return
 
     info(f"Generating {len(to_generate)} images...")
-    for w in to_generate:
+    times = deque(maxlen=50)
+    for i, w in enumerate(to_generate):
         prompt = paint_template.format(
             base_prompt=config.pictures.base_prompt,
             pictogram_prompt=w.get("pictogram_prompt", ""),
         )
         log(f"  Prompt for '{w['word']}': {prompt[:80]}...")
-        info(f"  Painting '{w['word']}'...")
+        info(f"  Painting '{w['word']}' ({i+1}/{len(to_generate)})")
+        t0 = time.monotonic()
         image_data = generate_image(prompt, config.pictures)
+        elapsed = time.monotonic() - t0
         img_path = os.path.join(images_dir, f"{w['word']}.webp")
         with open(img_path, "wb") as f:
             f.write(image_data)
         log(f"  Saved {len(image_data)} bytes")
+
+        times.append(elapsed)
+        if times:
+            avg = sum(times) / len(times)
+            remaining = avg * (len(to_generate) - i - 1)
+            log(f"  avg={avg:.1f}s/img  remaining={format_eta(remaining)}")
 
     success(f"Generated {len(to_generate)} images in {images_dir}")
