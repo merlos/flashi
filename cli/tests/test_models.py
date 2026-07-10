@@ -102,6 +102,43 @@ class TestAudioConfig:
         ac = AudioConfig.from_dict({"model": "tts-1", "base_url": "http://test"})
         assert ac.voice == "alloy"
 
+    def test_from_dict_with_languages(self):
+        ac = AudioConfig.from_dict({
+            "model": "tts-1",
+            "base_url": "http://test",
+            "languages": {
+                "es": {"voice": "af_heart"},
+                "fr": {"voice": "alloy", "model": "tts-1-hd"},
+            },
+        })
+        assert ac.languages["es"]["voice"] == "af_heart"
+        assert ac.languages["fr"]["model"] == "tts-1-hd"
+
+    def test_for_language_no_override_returns_self(self):
+        ac = AudioConfig(model="tts-1", base_url="http://test", voice="af_bella")
+        result = ac.for_language("de")
+        assert result is ac
+
+    def test_for_language_overrides_voice(self):
+        ac = AudioConfig(
+            model="tts-1", base_url="http://test", voice="af_bella",
+            languages={"es": {"voice": "af_heart"}},
+        )
+        result = ac.for_language("es")
+        assert result.voice == "af_heart"
+        assert result.model == "tts-1"
+        assert result.base_url == "http://test"
+
+    def test_for_language_overrides_multiple_fields(self):
+        ac = AudioConfig(
+            model="tts-1", base_url="http://test", voice="af_bella",
+            languages={"fr": {"voice": "alloy", "base_url": "http://fr-tts"}},
+        )
+        result = ac.for_language("fr")
+        assert result.voice == "alloy"
+        assert result.base_url == "http://fr-tts"
+        assert result.model == "tts-1"
+
 
 class TestConfig:
     def test_from_dict_full(self):

@@ -50,3 +50,19 @@ class TestWriteConfig:
             assert loaded.pictures.base_prompt == "bp: "
             assert loaded.audio.model == "m3"
             assert loaded.audio.voice == "alloy"
+
+    def test_writes_and_reads_back_with_languages(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cfg = Config(
+                text=ModelConfig(model="m1", base_url="http://m1"),
+                pictures=PicturesConfig(model="m2", base_url="http://m2"),
+                audio=AudioConfig(
+                    model="m3", base_url="http://m3", voice="af_bella",
+                    languages={"es": {"voice": "af_heart"}, "fr": {"voice": "alloy"}},
+                ),
+            )
+            write_config(tmpdir, cfg)
+            loaded = load_config(tmpdir)
+            assert loaded.audio.languages["es"]["voice"] == "af_heart"
+            assert loaded.audio.languages["fr"]["voice"] == "alloy"
+            assert loaded.audio.voice == "af_bella"

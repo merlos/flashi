@@ -192,9 +192,19 @@ audio:
   base_url: https://api.openai.com/v1
   api_key: null
   voice: alloy
+
+  # Per-language audio overrides (optional)
+  languages:
+    es:
+      voice: af_heart
+    fr:
+      model: tts-1-hd
+      voice: alloy
 ```
 
 Each section configures an OpenAI-compatible API endpoint. The `provider` field (used by pictures) tells litellm which provider API format to use for image generation. Set `api_key` if required by your provider.
+
+**Per-language audio overrides:** The `audio.languages` section lets you customize voice, model, base_url, api_key, and provider per language. When running `flashi speak --lang es`, the language-specific settings merge on top of the base audio config. Any field not specified in the language override falls through to the base config.
 
 ## File Formats
 

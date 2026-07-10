@@ -60,6 +60,8 @@ def _config_to_dict(config: Config) -> dict:
             d[section]["provider"] = cfg.provider
         if isinstance(cfg, PicturesConfig) and cfg.base_prompt:
             d[section]["base_prompt"] = cfg.base_prompt
-        if isinstance(cfg, AudioConfig) and cfg.voice:
-            d[section]["voice"] = cfg.voice
+        if isinstance(cfg, AudioConfig):
+            if cfg.voice:
+                d[section]["voice"] = cfg.voice
+            d[section]["languages"] = cfg.languages
     return d

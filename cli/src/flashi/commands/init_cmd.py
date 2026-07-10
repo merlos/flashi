@@ -1,11 +1,41 @@
 import os
 import shutil
 
-from flashi.core.config import Config, ModelConfig, PicturesConfig, write_config
 from flashi.core.console import fatal, success
 from flashi.core.logger import log
-from flashi.core.models import AudioConfig
 from flashi.core.template_loader import TEMPLATES_DIR
+
+
+_CONFIG_TEMPLATE = """\
+text:
+  model: qwen3.6:35b
+  base_url: http://localhost:11434
+  api_key: null
+
+pictures:
+  model: sdnext
+  base_url: http://localhost:7860
+  api_key: null
+  base_prompt: "A simple flat vector illustration suitable for a flashcard app, white background, no text: "
+  provider: sdnext
+
+audio:
+  model: tts-1
+  base_url: https://api.openai.com/v1
+  api_key: null
+  voice: alloy
+
+  # Per-language audio overrides (optional):
+  # Uncomment and configure per language to override voice, model, base_url, etc.
+  # languages:
+  #   es:
+  #     voice: af_heart
+  #   fr:
+  #     model: tts-1
+  #     base_url: https://api.openai.com/v1
+  #     voice: alloy
+  #     api_key: sk-...
+"""
 
 
 def run_init(project_dir: str):
@@ -27,17 +57,9 @@ def run_init(project_dir: str):
     shutil.copy2(src, dst)
     log("Copied words.csv template")
 
-    config = Config(
-        text=ModelConfig(model="qwen3.6:35b", base_url="http://localhost:11434"),
-        pictures=PicturesConfig(
-            model="sdnext",
-            base_url="http://localhost:7860",
-            base_prompt="A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
-            provider="sdnext",
-        ),
-        audio=AudioConfig(model="tts-1", base_url="https://api.openai.com/v1", voice="alloy"),
-    )
-    write_config(project_dir, config)
+    config_path = os.path.join(project_dir, "config.yaml")
+    with open(config_path, "w") as f:
+        f.write(_CONFIG_TEMPLATE)
     log("Wrote default config.yaml")
 
     success(f"Initialized flashi project in {project_dir}")

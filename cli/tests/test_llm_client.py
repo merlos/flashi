@@ -148,3 +148,35 @@ class TestGenerateSpeech:
 
         call_body = json.loads(mock_request.call_args[1]["data"])
         assert call_body["voice"] == "af_bella"
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    @patch("flashi.core.llm_client.urllib.request.Request")
+    def test_lang_override_uses_language_specific_voice(self, mock_request, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = b"audio"
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+        cfg = AudioConfig(
+            model="tts-1", base_url="http://test", voice="af_bella",
+            languages={"es": {"voice": "af_heart"}},
+        )
+
+        generate_speech("hola", cfg, lang="es")
+
+        call_body = json.loads(mock_request.call_args[1]["data"])
+        assert call_body["voice"] == "af_heart"
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    @patch("flashi.core.llm_client.urllib.request.Request")
+    def test_lang_without_override_uses_default_voice(self, mock_request, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = b"audio"
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+        cfg = AudioConfig(
+            model="tts-1", base_url="http://test", voice="af_bella",
+            languages={"es": {"voice": "af_heart"}},
+        )
+
+        generate_speech("hola", cfg, lang="de")
+
+        call_body = json.loads(mock_request.call_args[1]["data"])
+        assert call_body["voice"] == "af_bella"

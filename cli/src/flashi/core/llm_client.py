@@ -75,18 +75,19 @@ def generate_image(prompt: str, model_config: ModelConfig) -> bytes:
     raise ValueError("No image data returned")
 
 
-def generate_speech(text: str, model_config: AudioConfig) -> bytes:
+def generate_speech(text: str, model_config: AudioConfig, lang: str | None = None) -> bytes:
+    cfg = model_config.for_language(lang) if lang else model_config
     headers = {"Content-Type": "application/json"}
-    if model_config.api_key:
-        headers["Authorization"] = f"Bearer {model_config.api_key}"
+    if cfg.api_key:
+        headers["Authorization"] = f"Bearer {cfg.api_key}"
     body = json.dumps({
-        "model": model_config.model,
+        "model": cfg.model,
         "input": text,
-        "voice": model_config.voice or "alloy",
+        "voice": cfg.voice or "alloy",
         "response_format": "mp3",
     }).encode()
     req = urllib.request.Request(
-        f"{model_config.base_url.rstrip('/')}/audio/speech",
+        f"{cfg.base_url.rstrip('/')}/audio/speech",
         data=body,
         headers=headers,
         method="POST",

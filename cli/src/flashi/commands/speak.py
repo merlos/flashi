@@ -56,7 +56,7 @@ def run_speak(force: bool, lang: str | None):
             text = t.get("translation_with_article") or t.get("translation", "")
             log(f"  Speaking '{w['word']}' -> '{text}'")
             info(f"  Speaking '{w['word']}' -> '{text}'")
-            audio_data = generate_speech(text, config.audio)
+            audio_data = generate_speech(text, config.audio, lang=lang_id)
             audio_path = os.path.join(audio_dir, f"{w['word']}.mp3")
             with open(audio_path, "wb") as f:
                 f.write(audio_data)

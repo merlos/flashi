@@ -1,3 +1,4 @@
+import dataclasses
 from dataclasses import dataclass, field, asdict
 from typing import Optional
 
@@ -114,6 +115,7 @@ class PicturesConfig(ModelConfig):
 @dataclass
 class AudioConfig(ModelConfig):
     voice: str = "alloy"
+    languages: dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict) -> "AudioConfig":
@@ -123,6 +125,20 @@ class AudioConfig(ModelConfig):
             api_key=d.get("api_key"),
             provider=d.get("provider"),
             voice=d.get("voice", "alloy"),
+            languages=d.get("languages", {}),
+        )
+
+    def for_language(self, lang: str) -> "AudioConfig":
+        overrides = self.languages.get(lang, {})
+        if not overrides:
+            return self
+        return dataclasses.replace(
+            self,
+            model=overrides.get("model", self.model),
+            base_url=overrides.get("base_url", self.base_url),
+            api_key=overrides.get("api_key", self.api_key),
+            provider=overrides.get("provider", self.provider),
+            voice=overrides.get("voice", self.voice),
         )
 
 
