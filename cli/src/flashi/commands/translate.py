@@ -59,7 +59,7 @@ def run_translate(force: bool, lang: str | None):
         times = deque(maxlen=50)
         saved = 0
         for i, w in enumerate(to_translate):
-            info(f"  Translating '{w['word']}' ({i+1}/{len(to_translate)})")
+            info(f"  [{lang_id}] Translating '{w['word']}' ({i+1}/{len(to_translate)})")
             prompt = load_prompt_template("translate.txt").format(
                 target_language=lang_name,
                 target_lang_code=lang_id,
