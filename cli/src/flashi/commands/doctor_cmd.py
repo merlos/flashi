@@ -35,6 +35,19 @@ def run_doctor():
         error(f"       {e}")
         all_ok = False
 
+    inline("Checking supported languages... ")
+    try:
+        result = complete_text(
+            "List the languages you support. Answer as a comma-separated list of language names only, nothing else.",
+            config.text,
+        )
+        langs = [l.strip() for l in result.split(",") if l.strip()]
+        success(", ".join(langs))
+    except Exception as e:
+        error("FAIL")
+        error(f"       {e}")
+        all_ok = False
+
     inline(f"Testing pictures ({config.pictures.full_model()} @ {config.pictures.base_url})... ")
     try:
         image_data = generate_image("A red circle on white background", config.pictures)

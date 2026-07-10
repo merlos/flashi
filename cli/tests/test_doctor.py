@@ -17,7 +17,7 @@ class TestRunDoctor:
     @patch("flashi.commands.doctor_cmd.generate_image")
     @patch("flashi.commands.doctor_cmd.generate_speech")
     def test_all_ok(self, mock_speech, mock_image, mock_text, tmp_project):
-        mock_text.return_value = "OK"
+        mock_text.side_effect = ["OK", "English, Spanish, French, German"]
         mock_image.return_value = b"x" * 200
         mock_speech.return_value = b"x" * 200
 
@@ -28,7 +28,7 @@ class TestRunDoctor:
         finally:
             os.chdir(old_cwd)
 
-        mock_text.assert_called_once()
+        assert mock_text.call_count == 2
         mock_image.assert_called_once()
         mock_speech.assert_called_once()
 
