@@ -49,25 +49,6 @@ const languageFlags: Record<string, string> = {
   zh: "🇨🇳",
 };
 
-const audioFileCache = new Map<string, Promise<Blob>>();
-
-function downloadAudio(url: string): Promise<Blob> {
-  const cached = audioFileCache.get(url);
-  if (cached) return cached;
-
-  const download = fetch(url).then(async (response) => {
-    if (!response.ok) throw new Error("That sound file is missing or could not be played.");
-    const blob = await response.blob();
-    if (!blob.size) throw new Error("That sound file is empty.");
-    return blob;
-  }).catch((error: unknown) => {
-    audioFileCache.delete(url);
-    throw error;
-  });
-  audioFileCache.set(url, download);
-  return download;
-}
-
 function Icon({ name }: { name: "cards" | "focus" | "play" | "settings" | "sparkle" | "volume" }) {
   const paths: Record<typeof name, ReactNode> = {
     cards: <><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></>,
@@ -265,60 +246,50 @@ function Workspace({ catalog, cards, preferences, playedCards, updatePreferences
     setFocusIndex((index) => Math.min(index, Math.max(filteredCards.length - 1, 0)));
   }, [filteredCards.length]);
 
-  useEffect(() => () => currentAudio.current?.pause(), []);
+  useEffect(() => () => {
+    ++playGeneration.current;
+    const audio = currentAudio.current;
+    if (!audio) return;
+    audio.pause();
+    audio.src = "";
+    audio.load();
+  }, []);
 
-  const playClip = async (url: string, generation: number, onStarted: () => void): Promise<void> => {
-    const audioFile = await downloadAudio(url);
-    if (generation !== playGeneration.current) {
-      throw new DOMException("Playback was replaced.", "AbortError");
-    }
-
-    const localUrl = URL.createObjectURL(audioFile);
-    const audio = new Audio(localUrl);
+  const playClip = (url: string, generation: number, onStarted: () => void): Promise<void> => {
+    const audio = currentAudio.current ?? new Audio();
     audio.preload = "auto";
     currentAudio.current = audio;
-    try {
-      if (audio.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA) {
-        await new Promise<void>((resolve, reject) => {
-          const timeout = window.setTimeout(() => {
-            cleanup();
-            reject(new Error("The sound took too long to decode."));
-          }, 15_000);
-          const cleanup = () => {
-            window.clearTimeout(timeout);
-            audio.removeEventListener("canplaythrough", ready);
-            audio.removeEventListener("error", failed);
-          };
-          const ready = () => {
-            cleanup();
-            resolve();
-          };
-          const failed = () => {
-            cleanup();
-            reject(new Error("That sound file could not be decoded."));
-          };
-          audio.addEventListener("canplaythrough", ready, { once: true });
-          audio.addEventListener("error", failed, { once: true });
-          audio.load();
-        });
-      }
+    audio.src = url;
 
-      if (generation !== playGeneration.current) {
-        throw new DOMException("Playback was replaced.", "AbortError");
-      }
+    return new Promise<void>((resolve, reject) => {
+      const cleanup = () => {
+        audio.removeEventListener("ended", ended);
+        audio.removeEventListener("pause", paused);
+        audio.removeEventListener("error", failed);
+      };
+      const ended = () => {
+        cleanup();
+        resolve();
+      };
+      const paused = () => {
+        cleanup();
+        reject(new DOMException("Playback was replaced.", "AbortError"));
+      };
+      const failed = () => {
+        cleanup();
+        reject(new Error("That sound file could not be played."));
+      };
 
-      audio.currentTime = 0;
-      await new Promise<void>((resolve, reject) => {
-        audio.addEventListener("ended", () => resolve(), { once: true });
-        audio.addEventListener("pause", () => reject(new DOMException("Playback was replaced.", "AbortError")), { once: true });
-        audio.addEventListener("error", () => reject(new Error("That sound file could not be played.")), { once: true });
-        void audio.play().then(() => {
-          if (generation === playGeneration.current) onStarted();
-        }).catch(() => reject(new Error("Your browser could not start that sound.")));
+      audio.addEventListener("ended", ended, { once: true });
+      audio.addEventListener("pause", paused, { once: true });
+      audio.addEventListener("error", failed, { once: true });
+      void audio.play().then(() => {
+        if (generation === playGeneration.current) onStarted();
+      }).catch(() => {
+        cleanup();
+        reject(new Error("Your browser could not start that sound."));
       });
-    } finally {
-      URL.revokeObjectURL(localUrl);
-    }
+    });
   };
 
   const playCard = async (card: Card) => {
