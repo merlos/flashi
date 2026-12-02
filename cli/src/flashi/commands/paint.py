@@ -67,6 +67,7 @@ def run_paint(
             prompt = paint_template.format(
                 base_prompt=config.pictures.base_prompt,
                 image_prompt=w["image_prompt"],
+                definition=w["definition"],
             ).rstrip("\n")
         current = i + 1
         request_context = f"{context} {current}/{len(to_generate)}"

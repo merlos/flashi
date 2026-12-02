@@ -1,1 +1,2 @@
 {base_prompt}{image_prompt}
+Definition (for context, not text to render): {definition}

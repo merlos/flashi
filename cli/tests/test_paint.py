@@ -39,6 +39,14 @@ class TestRunPaint:
         assert os.path.exists(os.path.join(images_dir, "car-vehicle.webp"))
         assert os.path.exists(os.path.join(images_dir, "dog-animal.webp"))
         assert mock_gen.call_count == 2
+        assert mock_gen.call_args_list[0].args[0] == (
+            "test base prompt: a red car\n\n"
+            "Definition (for context, not text to render): a road vehicle"
+        )
+        assert mock_gen.call_args_list[1].args[0] == (
+            "test base prompt: a brown dog\n\n"
+            "Definition (for context, not text to render): a domesticated canine"
+        )
         assert mock_gen.call_args_list[0].kwargs["log_context"] == "[images] 1/2"
         debug_messages = [call.args[0] for call in mock_log.call_args_list]
         assert "[images] 'car-vehicle.webp' exists=False" in debug_messages
@@ -102,7 +110,10 @@ class TestRunPaint:
             os.chdir(old_cwd)
 
         mock_gen.assert_called_once()
-        assert mock_gen.call_args.args[0] == "test base prompt: a blue car"
+        assert mock_gen.call_args.args[0] == (
+            "test base prompt: a blue car\n\n"
+            "Definition (for context, not text to render): a road vehicle"
+        )
         words = read_csv(os.path.join(tmp_project, "words.csv"))
         assert words[0]["image_prompt"] == "a blue car"
         assert words[0]["image_prompt_mode"] == "styled"

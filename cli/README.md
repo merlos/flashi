@@ -234,7 +234,7 @@ The `text`, `pictures`, and `audio` sections configure OpenAI-compatible API end
 | `category_code` | Category from `dist/categories.csv` |
 | `level_code` | Level from `dist/levels.csv` |
 | `image_prompt` | Subject and context for image generation |
-| `image_prompt_mode` | `styled` to add `base_prompt`, or `full` to use the prompt exactly |
+| `image_prompt_mode` | `styled` to add `base_prompt` and the word's definition as context, or `full` to use the prompt exactly |
 
 ### `dist/<lang>/dictionary.jsonl`
 

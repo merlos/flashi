@@ -45,6 +45,7 @@ class TestLoadPromptTemplate:
         content = load_prompt_template("paint.txt")
         assert "{base_prompt}" in content
         assert "{image_prompt}" in content
+        assert "{definition}" in content
 
     def test_loads_speak(self):
         content = load_prompt_template("speak.txt")
