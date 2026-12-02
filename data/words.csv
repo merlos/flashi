@@ -1,0 +1,1598 @@
+sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode
+car-vehicles,car,noun,car in the context of vehicles,vehicles,beginner,car,styled
+bus-vehicles,bus,noun,bus in the context of vehicles,vehicles,beginner,bus,styled
+bike-vehicles,bike,noun,bike in the context of vehicles,vehicles,beginner,bike,styled
+train-vehicles,train,noun,train in the context of vehicles,vehicles,beginner,train,styled
+boat-vehicles,boat,noun,boat in the context of vehicles,vehicles,beginner,boat,styled
+plane-vehicles,plane,noun,plane in the context of vehicles,vehicles,beginner,plane,styled
+truck-vehicles,truck,noun,truck in the context of vehicles,vehicles,beginner,truck,styled
+taxi-vehicles,taxi,noun,taxi in the context of vehicles,vehicles,beginner,taxi,styled
+van-vehicles,van,noun,van in the context of vehicles,vehicles,beginner,van,styled
+scooter-vehicles,scooter,noun,scooter in the context of vehicles,vehicles,beginner,scooter,styled
+subway-vehicles,subway,noun,subway in the context of vehicles,vehicles,beginner,subway,styled
+tram-vehicles,tram,noun,tram in the context of vehicles,vehicles,beginner,tram,styled
+jeep-vehicles,jeep,noun,jeep in the context of vehicles,vehicles,beginner,jeep,styled
+ambulance-vehicles,ambulance,noun,ambulance in the context of vehicles,vehicles,beginner,ambulance,styled
+police-car-vehicles,police_car,noun,police car in the context of vehicles,vehicles,beginner,police car,styled
+fire-truck-vehicles,fire_truck,noun,fire truck in the context of vehicles,vehicles,beginner,fire truck,styled
+helicopter-vehicles,helicopter,noun,helicopter in the context of vehicles,vehicles,beginner,helicopter,styled
+motorcycle-vehicles,motorcycle,noun,motorcycle in the context of vehicles,vehicles,beginner,motorcycle,styled
+bicycle-vehicles,bicycle,noun,bicycle in the context of vehicles,vehicles,beginner,bicycle,styled
+skateboard-vehicles,skateboard,noun,skateboard in the context of vehicles,vehicles,beginner,skateboard,styled
+convertible-vehicles,convertible,noun,convertible in the context of vehicles,vehicles,intermediate,convertible,styled
+sedan-vehicles,sedan,noun,sedan in the context of vehicles,vehicles,intermediate,sedan,styled
+coupe-vehicles,coupe,noun,coupe in the context of vehicles,vehicles,intermediate,coupe,styled
+hatchback-vehicles,hatchback,noun,hatchback in the context of vehicles,vehicles,intermediate,hatchback,styled
+minivan-vehicles,minivan,noun,minivan in the context of vehicles,vehicles,intermediate,minivan,styled
+suv-vehicles,suv,noun,suv in the context of vehicles,vehicles,intermediate,suv,styled
+pickup-vehicles,pickup,noun,pickup in the context of vehicles,vehicles,intermediate,pickup,styled
+tractor-vehicles,tractor,noun,tractor in the context of vehicles,vehicles,intermediate,tractor,styled
+bulldozer-vehicles,bulldozer,noun,bulldozer in the context of vehicles,vehicles,intermediate,bulldozer,styled
+crane-vehicles,crane,noun,crane in the context of vehicles,vehicles,intermediate,crane,styled
+forklift-vehicles,forklift,noun,forklift in the context of vehicles,vehicles,intermediate,forklift,styled
+sailboat-vehicles,sailboat,noun,sailboat in the context of vehicles,vehicles,intermediate,sailboat,styled
+yacht-vehicles,yacht,noun,yacht in the context of vehicles,vehicles,intermediate,yacht,styled
+canoe-vehicles,canoe,noun,canoe in the context of vehicles,vehicles,intermediate,canoe,styled
+kayak-vehicles,kayak,noun,kayak in the context of vehicles,vehicles,intermediate,kayak,styled
+rowboat-vehicles,rowboat,noun,rowboat in the context of vehicles,vehicles,intermediate,rowboat,styled
+ferry-vehicles,ferry,noun,ferry in the context of vehicles,vehicles,intermediate,ferry,styled
+cruise-ship-vehicles,cruise_ship,noun,cruise ship in the context of vehicles,vehicles,intermediate,cruise ship,styled
+jet-vehicles,jet,noun,jet in the context of vehicles,vehicles,intermediate,jet,styled
+glider-vehicles,glider,noun,glider in the context of vehicles,vehicles,intermediate,glider,styled
+limousine-vehicles,limousine,noun,limousine in the context of vehicles,vehicles,advanced,limousine,styled
+roadster-vehicles,roadster,noun,roadster in the context of vehicles,vehicles,advanced,roadster,styled
+cabriolet-vehicles,cabriolet,noun,cabriolet in the context of vehicles,vehicles,advanced,cabriolet,styled
+station-wagon-vehicles,station_wagon,noun,station wagon in the context of vehicles,vehicles,advanced,station wagon,styled
+dump-truck-vehicles,dump_truck,noun,dump truck in the context of vehicles,vehicles,advanced,dump truck,styled
+cement-mixer-vehicles,cement_mixer,noun,cement mixer in the context of vehicles,vehicles,advanced,cement mixer,styled
+garbage-truck-vehicles,garbage_truck,noun,garbage truck in the context of vehicles,vehicles,advanced,garbage truck,styled
+tow-truck-vehicles,tow_truck,noun,tow truck in the context of vehicles,vehicles,advanced,tow truck,styled
+speedboat-vehicles,speedboat,noun,speedboat in the context of vehicles,vehicles,advanced,speedboat,styled
+catamaran-vehicles,catamaran,noun,catamaran in the context of vehicles,vehicles,advanced,catamaran,styled
+hovercraft-vehicles,hovercraft,noun,hovercraft in the context of vehicles,vehicles,advanced,hovercraft,styled
+hydrofoil-vehicles,hydrofoil,noun,hydrofoil in the context of vehicles,vehicles,advanced,hydrofoil,styled
+seaplane-vehicles,seaplane,noun,seaplane in the context of vehicles,vehicles,advanced,seaplane,styled
+biplane-vehicles,biplane,noun,biplane in the context of vehicles,vehicles,advanced,biplane,styled
+monoplane-vehicles,monoplane,noun,monoplane in the context of vehicles,vehicles,advanced,monoplane,styled
+supersonic-jet-vehicles,supersonic_jet,noun,supersonic jet in the context of vehicles,vehicles,advanced,supersonic jet,styled
+steam-locomotive-vehicles,steam_locomotive,noun,steam locomotive in the context of vehicles,vehicles,advanced,steam locomotive,styled
+bullet-train-vehicles,bullet_train,noun,bullet train in the context of vehicles,vehicles,advanced,bullet train,styled
+trolleybus-vehicles,trolleybus,noun,trolleybus in the context of vehicles,vehicles,advanced,trolleybus,styled
+monorail-vehicles,monorail,noun,monorail in the context of vehicles,vehicles,advanced,monorail,styled
+autogyro-vehicles,autogyro,noun,autogyro in the context of vehicles,vehicles,power_user,autogyro,styled
+airship-vehicles,airship,noun,airship in the context of vehicles,vehicles,power_user,airship,styled
+blimp-vehicles,blimp,noun,blimp in the context of vehicles,vehicles,power_user,blimp,styled
+tricycle-rickshaw-vehicles,tricycle_rickshaw,noun,tricycle rickshaw in the context of vehicles,vehicles,power_user,tricycle rickshaw,styled
+quadricycle-vehicles,quadricycle,noun,quadricycle in the context of vehicles,vehicles,power_user,quadricycle,styled
+dune-buggy-vehicles,dune_buggy,noun,dune buggy in the context of vehicles,vehicles,power_user,dune buggy,styled
+snowmobile-vehicles,snowmobile,noun,snowmobile in the context of vehicles,vehicles,power_user,snowmobile,styled
+all-terrain-vehicle-vehicles,all_terrain_vehicle,noun,all terrain vehicle in the context of vehicles,vehicles,power_user,all terrain vehicle,styled
+moped-vehicles,moped,noun,moped in the context of vehicles,vehicles,power_user,moped,styled
+unicycle-vehicles,unicycle,noun,unicycle in the context of vehicles,vehicles,power_user,unicycle,styled
+segway-vehicles,segway,noun,segway in the context of vehicles,vehicles,power_user,segway,styled
+electric-scooter-vehicles,electric_scooter,noun,electric scooter in the context of vehicles,vehicles,power_user,electric scooter,styled
+self-driving-car-vehicles,self_driving_car,noun,self driving car in the context of vehicles,vehicles,power_user,self driving car,styled
+hyperloop-pod-vehicles,hyperloop_pod,noun,hyperloop pod in the context of vehicles,vehicles,power_user,hyperloop pod,styled
+flying-car-vehicles,flying_car,noun,flying car in the context of vehicles,vehicles,power_user,flying car,styled
+rocket-vehicles,rocket,noun,rocket in the context of vehicles,vehicles,power_user,rocket,styled
+space-shuttle-vehicles,space_shuttle,noun,space shuttle in the context of vehicles,vehicles,power_user,space shuttle,styled
+lunar-rover-vehicles,lunar_rover,noun,lunar rover in the context of vehicles,vehicles,power_user,lunar rover,styled
+mars-rover-vehicles,mars_rover,noun,mars rover in the context of vehicles,vehicles,power_user,mars rover,styled
+submersible-vehicles,submersible,noun,submersible in the context of vehicles,vehicles,power_user,submersible,styled
+apple-food,apple,noun,apple in the context of food,food,beginner,apple,styled
+bread-food,bread,noun,bread in the context of food,food,beginner,bread,styled
+milk-food,milk,noun,milk in the context of food,food,beginner,milk,styled
+cheese-food,cheese,noun,cheese in the context of food,food,beginner,cheese,styled
+egg-food,egg,noun,egg in the context of food,food,beginner,egg,styled
+rice-food,rice,noun,rice in the context of food,food,beginner,rice,styled
+chicken-food,chicken,noun,chicken in the context of food,food,beginner,chicken,styled
+fish-food,fish,noun,fish in the context of food,food,beginner,fish,styled
+potato-food,potato,noun,potato in the context of food,food,beginner,potato,styled
+banana-food,banana,noun,banana in the context of food,food,beginner,banana,styled
+orange-food,orange,noun,orange in the context of food,food,beginner,orange,styled
+water-food,water,noun,water in the context of food,food,beginner,water,styled
+juice-food,juice,noun,juice in the context of food,food,beginner,juice,styled
+sugar-food,sugar,noun,sugar in the context of food,food,beginner,sugar,styled
+salt-food,salt,noun,salt in the context of food,food,beginner,salt,styled
+butter-food,butter,noun,butter in the context of food,food,beginner,butter,styled
+cake-food,cake,noun,cake in the context of food,food,beginner,cake,styled
+cookie-food,cookie,noun,cookie in the context of food,food,beginner,cookie,styled
+ice-cream-food,ice_cream,noun,ice cream in the context of food,food,beginner,ice cream,styled
+chocolate-food,chocolate,noun,chocolate in the context of food,food,beginner,chocolate,styled
+broccoli-food,broccoli,noun,broccoli in the context of food,food,intermediate,broccoli,styled
+spinach-food,spinach,noun,spinach in the context of food,food,intermediate,spinach,styled
+salmon-food,salmon,noun,salmon in the context of food,food,intermediate,salmon,styled
+shrimp-food,shrimp,noun,shrimp in the context of food,food,intermediate,shrimp,styled
+pasta-food,pasta,noun,pasta in the context of food,food,intermediate,pasta,styled
+pizza-food,pizza,noun,pizza in the context of food,food,intermediate,pizza,styled
+burger-food,burger,noun,burger in the context of food,food,intermediate,burger,styled
+sandwich-food,sandwich,noun,sandwich in the context of food,food,intermediate,sandwich,styled
+salad-food,salad,noun,salad in the context of food,food,intermediate,salad,styled
+soup-food,soup,noun,soup in the context of food,food,intermediate,soup,styled
+steak-food,steak,noun,steak in the context of food,food,intermediate,steak,styled
+pork-food,pork,noun,pork in the context of food,food,intermediate,pork,styled
+lamb-food,lamb,noun,lamb in the context of food,food,intermediate,lamb,styled
+tofu-food,tofu,noun,tofu in the context of food,food,intermediate,tofu,styled
+yogurt-food,yogurt,noun,yogurt in the context of food,food,intermediate,yogurt,styled
+cream-food,cream,noun,cream in the context of food,food,intermediate,cream,styled
+honey-food,honey,noun,honey in the context of food,food,intermediate,honey,styled
+jam-food,jam,noun,jam in the context of food,food,intermediate,jam,styled
+cereal-food,cereal,noun,cereal in the context of food,food,intermediate,cereal,styled
+pancake-food,pancake,noun,pancake in the context of food,food,intermediate,pancake,styled
+asparagus-food,asparagus,noun,asparagus in the context of food,food,advanced,asparagus,styled
+artichoke-food,artichoke,noun,artichoke in the context of food,food,advanced,artichoke,styled
+eggplant-food,eggplant,noun,eggplant in the context of food,food,advanced,eggplant,styled
+zucchini-food,zucchini,noun,zucchini in the context of food,food,advanced,zucchini,styled
+coriander-food,coriander,noun,coriander in the context of food,food,advanced,coriander,styled
+turmeric-food,turmeric,noun,turmeric in the context of food,food,advanced,turmeric,styled
+saffron-food,saffron,noun,saffron in the context of food,food,advanced,saffron,styled
+capers-food,capers,noun,capers in the context of food,food,advanced,capers,styled
+anchovy-food,anchovy,noun,anchovy in the context of food,food,advanced,anchovy,styled
+mussel-food,mussel,noun,mussel in the context of food,food,advanced,mussel,styled
+scallop-food,scallop,noun,scallop in the context of food,food,advanced,scallop,styled
+lobster-food,lobster,noun,lobster in the context of food,food,advanced,lobster,styled
+crab-food,crab,noun,crab in the context of food,food,advanced,crab,styled
+octopus-food,octopus,noun,octopus in the context of food,food,advanced,octopus,styled
+risotto-food,risotto,noun,risotto in the context of food,food,advanced,risotto,styled
+paella-food,paella,noun,paella in the context of food,food,advanced,paella,styled
+sushi-food,sushi,noun,sushi in the context of food,food,advanced,sushi,styled
+sashimi-food,sashimi,noun,sashimi in the context of food,food,advanced,sashimi,styled
+tartare-food,tartare,noun,tartare in the context of food,food,advanced,tartare,styled
+consomme-food,consomme,noun,consomme in the context of food,food,advanced,consomme,styled
+fiddlehead-food,fiddlehead,noun,fiddlehead in the context of food,food,power_user,fiddlehead,styled
+ramp-food,ramp,noun,ramp in the context of food,food,power_user,ramp,styled
+kohlrabi-food,kohlrabi,noun,kohlrabi in the context of food,food,power_user,kohlrabi,styled
+jicama-food,jicama,noun,jicama in the context of food,food,power_user,jicama,styled
+tamarind-food,tamarind,noun,tamarind in the context of food,food,power_user,tamarind,styled
+galangal-food,galangal,noun,galangal in the context of food,food,power_user,galangal,styled
+sumac-food,sumac,noun,sumac in the context of food,food,power_user,sumac,styled
+harissa-food,harissa,noun,harissa in the context of food,food,power_user,harissa,styled
+preserved-lemon-food,preserved_lemon,noun,preserved lemon in the context of food,food,power_user,preserved lemon,styled
+bonito-flake-food,bonito_flake,noun,bonito flake in the context of food,food,power_user,bonito flake,styled
+uni-food,uni,noun,uni in the context of food,food,power_user,uni,styled
+ikura-food,ikura,noun,ikura in the context of food,food,power_user,ikura,styled
+foie-gras-food,foie_gras,noun,foie gras in the context of food,food,power_user,foie gras,styled
+truffle-food,truffle,noun,truffle in the context of food,food,power_user,truffle,styled
+caviar-food,caviar,noun,caviar in the context of food,food,power_user,caviar,styled
+amuse-bouche-food,amuse_bouche,noun,amuse bouche in the context of food,food,power_user,amuse bouche,styled
+canape-food,canape,noun,canape in the context of food,food,power_user,canape,styled
+gazpacho-food,gazpacho,noun,gazpacho in the context of food,food,power_user,gazpacho,styled
+vichyssoise-food,vichyssoise,noun,vichyssoise in the context of food,food,power_user,vichyssoise,styled
+borscht-food,borscht,noun,borscht in the context of food,food,power_user,borscht,styled
+bed-home,bed,noun,bed in the context of home,home,beginner,bed,styled
+table-home,table,noun,table in the context of home,home,beginner,table,styled
+chair-home,chair,noun,chair in the context of home,home,beginner,chair,styled
+door-home,door,noun,door in the context of home,home,beginner,door,styled
+window-home,window,noun,window in the context of home,home,beginner,window,styled
+lamp-home,lamp,noun,lamp in the context of home,home,beginner,lamp,styled
+clock-home,clock,noun,clock in the context of home,home,beginner,clock,styled
+mirror-home,mirror,noun,mirror in the context of home,home,beginner,mirror,styled
+carpet-home,carpet,noun,carpet in the context of home,home,beginner,carpet,styled
+curtain-home,curtain,noun,curtain in the context of home,home,beginner,curtain,styled
+pillow-home,pillow,noun,pillow in the context of home,home,beginner,pillow,styled
+blanket-home,blanket,noun,blanket in the context of home,home,beginner,blanket,styled
+towel-home,towel,noun,towel in the context of home,home,beginner,towel,styled
+soap-home,soap,noun,soap in the context of home,home,beginner,soap,styled
+brush-home,brush,noun,brush in the context of home,home,beginner,brush,styled
+comb-home,comb,noun,comb in the context of home,home,beginner,comb,styled
+cup-home,cup,noun,cup in the context of home,home,beginner,cup,styled
+plate-home,plate,noun,plate in the context of home,home,beginner,plate,styled
+bowl-home,bowl,noun,bowl in the context of home,home,beginner,bowl,styled
+spoon-home,spoon,noun,spoon in the context of home,home,beginner,spoon,styled
+bookshelf-home,bookshelf,noun,bookshelf in the context of home,home,intermediate,bookshelf,styled
+wardrobe-home,wardrobe,noun,wardrobe in the context of home,home,intermediate,wardrobe,styled
+desk-home,desk,noun,desk in the context of home,home,intermediate,desk,styled
+drawer-home,drawer,noun,drawer in the context of home,home,intermediate,drawer,styled
+cabinet-home,cabinet,noun,cabinet in the context of home,home,intermediate,cabinet,styled
+sofa-home,sofa,noun,sofa in the context of home,home,intermediate,sofa,styled
+cushion-home,cushion,noun,cushion in the context of home,home,intermediate,cushion,styled
+rug-home,rug,noun,rug in the context of home,home,intermediate,rug,styled
+chandelier-home,chandelier,noun,chandelier in the context of home,home,intermediate,chandelier,styled
+vase-home,vase,noun,vase in the context of home,home,intermediate,vase,styled
+frame-home,frame,noun,frame in the context of home,home,intermediate,frame,styled
+decoration-home,decoration,noun,decoration in the context of home,home,intermediate,decoration,styled
+shelf-home,shelf,noun,shelf in the context of home,home,intermediate,shelf,styled
+stool-home,stool,noun,stool in the context of home,home,intermediate,stool,styled
+bench-home,bench,noun,bench in the context of home,home,intermediate,bench,styled
+rocking-chair-home,rocking_chair,noun,rocking chair in the context of home,home,intermediate,rocking chair,styled
+hammock-home,hammock,noun,hammock in the context of home,home,intermediate,hammock,styled
+ladder-home,ladder,noun,ladder in the context of home,home,intermediate,ladder,styled
+step-stool-home,step_stool,noun,step stool in the context of home,home,intermediate,step stool,styled
+coat-rack-home,coat_rack,noun,coat rack in the context of home,home,intermediate,coat rack,styled
+chiffonier-home,chiffonier,noun,chiffonier in the context of home,home,advanced,chiffonier,styled
+bureau-home,bureau,noun,bureau in the context of home,home,advanced,bureau,styled
+credenza-home,credenza,noun,credenza in the context of home,home,advanced,credenza,styled
+headboard-home,headboard,noun,headboard in the context of home,home,advanced,headboard,styled
+footboard-home,footboard,noun,footboard in the context of home,home,advanced,footboard,styled
+nightstand-home,nightstand,noun,nightstand in the context of home,home,advanced,nightstand,styled
+vanity-home,vanity,noun,vanity in the context of home,home,advanced,vanity,styled
+ottoman-home,ottoman,noun,ottoman in the context of home,home,advanced,ottoman,styled
+chaise-longue-home,chaise_longue,noun,chaise longue in the context of home,home,advanced,chaise longue,styled
+loveseat-home,loveseat,noun,loveseat in the context of home,home,advanced,loveseat,styled
+settee-home,settee,noun,settee in the context of home,home,advanced,settee,styled
+buffet-home,buffet,noun,buffet in the context of home,home,advanced,buffet,styled
+hutch-home,hutch,noun,hutch in the context of home,home,advanced,hutch,styled
+china-cabinet-home,china_cabinet,noun,china cabinet in the context of home,home,advanced,china cabinet,styled
+wine-rack-home,wine_rack,noun,wine rack in the context of home,home,advanced,wine rack,styled
+humidifier-home,humidifier,noun,humidifier in the context of home,home,advanced,humidifier,styled
+dehumidifier-home,dehumidifier,noun,dehumidifier in the context of home,home,advanced,dehumidifier,styled
+air-purifier-home,air_purifier,noun,air purifier in the context of home,home,advanced,air purifier,styled
+water-filter-home,water_filter,noun,water filter in the context of home,home,advanced,water filter,styled
+intercom-home,intercom,noun,intercom in the context of home,home,advanced,intercom,styled
+fainting-couch-home,fainting_couch,noun,fainting couch in the context of home,home,power_user,fainting couch,styled
+divan-home,divan,noun,divan in the context of home,home,power_user,divan,styled
+settle-home,settle,noun,settle in the context of home,home,power_user,settle,styled
+trundle-bed-home,trundle_bed,noun,trundle bed in the context of home,home,power_user,trundle bed,styled
+murphy-bed-home,murphy_bed,noun,murphy bed in the context of home,home,power_user,murphy bed,styled
+bunk-bed-home,bunk_bed,noun,bunk bed in the context of home,home,power_user,bunk bed,styled
+loft-bed-home,loft_bed,noun,loft bed in the context of home,home,power_user,loft bed,styled
+water-bed-home,water_bed,noun,water bed in the context of home,home,power_user,water bed,styled
+bean-bag-home,bean_bag,noun,bean bag in the context of home,home,power_user,bean bag,styled
+pouf-home,pouf,noun,pouf in the context of home,home,power_user,pouf,styled
+floor-lamp-home,floor_lamp,noun,floor lamp in the context of home,home,power_user,floor lamp,styled
+arc-lamp-home,arc_lamp,noun,arc lamp in the context of home,home,power_user,arc lamp,styled
+track-lighting-home,track_lighting,noun,track lighting in the context of home,home,power_user,track lighting,styled
+sconce-home,sconce,noun,sconce in the context of home,home,power_user,sconce,styled
+pendant-light-home,pendant_light,noun,pendant light in the context of home,home,power_user,pendant light,styled
+smart-blind-home,smart_blind,noun,smart blind in the context of home,home,power_user,smart blind,styled
+motorized-curtain-home,motorized_curtain,noun,motorized curtain in the context of home,home,power_user,motorized curtain,styled
+home-assistant-hub-home,home_assistant_hub,noun,home assistant hub in the context of home,home,power_user,home assistant hub,styled
+robot-vacuum-home,robot_vacuum,noun,robot vacuum in the context of home,home,power_user,robot vacuum,styled
+smart-lock-home,smart_lock,noun,smart lock in the context of home,home,power_user,smart lock,styled
+cat-animals,cat,noun,cat in the context of animals,animals,beginner,cat,styled
+dog-animals,dog,noun,dog in the context of animals,animals,beginner,dog,styled
+bird-animals,bird,noun,bird in the context of animals,animals,beginner,bird,styled
+fish-animals,fish,noun,fish in the context of animals,animals,beginner,fish,styled
+horse-animals,horse,noun,horse in the context of animals,animals,beginner,horse,styled
+cow-animals,cow,noun,cow in the context of animals,animals,beginner,cow,styled
+pig-animals,pig,noun,pig in the context of animals,animals,beginner,pig,styled
+sheep-animals,sheep,noun,sheep in the context of animals,animals,beginner,sheep,styled
+duck-animals,duck,noun,duck in the context of animals,animals,beginner,duck,styled
+chicken-animals,chicken,noun,chicken in the context of animals,animals,beginner,chicken,styled
+rabbit-animals,rabbit,noun,rabbit in the context of animals,animals,beginner,rabbit,styled
+mouse-animals,mouse,noun,mouse in the context of animals,animals,beginner,mouse,styled
+frog-animals,frog,noun,frog in the context of animals,animals,beginner,frog,styled
+turtle-animals,turtle,noun,turtle in the context of animals,animals,beginner,turtle,styled
+snake-animals,snake,noun,snake in the context of animals,animals,beginner,snake,styled
+bee-animals,bee,noun,bee in the context of animals,animals,beginner,bee,styled
+ant-animals,ant,noun,ant in the context of animals,animals,beginner,ant,styled
+butterfly-animals,butterfly,noun,butterfly in the context of animals,animals,beginner,butterfly,styled
+spider-animals,spider,noun,spider in the context of animals,animals,beginner,spider,styled
+worm-animals,worm,noun,worm in the context of animals,animals,beginner,worm,styled
+eagle-animals,eagle,noun,eagle in the context of animals,animals,intermediate,eagle,styled
+hawk-animals,hawk,noun,hawk in the context of animals,animals,intermediate,hawk,styled
+owl-animals,owl,noun,owl in the context of animals,animals,intermediate,owl,styled
+parrot-animals,parrot,noun,parrot in the context of animals,animals,intermediate,parrot,styled
+peacock-animals,peacock,noun,peacock in the context of animals,animals,intermediate,peacock,styled
+swan-animals,swan,noun,swan in the context of animals,animals,intermediate,swan,styled
+goose-animals,goose,noun,goose in the context of animals,animals,intermediate,goose,styled
+dove-animals,dove,noun,dove in the context of animals,animals,intermediate,dove,styled
+pigeon-animals,pigeon,noun,pigeon in the context of animals,animals,intermediate,pigeon,styled
+crow-animals,crow,noun,crow in the context of animals,animals,intermediate,crow,styled
+raven-animals,raven,noun,raven in the context of animals,animals,intermediate,raven,styled
+bat-animals,bat,noun,bat in the context of animals,animals,intermediate,bat,styled
+dolphin-animals,dolphin,noun,dolphin in the context of animals,animals,intermediate,dolphin,styled
+whale-animals,whale,noun,whale in the context of animals,animals,intermediate,whale,styled
+seal-animals,seal,noun,seal in the context of animals,animals,intermediate,seal,styled
+otter-animals,otter,noun,otter in the context of animals,animals,intermediate,otter,styled
+beaver-animals,beaver,noun,beaver in the context of animals,animals,intermediate,beaver,styled
+squirrel-animals,squirrel,noun,squirrel in the context of animals,animals,intermediate,squirrel,styled
+raccoon-animals,raccoon,noun,raccoon in the context of animals,animals,intermediate,raccoon,styled
+deer-animals,deer,noun,deer in the context of animals,animals,intermediate,deer,styled
+leopard-animals,leopard,noun,leopard in the context of animals,animals,advanced,leopard,styled
+cheetah-animals,cheetah,noun,cheetah in the context of animals,animals,advanced,cheetah,styled
+panther-animals,panther,noun,panther in the context of animals,animals,advanced,panther,styled
+jaguar-animals,jaguar,noun,jaguar in the context of animals,animals,advanced,jaguar,styled
+lynx-animals,lynx,noun,lynx in the context of animals,animals,advanced,lynx,styled
+bobcat-animals,bobcat,noun,bobcat in the context of animals,animals,advanced,bobcat,styled
+hyena-animals,hyena,noun,hyena in the context of animals,animals,advanced,hyena,styled
+jackal-animals,jackal,noun,jackal in the context of animals,animals,advanced,jackal,styled
+fox-animals,fox,noun,fox in the context of animals,animals,advanced,fox,styled
+wolf-animals,wolf,noun,wolf in the context of animals,animals,advanced,wolf,styled
+badger-animals,badger,noun,badger in the context of animals,animals,advanced,badger,styled
+wolverine-animals,wolverine,noun,wolverine in the context of animals,animals,advanced,wolverine,styled
+mongoose-animals,mongoose,noun,mongoose in the context of animals,animals,advanced,mongoose,styled
+meerkat-animals,meerkat,noun,meerkat in the context of animals,animals,advanced,meerkat,styled
+porcupine-animals,porcupine,noun,porcupine in the context of animals,animals,advanced,porcupine,styled
+armadillo-animals,armadillo,noun,armadillo in the context of animals,animals,advanced,armadillo,styled
+anteater-animals,anteater,noun,anteater in the context of animals,animals,advanced,anteater,styled
+sloth-animals,sloth,noun,sloth in the context of animals,animals,advanced,sloth,styled
+chameleon-animals,chameleon,noun,chameleon in the context of animals,animals,advanced,chameleon,styled
+iguana-animals,iguana,noun,iguana in the context of animals,animals,advanced,iguana,styled
+axolotl-animals,axolotl,noun,axolotl in the context of animals,animals,power_user,axolotl,styled
+platypus-animals,platypus,noun,platypus in the context of animals,animals,power_user,platypus,styled
+echidna-animals,echidna,noun,echidna in the context of animals,animals,power_user,echidna,styled
+pangolin-animals,pangolin,noun,pangolin in the context of animals,animals,power_user,pangolin,styled
+okapi-animals,okapi,noun,okapi in the context of animals,animals,power_user,okapi,styled
+tapir-animals,tapir,noun,tapir in the context of animals,animals,power_user,tapir,styled
+capybara-animals,capybara,noun,capybara in the context of animals,animals,power_user,capybara,styled
+manatee-animals,manatee,noun,manatee in the context of animals,animals,power_user,manatee,styled
+dugong-animals,dugong,noun,dugong in the context of animals,animals,power_user,dugong,styled
+narwhal-animals,narwhal,noun,narwhal in the context of animals,animals,power_user,narwhal,styled
+beluga-animals,beluga,noun,beluga in the context of animals,animals,power_user,beluga,styled
+kelp-animals,kelp,noun,kelp in the context of animals,animals,power_user,kelp,styled
+komodo-dragon-animals,komodo_dragon,noun,komodo dragon in the context of animals,animals,power_user,komodo dragon,styled
+tuatara-animals,tuatara,noun,tuatara in the context of animals,animals,power_user,tuatara,styled
+kakapo-animals,kakapo,noun,kakapo in the context of animals,animals,power_user,kakapo,styled
+kiwi-bird-animals,kiwi_bird,noun,kiwi bird in the context of animals,animals,power_user,kiwi bird,styled
+cassowary-animals,cassowary,noun,cassowary in the context of animals,animals,power_user,cassowary,styled
+fossa-animals,fossa,noun,fossa in the context of animals,animals,power_user,fossa,styled
+aye-aye-animals,aye_aye,noun,aye aye in the context of animals,animals,power_user,aye aye,styled
+tree-nature,tree,noun,tree in the context of nature,nature,beginner,tree,styled
+flower-nature,flower,noun,flower in the context of nature,nature,beginner,flower,styled
+grass-nature,grass,noun,grass in the context of nature,nature,beginner,grass,styled
+leaf-nature,leaf,noun,leaf in the context of nature,nature,beginner,leaf,styled
+rock-nature,rock,noun,rock in the context of nature,nature,beginner,rock,styled
+mountain-nature,mountain,noun,mountain in the context of nature,nature,beginner,mountain,styled
+river-nature,river,noun,river in the context of nature,nature,beginner,river,styled
+lake-nature,lake,noun,lake in the context of nature,nature,beginner,lake,styled
+sea-nature,sea,noun,sea in the context of nature,nature,beginner,sea,styled
+ocean-nature,ocean,noun,ocean in the context of nature,nature,beginner,ocean,styled
+sun-nature,sun,noun,sun in the context of nature,nature,beginner,sun,styled
+moon-nature,moon,noun,moon in the context of nature,nature,beginner,moon,styled
+star-nature,star,noun,star in the context of nature,nature,beginner,star,styled
+cloud-nature,cloud,noun,cloud in the context of nature,nature,beginner,cloud,styled
+rain-nature,rain,noun,rain in the context of nature,nature,beginner,rain,styled
+snow-nature,snow,noun,snow in the context of nature,nature,beginner,snow,styled
+wind-nature,wind,noun,wind in the context of nature,nature,beginner,wind,styled
+sand-nature,sand,noun,sand in the context of nature,nature,beginner,sand,styled
+soil-nature,soil,noun,soil in the context of nature,nature,beginner,soil,styled
+seed-nature,seed,noun,seed in the context of nature,nature,beginner,seed,styled
+waterfall-nature,waterfall,noun,waterfall in the context of nature,nature,intermediate,waterfall,styled
+volcano-nature,volcano,noun,volcano in the context of nature,nature,intermediate,volcano,styled
+glacier-nature,glacier,noun,glacier in the context of nature,nature,intermediate,glacier,styled
+canyon-nature,canyon,noun,canyon in the context of nature,nature,intermediate,canyon,styled
+valley-nature,valley,noun,valley in the context of nature,nature,intermediate,valley,styled
+plateau-nature,plateau,noun,plateau in the context of nature,nature,intermediate,plateau,styled
+desert-nature,desert,noun,desert in the context of nature,nature,intermediate,desert,styled
+forest-nature,forest,noun,forest in the context of nature,nature,intermediate,forest,styled
+jungle-nature,jungle,noun,jungle in the context of nature,nature,intermediate,jungle,styled
+swamp-nature,swamp,noun,swamp in the context of nature,nature,intermediate,swamp,styled
+reef-nature,reef,noun,reef in the context of nature,nature,intermediate,reef,styled
+cave-nature,cave,noun,cave in the context of nature,nature,intermediate,cave,styled
+cliff-nature,cliff,noun,cliff in the context of nature,nature,intermediate,cliff,styled
+ridge-nature,ridge,noun,ridge in the context of nature,nature,intermediate,ridge,styled
+peak-nature,peak,noun,peak in the context of nature,nature,intermediate,peak,styled
+meadow-nature,meadow,noun,meadow in the context of nature,nature,intermediate,meadow,styled
+prairie-nature,prairie,noun,prairie in the context of nature,nature,intermediate,prairie,styled
+tundra-nature,tundra,noun,tundra in the context of nature,nature,intermediate,tundra,styled
+delta-nature,delta,noun,delta in the context of nature,nature,intermediate,delta,styled
+estuary-nature,estuary,noun,estuary in the context of nature,nature,intermediate,estuary,styled
+geyser-nature,geyser,noun,geyser in the context of nature,nature,advanced,geyser,styled
+hot-spring-nature,hot_spring,noun,hot spring in the context of nature,nature,advanced,hot spring,styled
+mangrove-nature,mangrove,noun,mangrove in the context of nature,nature,advanced,mangrove,styled
+savanna-nature,savanna,noun,savanna in the context of nature,nature,advanced,savanna,styled
+steppe-nature,steppe,noun,steppe in the context of nature,nature,advanced,steppe,styled
+taiga-nature,taiga,noun,taiga in the context of nature,nature,advanced,taiga,styled
+rainforest-nature,rainforest,noun,rainforest in the context of nature,nature,advanced,rainforest,styled
+boreal-forest-nature,boreal_forest,noun,boreal forest in the context of nature,nature,advanced,boreal forest,styled
+fjord-nature,fjord,noun,fjord in the context of nature,nature,advanced,fjord,styled
+archipelago-nature,archipelago,noun,archipelago in the context of nature,nature,advanced,archipelago,styled
+atoll-nature,atoll,noun,atoll in the context of nature,nature,advanced,atoll,styled
+lagoon-nature,lagoon,noun,lagoon in the context of nature,nature,advanced,lagoon,styled
+peninsula-nature,peninsula,noun,peninsula in the context of nature,nature,advanced,peninsula,styled
+isthmus-nature,isthmus,noun,isthmus in the context of nature,nature,advanced,isthmus,styled
+strait-nature,strait,noun,strait in the context of nature,nature,advanced,strait,styled
+mesa-nature,mesa,noun,mesa in the context of nature,nature,advanced,mesa,styled
+butte-nature,butte,noun,butte in the context of nature,nature,advanced,butte,styled
+moraine-nature,moraine,noun,moraine in the context of nature,nature,advanced,moraine,styled
+biome-nature,biome,noun,biome in the context of nature,nature,power_user,biome,styled
+ecosystem-nature,ecosystem,noun,ecosystem in the context of nature,nature,power_user,ecosystem,styled
+habitat-nature,habitat,noun,habitat in the context of nature,nature,power_user,habitat,styled
+canopy-nature,canopy,noun,canopy in the context of nature,nature,power_user,canopy,styled
+understory-nature,understory,noun,understory in the context of nature,nature,power_user,understory,styled
+forest-floor-nature,forest_floor,noun,forest floor in the context of nature,nature,power_user,forest floor,styled
+littoral-zone-nature,littoral_zone,noun,littoral zone in the context of nature,nature,power_user,littoral zone,styled
+pelagic-zone-nature,pelagic_zone,noun,pelagic zone in the context of nature,nature,power_user,pelagic zone,styled
+benthic-zone-nature,benthic_zone,noun,benthic zone in the context of nature,nature,power_user,benthic zone,styled
+intertidal-zone-nature,intertidal_zone,noun,intertidal zone in the context of nature,nature,power_user,intertidal zone,styled
+aphotic-zone-nature,aphotic_zone,noun,aphotic zone in the context of nature,nature,power_user,aphotic zone,styled
+euphotic-zone-nature,euphotic_zone,noun,euphotic zone in the context of nature,nature,power_user,euphotic zone,styled
+estivation-nature,estivation,noun,estivation in the context of nature,nature,power_user,estivation,styled
+hibernation-nature,hibernation,noun,hibernation in the context of nature,nature,power_user,hibernation,styled
+migration-nature,migration,noun,migration in the context of nature,nature,power_user,migration,styled
+symbiosis-nature,symbiosis,noun,symbiosis in the context of nature,nature,power_user,symbiosis,styled
+mutualism-nature,mutualism,noun,mutualism in the context of nature,nature,power_user,mutualism,styled
+commensalism-nature,commensalism,noun,commensalism in the context of nature,nature,power_user,commensalism,styled
+parasitism-nature,parasitism,noun,parasitism in the context of nature,nature,power_user,parasitism,styled
+cryosphere-nature,cryosphere,noun,cryosphere in the context of nature,nature,power_user,cryosphere,styled
+head-body,head,noun,head in the context of body,body,beginner,head,styled
+hair-body,hair,noun,hair in the context of body,body,beginner,hair,styled
+face-body,face,noun,face in the context of body,body,beginner,face,styled
+eye-body,eye,noun,eye in the context of body,body,beginner,eye,styled
+ear-body,ear,noun,ear in the context of body,body,beginner,ear,styled
+nose-body,nose,noun,nose in the context of body,body,beginner,nose,styled
+mouth-body,mouth,noun,mouth in the context of body,body,beginner,mouth,styled
+tooth-body,tooth,noun,tooth in the context of body,body,beginner,tooth,styled
+tongue-body,tongue,noun,tongue in the context of body,body,beginner,tongue,styled
+neck-body,neck,noun,neck in the context of body,body,beginner,neck,styled
+arm-body,arm,noun,arm in the context of body,body,beginner,arm,styled
+hand-body,hand,noun,hand in the context of body,body,beginner,hand,styled
+finger-body,finger,noun,finger in the context of body,body,beginner,finger,styled
+leg-body,leg,noun,leg in the context of body,body,beginner,leg,styled
+foot-body,foot,noun,foot in the context of body,body,beginner,foot,styled
+back-body,back,noun,back in the context of body,body,beginner,back,styled
+chest-body,chest,noun,chest in the context of body,body,beginner,chest,styled
+shoulder-body,shoulder,noun,shoulder in the context of body,body,beginner,shoulder,styled
+knee-body,knee,noun,knee in the context of body,body,beginner,knee,styled
+toe-body,toe,noun,toe in the context of body,body,beginner,toe,styled
+eyebrow-body,eyebrow,noun,eyebrow in the context of body,body,intermediate,eyebrow,styled
+eyelash-body,eyelash,noun,eyelash in the context of body,body,intermediate,eyelash,styled
+eyelid-body,eyelid,noun,eyelid in the context of body,body,intermediate,eyelid,styled
+cheek-body,cheek,noun,cheek in the context of body,body,intermediate,cheek,styled
+chin-body,chin,noun,chin in the context of body,body,intermediate,chin,styled
+jaw-body,jaw,noun,jaw in the context of body,body,intermediate,jaw,styled
+forehead-body,forehead,noun,forehead in the context of body,body,intermediate,forehead,styled
+temple-body,temple,noun,temple in the context of body,body,intermediate,temple,styled
+nostril-body,nostril,noun,nostril in the context of body,body,intermediate,nostril,styled
+lip-body,lip,noun,lip in the context of body,body,intermediate,lip,styled
+gum-body,gum,noun,gum in the context of body,body,intermediate,gum,styled
+palate-body,palate,noun,palate in the context of body,body,intermediate,palate,styled
+throat-body,throat,noun,throat in the context of body,body,intermediate,throat,styled
+elbow-body,elbow,noun,elbow in the context of body,body,intermediate,elbow,styled
+wrist-body,wrist,noun,wrist in the context of body,body,intermediate,wrist,styled
+ankle-body,ankle,noun,ankle in the context of body,body,intermediate,ankle,styled
+hip-body,hip,noun,hip in the context of body,body,intermediate,hip,styled
+thigh-body,thigh,noun,thigh in the context of body,body,intermediate,thigh,styled
+calf-body,calf,noun,calf in the context of body,body,intermediate,calf,styled
+heel-body,heel,noun,heel in the context of body,body,intermediate,heel,styled
+collar-bone-body,collar bone,noun,collar bone in the context of body,body,advanced,collar bone,styled
+shoulder-blade-body,shoulder_blade,noun,shoulder blade in the context of body,body,advanced,shoulder blade,styled
+ribcage-body,ribcage,noun,ribcage in the context of body,body,advanced,ribcage,styled
+sternum-body,sternum,noun,sternum in the context of body,body,advanced,sternum,styled
+pelvis-body,pelvis,noun,pelvis in the context of body,body,advanced,pelvis,styled
+tailbone-body,tailbone,noun,tailbone in the context of body,body,advanced,tailbone,styled
+spine-body,spine,noun,spine in the context of body,body,advanced,spine,styled
+vertebra-body,vertebra,noun,vertebra in the context of body,body,advanced,vertebra,styled
+cartilage-body,cartilage,noun,cartilage in the context of body,body,advanced,cartilage,styled
+ligament-body,ligament,noun,ligament in the context of body,body,advanced,ligament,styled
+tendon-body,tendon,noun,tendon in the context of body,body,advanced,tendon,styled
+membrane-body,membrane,noun,membrane in the context of body,body,advanced,membrane,styled
+cornea-body,cornea,noun,cornea in the context of body,body,advanced,cornea,styled
+retina-body,retina,noun,retina in the context of body,body,advanced,retina,styled
+iris-body,iris,noun,iris in the context of body,body,advanced,iris,styled
+lens-body,lens,noun,lens in the context of body,body,advanced,lens,styled
+eardrum-body,eardrum,noun,eardrum in the context of body,body,advanced,eardrum,styled
+cochlea-body,cochlea,noun,cochlea in the context of body,body,advanced,cochlea,styled
+synovial-fluid-body,synovial_fluid,noun,synovial fluid in the context of body,body,advanced,synovial fluid,styled
+bone-marrow-body,bone_marrow,noun,bone marrow in the context of body,body,advanced,bone marrow,styled
+cerebellum-body,cerebellum,noun,cerebellum in the context of body,body,power_user,cerebellum,styled
+cerebrum-body,cerebrum,noun,cerebrum in the context of body,body,power_user,cerebrum,styled
+hypothalamus-body,hypothalamus,noun,hypothalamus in the context of body,body,power_user,hypothalamus,styled
+hippocampus-body,hippocampus,noun,hippocampus in the context of body,body,power_user,hippocampus,styled
+amygdala-body,amygdala,noun,amygdala in the context of body,body,power_user,amygdala,styled
+thalamus-body,thalamus,noun,thalamus in the context of body,body,power_user,thalamus,styled
+medulla-oblongata-body,medulla_oblongata,noun,medulla oblongata in the context of body,body,power_user,medulla oblongata,styled
+pituitary-gland-body,pituitary_gland,noun,pituitary gland in the context of body,body,power_user,pituitary gland,styled
+thyroid-gland-body,thyroid_gland,noun,thyroid gland in the context of body,body,power_user,thyroid gland,styled
+adrenal-gland-body,adrenal_gland,noun,adrenal gland in the context of body,body,power_user,adrenal gland,styled
+pancreas-body,pancreas,noun,pancreas in the context of body,body,power_user,pancreas,styled
+spleen-body,spleen,noun,spleen in the context of body,body,power_user,spleen,styled
+gallbladder-body,gallbladder,noun,gallbladder in the context of body,body,power_user,gallbladder,styled
+appendix-body,appendix,noun,appendix in the context of body,body,power_user,appendix,styled
+duodenum-body,duodenum,noun,duodenum in the context of body,body,power_user,duodenum,styled
+ileum-body,ileum,noun,ileum in the context of body,body,power_user,ileum,styled
+jejunum-body,jejunum,noun,jejunum in the context of body,body,power_user,jejunum,styled
+alveoli-body,alveoli,noun,alveoli in the context of body,body,power_user,alveoli,styled
+bronchioles-body,bronchioles,noun,bronchioles in the context of body,body,power_user,bronchioles,styled
+glomerulus-body,glomerulus,noun,glomerulus in the context of body,body,power_user,glomerulus,styled
+shirt-clothing,shirt,noun,shirt in the context of clothing,clothing,beginner,shirt,styled
+pants-clothing,pants,noun,pants in the context of clothing,clothing,beginner,pants,styled
+shorts-clothing,shorts,noun,shorts in the context of clothing,clothing,beginner,shorts,styled
+skirt-clothing,skirt,noun,skirt in the context of clothing,clothing,beginner,skirt,styled
+dress-clothing,dress,noun,dress in the context of clothing,clothing,beginner,dress,styled
+jacket-clothing,jacket,noun,jacket in the context of clothing,clothing,beginner,jacket,styled
+coat-clothing,coat,noun,coat in the context of clothing,clothing,beginner,coat,styled
+hat-clothing,hat,noun,hat in the context of clothing,clothing,beginner,hat,styled
+cap-clothing,cap,noun,cap in the context of clothing,clothing,beginner,cap,styled
+socks-clothing,socks,noun,socks in the context of clothing,clothing,beginner,socks,styled
+shoes-clothing,shoes,noun,shoes in the context of clothing,clothing,beginner,shoes,styled
+boots-clothing,boots,noun,boots in the context of clothing,clothing,beginner,boots,styled
+belt-clothing,belt,noun,belt in the context of clothing,clothing,beginner,belt,styled
+tie-clothing,tie,noun,tie in the context of clothing,clothing,beginner,tie,styled
+scarf-clothing,scarf,noun,scarf in the context of clothing,clothing,beginner,scarf,styled
+gloves-clothing,gloves,noun,gloves in the context of clothing,clothing,beginner,gloves,styled
+underwear-clothing,underwear,noun,underwear in the context of clothing,clothing,beginner,underwear,styled
+sweater-clothing,sweater,noun,sweater in the context of clothing,clothing,beginner,sweater,styled
+vest-clothing,vest,noun,vest in the context of clothing,clothing,beginner,vest,styled
+jeans-clothing,jeans,noun,jeans in the context of clothing,clothing,beginner,jeans,styled
+blouse-clothing,blouse,noun,blouse in the context of clothing,clothing,intermediate,blouse,styled
+cardigan-clothing,cardigan,noun,cardigan in the context of clothing,clothing,intermediate,cardigan,styled
+hoodie-clothing,hoodie,noun,hoodie in the context of clothing,clothing,intermediate,hoodie,styled
+trench-coat-clothing,trench_coat,noun,trench coat in the context of clothing,clothing,intermediate,trench coat,styled
+blazer-clothing,blazer,noun,blazer in the context of clothing,clothing,intermediate,blazer,styled
+waistcoat-clothing,waistcoat,noun,waistcoat in the context of clothing,clothing,intermediate,waistcoat,styled
+tuxedo-clothing,tuxedo,noun,tuxedo in the context of clothing,clothing,intermediate,tuxedo,styled
+gown-clothing,gown,noun,gown in the context of clothing,clothing,intermediate,gown,styled
+kimono-clothing,kimono,noun,kimono in the context of clothing,clothing,intermediate,kimono,styled
+sarong-clothing,sarong,noun,sarong in the context of clothing,clothing,intermediate,sarong,styled
+poncho-clothing,poncho,noun,poncho in the context of clothing,clothing,intermediate,poncho,styled
+cloak-clothing,cloak,noun,cloak in the context of clothing,clothing,intermediate,cloak,styled
+shawl-clothing,shawl,noun,shawl in the context of clothing,clothing,intermediate,shawl,styled
+beret-clothing,beret,noun,beret in the context of clothing,clothing,intermediate,beret,styled
+fedora-clothing,fedora,noun,fedora in the context of clothing,clothing,intermediate,fedora,styled
+bow-tie-clothing,bow_tie,noun,bow tie in the context of clothing,clothing,intermediate,bow tie,styled
+cufflinks-clothing,cufflinks,noun,cufflinks in the context of clothing,clothing,intermediate,cufflinks,styled
+suspenders-clothing,suspenders,noun,suspenders in the context of clothing,clothing,intermediate,suspenders,styled
+leggings-clothing,leggings,noun,leggings in the context of clothing,clothing,intermediate,leggings,styled
+tights-clothing,tights,noun,tights in the context of clothing,clothing,intermediate,tights,styled
+peacoat-clothing,peacoat,noun,peacoat in the context of clothing,clothing,advanced,peacoat,styled
+duffel-coat-clothing,duffel_coat,noun,duffel coat in the context of clothing,clothing,advanced,duffel coat,styled
+parka-clothing,parka,noun,parka in the context of clothing,clothing,advanced,parka,styled
+windbreaker-clothing,windbreaker,noun,windbreaker in the context of clothing,clothing,advanced,windbreaker,styled
+raincoat-clothing,raincoat,noun,raincoat in the context of clothing,clothing,advanced,raincoat,styled
+puffer-jacket-clothing,puffer_jacket,noun,puffer jacket in the context of clothing,clothing,advanced,puffer jacket,styled
+bomber-jacket-clothing,bomber_jacket,noun,bomber jacket in the context of clothing,clothing,advanced,bomber jacket,styled
+leather-jacket-clothing,leather_jacket,noun,leather jacket in the context of clothing,clothing,advanced,leather jacket,styled
+denim-jacket-clothing,denim_jacket,noun,denim jacket in the context of clothing,clothing,advanced,denim jacket,styled
+bolero-clothing,bolero,noun,bolero in the context of clothing,clothing,advanced,bolero,styled
+corset-clothing,corset,noun,corset in the context of clothing,clothing,advanced,corset,styled
+bustier-clothing,bustier,noun,bustier in the context of clothing,clothing,advanced,bustier,styled
+crinoline-clothing,crinoline,noun,crinoline in the context of clothing,clothing,advanced,crinoline,styled
+farthingale-clothing,farthingale,noun,farthingale in the context of clothing,clothing,advanced,farthingale,styled
+doublet-clothing,doublet,noun,doublet in the context of clothing,clothing,advanced,doublet,styled
+tabard-clothing,tabard,noun,tabard in the context of clothing,clothing,advanced,tabard,styled
+surcoat-clothing,surcoat,noun,surcoat in the context of clothing,clothing,advanced,surcoat,styled
+tunic-clothing,tunic,noun,tunic in the context of clothing,clothing,advanced,tunic,styled
+kilt-clothing,kilt,noun,kilt in the context of clothing,clothing,advanced,kilt,styled
+sash-clothing,sash,noun,sash in the context of clothing,clothing,advanced,sash,styled
+cravat-clothing,cravat,noun,cravat in the context of clothing,clothing,power_user,cravat,styled
+ascot-clothing,ascot,noun,ascot in the context of clothing,clothing,power_user,ascot,styled
+stock-tie-clothing,stock_tie,noun,stock tie in the context of clothing,clothing,power_user,stock tie,styled
+bolo-tie-clothing,bolo_tie,noun,bolo tie in the context of clothing,clothing,power_user,bolo tie,styled
+cummerbund-clothing,cummerbund,noun,cummerbund in the context of clothing,clothing,power_user,cummerbund,styled
+spats-clothing,spats,noun,spats in the context of clothing,clothing,power_user,spats,styled
+gaiter-clothing,gaiter,noun,gaiter in the context of clothing,clothing,power_user,gaiter,styled
+puttee-clothing,puttee,noun,puttee in the context of clothing,clothing,power_user,puttee,styled
+leggings-armor-clothing,leggings_armor,noun,leggings armor in the context of clothing,clothing,power_user,leggings armor,styled
+chainmail-clothing,chainmail,noun,chainmail in the context of clothing,clothing,power_user,chainmail,styled
+hauberk-clothing,hauberk,noun,hauberk in the context of clothing,clothing,power_user,hauberk,styled
+cuirass-clothing,cuirass,noun,cuirass in the context of clothing,clothing,power_user,cuirass,styled
+pauldron-clothing,pauldron,noun,pauldron in the context of clothing,clothing,power_user,pauldron,styled
+gauntlet-clothing,gauntlet,noun,gauntlet in the context of clothing,clothing,power_user,gauntlet,styled
+greave-clothing,greave,noun,greave in the context of clothing,clothing,power_user,greave,styled
+tassets-clothing,tassets,noun,tassets in the context of clothing,clothing,power_user,tassets,styled
+couter-clothing,couter,noun,couter in the context of clothing,clothing,power_user,couter,styled
+vambrace-clothing,vambrace,noun,vambrace in the context of clothing,clothing,power_user,vambrace,styled
+gorget-clothing,gorget,noun,gorget in the context of clothing,clothing,power_user,gorget,styled
+helm-clothing,helm,noun,helm in the context of clothing,clothing,power_user,helm,styled
+red-colors,red,adjective,describing something as red,colors,beginner,a scene showing red,styled
+blue-colors,blue,adjective,describing something as blue,colors,beginner,a scene showing blue,styled
+green-colors,green,adjective,describing something as green,colors,beginner,a scene showing green,styled
+yellow-colors,yellow,adjective,describing something as yellow,colors,beginner,a scene showing yellow,styled
+black-colors,black,adjective,describing something as black,colors,beginner,a scene showing black,styled
+white-colors,white,adjective,describing something as white,colors,beginner,a scene showing white,styled
+orange-colors,orange,adjective,describing something as orange,colors,beginner,a scene showing orange,styled
+pink-colors,pink,adjective,describing something as pink,colors,beginner,a scene showing pink,styled
+purple-colors,purple,adjective,describing something as purple,colors,beginner,a scene showing purple,styled
+brown-colors,brown,adjective,describing something as brown,colors,beginner,a scene showing brown,styled
+gray-colors,gray,adjective,describing something as gray,colors,beginner,a scene showing gray,styled
+gold-colors,gold,adjective,describing something as gold,colors,beginner,a scene showing gold,styled
+silver-colors,silver,adjective,describing something as silver,colors,beginner,a scene showing silver,styled
+beige-colors,beige,adjective,describing something as beige,colors,beginner,a scene showing beige,styled
+navy-colors,navy,adjective,describing something as navy,colors,beginner,a scene showing navy,styled
+lime-colors,lime,adjective,describing something as lime,colors,beginner,a scene showing lime,styled
+teal-colors,teal,adjective,describing something as teal,colors,beginner,a scene showing teal,styled
+coral-colors,coral,adjective,describing something as coral,colors,beginner,a scene showing coral,styled
+mint-colors,mint,adjective,describing something as mint,colors,beginner,a scene showing mint,styled
+peach-colors,peach,adjective,describing something as peach,colors,beginner,a scene showing peach,styled
+crimson-colors,crimson,adjective,describing something as crimson,colors,intermediate,a scene showing crimson,styled
+scarlet-colors,scarlet,adjective,describing something as scarlet,colors,intermediate,a scene showing scarlet,styled
+burgundy-colors,burgundy,adjective,describing something as burgundy,colors,intermediate,a scene showing burgundy,styled
+maroon-colors,maroon,adjective,describing something as maroon,colors,intermediate,a scene showing maroon,styled
+magenta-colors,magenta,adjective,describing something as magenta,colors,intermediate,a scene showing magenta,styled
+violet-colors,violet,adjective,describing something as violet,colors,intermediate,a scene showing violet,styled
+indigo-colors,indigo,adjective,describing something as indigo,colors,intermediate,a scene showing indigo,styled
+turquoise-colors,turquoise,adjective,describing something as turquoise,colors,intermediate,a scene showing turquoise,styled
+aquamarine-colors,aquamarine,adjective,describing something as aquamarine,colors,intermediate,a scene showing aquamarine,styled
+chartreuse-colors,chartreuse,adjective,describing something as chartreuse,colors,intermediate,a scene showing chartreuse,styled
+olive-colors,olive,adjective,describing something as olive,colors,intermediate,a scene showing olive,styled
+khaki-colors,khaki,adjective,describing something as khaki,colors,intermediate,a scene showing khaki,styled
+tan-colors,tan,adjective,describing something as tan,colors,intermediate,a scene showing tan,styled
+taupe-colors,taupe,adjective,describing something as taupe,colors,intermediate,a scene showing taupe,styled
+plum-colors,plum,adjective,describing something as plum,colors,intermediate,a scene showing plum,styled
+lavender-colors,lavender,adjective,describing something as lavender,colors,intermediate,a scene showing lavender,styled
+lilac-colors,lilac,adjective,describing something as lilac,colors,intermediate,a scene showing lilac,styled
+fuchsia-colors,fuchsia,adjective,describing something as fuchsia,colors,intermediate,a scene showing fuchsia,styled
+salmon-colors,salmon,adjective,describing something as salmon,colors,intermediate,a scene showing salmon,styled
+coral-reef-colors,coral_reef,noun,coral reef in the context of colors,colors,intermediate,coral reef,styled
+cerulean-colors,cerulean,adjective,describing something as cerulean,colors,advanced,a scene showing cerulean,styled
+ultramarine-colors,ultramarine,adjective,describing something as ultramarine,colors,advanced,a scene showing ultramarine,styled
+periwinkle-colors,periwinkle,adjective,describing something as periwinkle,colors,advanced,a scene showing periwinkle,styled
+sapphire-colors,sapphire,adjective,describing something as sapphire,colors,advanced,a scene showing sapphire,styled
+azure-colors,azure,adjective,describing something as azure,colors,advanced,a scene showing azure,styled
+lapis-colors,lapis,adjective,describing something as lapis,colors,advanced,a scene showing lapis,styled
+vermillion-colors,vermillion,adjective,describing something as vermillion,colors,advanced,a scene showing vermillion,styled
+cinnabar-colors,cinnabar,adjective,describing something as cinnabar,colors,advanced,a scene showing cinnabar,styled
+ochre-colors,ochre,adjective,describing something as ochre,colors,advanced,a scene showing ochre,styled
+sienna-colors,sienna,adjective,describing something as sienna,colors,advanced,a scene showing sienna,styled
+umber-colors,umber,adjective,describing something as umber,colors,advanced,a scene showing umber,styled
+sepia-colors,sepia,adjective,describing something as sepia,colors,advanced,a scene showing sepia,styled
+terracotta-colors,terracotta,adjective,describing something as terracotta,colors,advanced,a scene showing terracotta,styled
+heliotrope-colors,heliotrope,adjective,describing something as heliotrope,colors,advanced,a scene showing heliotrope,styled
+mauve-colors,mauve,adjective,describing something as mauve,colors,advanced,a scene showing mauve,styled
+aubergine-colors,aubergine,adjective,describing something as aubergine,colors,advanced,a scene showing aubergine,styled
+celadon-colors,celadon,adjective,describing something as celadon,colors,advanced,a scene showing celadon,styled
+jade-colors,jade,adjective,describing something as jade,colors,advanced,a scene showing jade,styled
+malachite-colors,malachite,adjective,describing something as malachite,colors,advanced,a scene showing malachite,styled
+vermilion-colors,vermilion,adjective,describing something as vermilion,colors,advanced,a scene showing vermilion,styled
+iridescent-colors,iridescent,adjective,describing something as iridescent,colors,power_user,a scene showing iridescent,styled
+opalescent-colors,opalescent,adjective,describing something as opalescent,colors,power_user,a scene showing opalescent,styled
+translucent-colors,translucent,adjective,describing something as translucent,colors,power_user,a scene showing translucent,styled
+chromatic-colors,chromatic,adjective,describing something as chromatic,colors,power_user,a scene showing chromatic,styled
+monochromatic-colors,monochromatic,adjective,describing something as monochromatic,colors,power_user,a scene showing monochromatic,styled
+polychromatic-colors,polychromatic,adjective,describing something as polychromatic,colors,power_user,a scene showing polychromatic,styled
+achromatic-colors,achromatic,adjective,describing something as achromatic,colors,power_user,a scene showing achromatic,styled
+dichroic-colors,dichroic,adjective,describing something as dichroic,colors,power_user,a scene showing dichroic,styled
+fluorescent-colors,fluorescent,adjective,describing something as fluorescent,colors,power_user,a scene showing fluorescent,styled
+phosphorescent-colors,phosphorescent,adjective,describing something as phosphorescent,colors,power_user,a scene showing phosphorescent,styled
+luminous-colors,luminous,adjective,describing something as luminous,colors,power_user,a scene showing luminous,styled
+metallic-flake-colors,metallic_flake,noun,metallic flake in the context of colors,colors,power_user,metallic flake,styled
+pearlescent-colors,pearlescent,adjective,describing something as pearlescent,colors,power_user,a scene showing pearlescent,styled
+holographic-colors,holographic,adjective,describing something as holographic,colors,power_user,a scene showing holographic,styled
+matte-colors,matte,adjective,describing something as matte,colors,power_user,a scene showing matte,styled
+glossy-colors,glossy,adjective,describing something as glossy,colors,power_user,a scene showing glossy,styled
+satin-colors,satin,adjective,describing something as satin,colors,power_user,a scene showing satin,styled
+brushed-colors,brushed,adjective,describing something as brushed,colors,power_user,a scene showing brushed,styled
+anodized-colors,anodized,adjective,describing something as anodized,colors,power_user,a scene showing anodized,styled
+patina-colors,patina,noun,patina in the context of colors,colors,power_user,patina,styled
+one-numbers,one,adjective,describing something as one,numbers,beginner,a scene showing one,styled
+two-numbers,two,adjective,describing something as two,numbers,beginner,a scene showing two,styled
+three-numbers,three,adjective,describing something as three,numbers,beginner,a scene showing three,styled
+four-numbers,four,adjective,describing something as four,numbers,beginner,a scene showing four,styled
+five-numbers,five,adjective,describing something as five,numbers,beginner,a scene showing five,styled
+six-numbers,six,adjective,describing something as six,numbers,beginner,a scene showing six,styled
+seven-numbers,seven,adjective,describing something as seven,numbers,beginner,a scene showing seven,styled
+eight-numbers,eight,adjective,describing something as eight,numbers,beginner,a scene showing eight,styled
+nine-numbers,nine,adjective,describing something as nine,numbers,beginner,a scene showing nine,styled
+ten-numbers,ten,adjective,describing something as ten,numbers,beginner,a scene showing ten,styled
+first-numbers,first,adjective,describing something as first,numbers,beginner,a scene showing first,styled
+second-numbers,second,adjective,describing something as second,numbers,beginner,a scene showing second,styled
+third-numbers,third,adjective,describing something as third,numbers,beginner,a scene showing third,styled
+fourth-numbers,fourth,adjective,describing something as fourth,numbers,beginner,a scene showing fourth,styled
+fifth-numbers,fifth,adjective,describing something as fifth,numbers,beginner,a scene showing fifth,styled
+zero-numbers,zero,adjective,describing something as zero,numbers,beginner,a scene showing zero,styled
+half-numbers,half,adjective,describing something as half,numbers,beginner,a scene showing half,styled
+quarter-numbers,quarter,adjective,describing something as quarter,numbers,beginner,a scene showing quarter,styled
+double-numbers,double,adjective,describing something as double,numbers,beginner,a scene showing double,styled
+triple-numbers,triple,adjective,describing something as triple,numbers,beginner,a scene showing triple,styled
+eleven-numbers,eleven,adjective,describing something as eleven,numbers,intermediate,a scene showing eleven,styled
+twelve-numbers,twelve,adjective,describing something as twelve,numbers,intermediate,a scene showing twelve,styled
+thirteen-numbers,thirteen,adjective,describing something as thirteen,numbers,intermediate,a scene showing thirteen,styled
+fourteen-numbers,fourteen,adjective,describing something as fourteen,numbers,intermediate,a scene showing fourteen,styled
+fifteen-numbers,fifteen,adjective,describing something as fifteen,numbers,intermediate,a scene showing fifteen,styled
+sixteen-numbers,sixteen,adjective,describing something as sixteen,numbers,intermediate,a scene showing sixteen,styled
+seventeen-numbers,seventeen,adjective,describing something as seventeen,numbers,intermediate,a scene showing seventeen,styled
+eighteen-numbers,eighteen,adjective,describing something as eighteen,numbers,intermediate,a scene showing eighteen,styled
+nineteen-numbers,nineteen,adjective,describing something as nineteen,numbers,intermediate,a scene showing nineteen,styled
+twenty-numbers,twenty,adjective,describing something as twenty,numbers,intermediate,a scene showing twenty,styled
+thirty-numbers,thirty,adjective,describing something as thirty,numbers,intermediate,a scene showing thirty,styled
+forty-numbers,forty,adjective,describing something as forty,numbers,intermediate,a scene showing forty,styled
+fifty-numbers,fifty,adjective,describing something as fifty,numbers,intermediate,a scene showing fifty,styled
+sixty-numbers,sixty,adjective,describing something as sixty,numbers,intermediate,a scene showing sixty,styled
+seventy-numbers,seventy,adjective,describing something as seventy,numbers,intermediate,a scene showing seventy,styled
+eighty-numbers,eighty,adjective,describing something as eighty,numbers,intermediate,a scene showing eighty,styled
+ninety-numbers,ninety,adjective,describing something as ninety,numbers,intermediate,a scene showing ninety,styled
+hundred-numbers,hundred,adjective,describing something as hundred,numbers,intermediate,a scene showing hundred,styled
+thousand-numbers,thousand,adjective,describing something as thousand,numbers,intermediate,a scene showing thousand,styled
+million-numbers,million,adjective,describing something as million,numbers,intermediate,a scene showing million,styled
+dozen-numbers,dozen,noun,dozen in the context of numbers,numbers,advanced,dozen,styled
+score-numbers,score,noun,score in the context of numbers,numbers,advanced,score,styled
+gross-numbers,gross,noun,gross in the context of numbers,numbers,advanced,gross,styled
+baker-dozen-numbers,baker_dozen,noun,baker dozen in the context of numbers,numbers,advanced,baker dozen,styled
+myriad-numbers,myriad,noun,myriad in the context of numbers,numbers,advanced,myriad,styled
+billion-numbers,billion,noun,billion in the context of numbers,numbers,advanced,billion,styled
+trillion-numbers,trillion,noun,trillion in the context of numbers,numbers,advanced,trillion,styled
+quadrillion-numbers,quadrillion,noun,quadrillion in the context of numbers,numbers,advanced,quadrillion,styled
+quintillion-numbers,quintillion,noun,quintillion in the context of numbers,numbers,advanced,quintillion,styled
+sextillion-numbers,sextillion,noun,sextillion in the context of numbers,numbers,advanced,sextillion,styled
+octillion-numbers,octillion,noun,octillion in the context of numbers,numbers,advanced,octillion,styled
+googol-numbers,googol,noun,googol in the context of numbers,numbers,advanced,googol,styled
+googolplex-numbers,googolplex,noun,googolplex in the context of numbers,numbers,advanced,googolplex,styled
+factorial-numbers,factorial,noun,factorial in the context of numbers,numbers,advanced,factorial,styled
+exponent-numbers,exponent,noun,exponent in the context of numbers,numbers,advanced,exponent,styled
+logarithm-numbers,logarithm,noun,logarithm in the context of numbers,numbers,advanced,logarithm,styled
+percentage-numbers,percentage,noun,percentage in the context of numbers,numbers,advanced,percentage,styled
+fraction-numbers,fraction,noun,fraction in the context of numbers,numbers,advanced,fraction,styled
+decimal-numbers,decimal,noun,decimal in the context of numbers,numbers,advanced,decimal,styled
+integer-numbers,integer,noun,integer in the context of numbers,numbers,advanced,integer,styled
+fibonacci-numbers,fibonacci,noun,fibonacci in the context of numbers,numbers,power_user,fibonacci,styled
+prime-number-numbers,prime_number,noun,prime number in the context of numbers,numbers,power_user,prime number,styled
+composite-number-numbers,composite_number,noun,composite number in the context of numbers,numbers,power_user,composite number,styled
+perfect-number-numbers,perfect_number,noun,perfect number in the context of numbers,numbers,power_user,perfect number,styled
+amicable-number-numbers,amicable_number,noun,amicable number in the context of numbers,numbers,power_user,amicable number,styled
+transcendental-number-numbers,transcendental_number,noun,transcendental number in the context of numbers,numbers,power_user,transcendental number,styled
+irrational-number-numbers,irrational_number,noun,irrational number in the context of numbers,numbers,power_user,irrational number,styled
+imaginary-number-numbers,imaginary_number,noun,imaginary number in the context of numbers,numbers,power_user,imaginary number,styled
+complex-number-numbers,complex_number,noun,complex number in the context of numbers,numbers,power_user,complex number,styled
+quaternion-numbers,quaternion,noun,quaternion in the context of numbers,numbers,power_user,quaternion,styled
+octonion-numbers,octonion,noun,octonion in the context of numbers,numbers,power_user,octonion,styled
+cardinality-numbers,cardinality,noun,cardinality in the context of numbers,numbers,power_user,cardinality,styled
+ordinality-numbers,ordinality,noun,ordinality in the context of numbers,numbers,power_user,ordinality,styled
+countable-infinity-numbers,countable_infinity,noun,countable infinity in the context of numbers,numbers,power_user,countable infinity,styled
+uncountable-infinity-numbers,uncountable_infinity,noun,uncountable infinity in the context of numbers,numbers,power_user,uncountable infinity,styled
+aleph-null-numbers,aleph_null,noun,aleph null in the context of numbers,numbers,power_user,aleph null,styled
+set-theory-cardinal-numbers,set_theory_cardinal,noun,set theory cardinal in the context of numbers,numbers,power_user,set theory cardinal,styled
+golden-ratio-numbers,golden_ratio,noun,golden ratio in the context of numbers,numbers,power_user,golden ratio,styled
+euler-number-numbers,euler_number,noun,euler number in the context of numbers,numbers,power_user,euler number,styled
+pi-constant-numbers,pi_constant,noun,pi constant in the context of numbers,numbers,power_user,pi constant,styled
+morning-time,morning,noun,morning in the context of time,time,beginner,morning,styled
+afternoon-time,afternoon,noun,afternoon in the context of time,time,beginner,afternoon,styled
+evening-time,evening,noun,evening in the context of time,time,beginner,evening,styled
+night-time,night,noun,night in the context of time,time,beginner,night,styled
+today-time,today,noun,today in the context of time,time,beginner,today,styled
+tomorrow-time,tomorrow,noun,tomorrow in the context of time,time,beginner,tomorrow,styled
+yesterday-time,yesterday,noun,yesterday in the context of time,time,beginner,yesterday,styled
+hour-time,hour,noun,hour in the context of time,time,beginner,hour,styled
+minute-time,minute,noun,minute in the context of time,time,beginner,minute,styled
+second-time,second,adjective,describing something as second,time,beginner,a scene showing second,styled
+week-time,week,noun,week in the context of time,time,beginner,week,styled
+month-time,month,noun,month in the context of time,time,beginner,month,styled
+year-time,year,noun,year in the context of time,time,beginner,year,styled
+monday-time,monday,noun,monday in the context of time,time,beginner,monday,styled
+tuesday-time,tuesday,noun,tuesday in the context of time,time,beginner,tuesday,styled
+wednesday-time,wednesday,noun,wednesday in the context of time,time,beginner,wednesday,styled
+thursday-time,thursday,noun,thursday in the context of time,time,beginner,thursday,styled
+friday-time,friday,noun,friday in the context of time,time,beginner,friday,styled
+saturday-time,saturday,noun,saturday in the context of time,time,beginner,saturday,styled
+sunday-time,sunday,noun,sunday in the context of time,time,beginner,sunday,styled
+dawn-time,dawn,noun,dawn in the context of time,time,intermediate,dawn,styled
+dusk-time,dusk,noun,dusk in the context of time,time,intermediate,dusk,styled
+midnight-time,midnight,noun,midnight in the context of time,time,intermediate,midnight,styled
+noon-time,noon,noun,noon in the context of time,time,intermediate,noon,styled
+daybreak-time,daybreak,noun,daybreak in the context of time,time,intermediate,daybreak,styled
+sunset-time,sunset,noun,sunset in the context of time,time,intermediate,sunset,styled
+sunrise-time,sunrise,noun,sunrise in the context of time,time,intermediate,sunrise,styled
+fortnight-time,fortnight,noun,fortnight in the context of time,time,intermediate,fortnight,styled
+decade-time,decade,noun,decade in the context of time,time,intermediate,decade,styled
+century-time,century,noun,century in the context of time,time,intermediate,century,styled
+millennium-time,millennium,noun,millennium in the context of time,time,intermediate,millennium,styled
+leap-year-time,leap_year,noun,leap year in the context of time,time,intermediate,leap year,styled
+solstice-time,solstice,noun,solstice in the context of time,time,intermediate,solstice,styled
+equinox-time,equinox,noun,equinox in the context of time,time,intermediate,equinox,styled
+deadline-time,deadline,noun,deadline in the context of time,time,intermediate,deadline,styled
+schedule-time,schedule,noun,schedule in the context of time,time,intermediate,schedule,styled
+timetable-time,timetable,noun,timetable in the context of time,time,intermediate,timetable,styled
+duration-time,duration,noun,duration in the context of time,time,intermediate,duration,styled
+interval-time,interval,noun,interval in the context of time,time,intermediate,interval,styled
+epoch-time,epoch,noun,epoch in the context of time,time,intermediate,epoch,styled
+chronology-time,chronology,noun,chronology in the context of time,time,advanced,chronology,styled
+eternity-time,eternity,noun,eternity in the context of time,time,advanced,eternity,styled
+perpetuity-time,perpetuity,noun,perpetuity in the context of time,time,advanced,perpetuity,styled
+simultaneity-time,simultaneity,noun,simultaneity in the context of time,time,advanced,simultaneity,styled
+synchronization-time,synchronization,noun,synchronization in the context of time,time,advanced,synchronization,styled
+chronometer-time,chronometer,noun,chronometer in the context of time,time,advanced,chronometer,styled
+calendar-month-time,calendar_month,noun,calendar month in the context of time,time,advanced,calendar month,styled
+lunar-cycle-time,lunar_cycle,noun,lunar cycle in the context of time,time,advanced,lunar cycle,styled
+sidereal-day-time,sidereal_day,noun,sidereal day in the context of time,time,advanced,sidereal day,styled
+solar-day-time,solar_day,noun,solar day in the context of time,time,advanced,solar day,styled
+zeitgeist-time,zeitgeist,noun,zeitgeist in the context of time,time,advanced,zeitgeist,styled
+temporal-time,temporal,noun,temporal in the context of time,time,advanced,temporal,styled
+transient-time,transient,noun,transient in the context of time,time,advanced,transient,styled
+ephemeral-time,ephemeral,noun,ephemeral in the context of time,time,advanced,ephemeral,styled
+fleeting-time,fleeting,noun,fleeting in the context of time,time,advanced,fleeting,styled
+era-time,era,noun,era in the context of time,time,advanced,era,styled
+age-time,age,noun,age in the context of time,time,advanced,age,styled
+period-time,period,noun,period in the context of time,time,advanced,period,styled
+season-time,season,noun,season in the context of time,time,advanced,season,styled
+quarter-time,quarter,adjective,describing something as quarter,time,advanced,a scene showing quarter,styled
+planck-time-time,planck_time,noun,planck time in the context of time,time,power_user,planck time,styled
+nanosecond-time,nanosecond,noun,nanosecond in the context of time,time,power_user,nanosecond,styled
+picosecond-time,picosecond,noun,picosecond in the context of time,time,power_user,picosecond,styled
+femtosecond-time,femtosecond,noun,femtosecond in the context of time,time,power_user,femtosecond,styled
+attosecond-time,attosecond,noun,attosecond in the context of time,time,power_user,attosecond,styled
+geologic-time-time,geologic_time,noun,geologic time in the context of time,time,power_user,geologic time,styled
+half-life-time,half_life,noun,half life in the context of time,time,power_user,half life,styled
+radioactive-decay-time,radioactive_decay,noun,radioactive decay in the context of time,time,power_user,radioactive decay,styled
+cosmic-year-time,cosmic_year,noun,cosmic year in the context of time,time,power_user,cosmic year,styled
+light-year-time,light_year,noun,light year in the context of time,time,power_user,light year,styled
+parsec-time,parsec,noun,parsec in the context of time,time,power_user,parsec,styled
+astronomical-unit-time,astronomical_unit,noun,astronomical unit in the context of time,time,power_user,astronomical unit,styled
+time-dilation-time,time_dilation,noun,time dilation in the context of time,time,power_user,time dilation,styled
+spacetime-time,spacetime,noun,spacetime in the context of time,time,power_user,spacetime,styled
+timeline-divergence-time,timeline_divergence,noun,timeline divergence in the context of time,time,power_user,timeline divergence,styled
+butterfly-effect-time,butterfly_effect,noun,butterfly effect in the context of time,time,power_user,butterfly effect,styled
+predestination-time,predestination,noun,predestination in the context of time,time,power_user,predestination,styled
+causality-time,causality,noun,causality in the context of time,time,power_user,causality,styled
+retrocausality-time,retrocausality,noun,retrocausality in the context of time,time,power_user,retrocausality,styled
+chronon-time,chronon,noun,chronon in the context of time,time,power_user,chronon,styled
+sunny-weather,sunny,adjective,describing something as sunny,weather,beginner,a scene showing sunny,styled
+rainy-weather,rainy,adjective,describing something as rainy,weather,beginner,a scene showing rainy,styled
+cloudy-weather,cloudy,adjective,describing something as cloudy,weather,beginner,a scene showing cloudy,styled
+windy-weather,windy,adjective,describing something as windy,weather,beginner,a scene showing windy,styled
+snowy-weather,snowy,adjective,describing something as snowy,weather,beginner,a scene showing snowy,styled
+foggy-weather,foggy,adjective,describing something as foggy,weather,beginner,a scene showing foggy,styled
+stormy-weather,stormy,adjective,describing something as stormy,weather,beginner,a scene showing stormy,styled
+hot-weather,hot,adjective,describing something as hot,weather,beginner,a scene showing hot,styled
+cold-weather,cold,adjective,describing something as cold,weather,beginner,a scene showing cold,styled
+warm-weather,warm,adjective,describing something as warm,weather,beginner,a scene showing warm,styled
+cool-weather,cool,adjective,describing something as cool,weather,beginner,a scene showing cool,styled
+dry-weather,dry,adjective,describing something as dry,weather,beginner,a scene showing dry,styled
+wet-weather,wet,adjective,describing something as wet,weather,beginner,a scene showing wet,styled
+rain-weather,rain,noun,rain in the context of weather,weather,beginner,rain,styled
+snow-weather,snow,noun,snow in the context of weather,weather,beginner,snow,styled
+ice-weather,ice,noun,ice in the context of weather,weather,beginner,ice,styled
+hail-weather,hail,noun,hail in the context of weather,weather,beginner,hail,styled
+thunder-weather,thunder,noun,thunder in the context of weather,weather,beginner,thunder,styled
+lightning-weather,lightning,noun,lightning in the context of weather,weather,beginner,lightning,styled
+rainbow-weather,rainbow,noun,rainbow in the context of weather,weather,beginner,rainbow,styled
+drizzle-weather,drizzle,noun,drizzle in the context of weather,weather,intermediate,drizzle,styled
+downpour-weather,downpour,noun,downpour in the context of weather,weather,intermediate,downpour,styled
+shower-weather,shower,noun,shower in the context of weather,weather,intermediate,shower,styled
+blizzard-weather,blizzard,noun,blizzard in the context of weather,weather,intermediate,blizzard,styled
+snowflake-weather,snowflake,noun,snowflake in the context of weather,weather,intermediate,snowflake,styled
+frost-weather,frost,noun,frost in the context of weather,weather,intermediate,frost,styled
+dew-weather,dew,noun,dew in the context of weather,weather,intermediate,dew,styled
+mist-weather,mist,noun,mist in the context of weather,weather,intermediate,mist,styled
+haze-weather,haze,noun,haze in the context of weather,weather,intermediate,haze,styled
+smog-weather,smog,noun,smog in the context of weather,weather,intermediate,smog,styled
+breeze-weather,breeze,noun,breeze in the context of weather,weather,intermediate,breeze,styled
+gust-weather,gust,noun,gust in the context of weather,weather,intermediate,gust,styled
+gale-weather,gale,noun,gale in the context of weather,weather,intermediate,gale,styled
+hurricane-weather,hurricane,noun,hurricane in the context of weather,weather,intermediate,hurricane,styled
+typhoon-weather,typhoon,noun,typhoon in the context of weather,weather,intermediate,typhoon,styled
+cyclone-weather,cyclone,noun,cyclone in the context of weather,weather,intermediate,cyclone,styled
+tornado-weather,tornado,noun,tornado in the context of weather,weather,intermediate,tornado,styled
+drought-weather,drought,noun,drought in the context of weather,weather,intermediate,drought,styled
+flood-weather,flood,noun,flood in the context of weather,weather,intermediate,flood,styled
+heatwave-weather,heatwave,noun,heatwave in the context of weather,weather,intermediate,heatwave,styled
+barometric-weather,barometric,adjective,describing something as barometric,weather,advanced,a scene showing barometric,styled
+humidity-weather,humidity,noun,humidity in the context of weather,weather,advanced,humidity,styled
+celsius-weather,celsius,noun,celsius in the context of weather,weather,advanced,celsius,styled
+fahrenheit-weather,fahrenheit,noun,fahrenheit in the context of weather,weather,advanced,fahrenheit,styled
+isobar-weather,isobar,noun,isobar in the context of weather,weather,advanced,isobar,styled
+front-warm-weather,front_warm,noun,front warm in the context of weather,weather,advanced,front warm,styled
+front-cold-weather,front_cold,noun,front cold in the context of weather,weather,advanced,front cold,styled
+stationary-front-weather,stationary_front,noun,stationary front in the context of weather,weather,advanced,stationary front,styled
+occluded-front-weather,occluded_front,noun,occluded front in the context of weather,weather,advanced,occluded front,styled
+microclimate-weather,microclimate,noun,microclimate in the context of weather,weather,advanced,microclimate,styled
+greenhouse-effect-weather,greenhouse_effect,noun,greenhouse effect in the context of weather,weather,advanced,greenhouse effect,styled
+ozone-layer-weather,ozone_layer,noun,ozone layer in the context of weather,weather,advanced,ozone layer,styled
+el-nino-weather,el_nino,noun,el nino in the context of weather,weather,advanced,el nino,styled
+la-nina-weather,la_nina,noun,la nina in the context of weather,weather,advanced,la nina,styled
+jet-stream-weather,jet_stream,noun,jet stream in the context of weather,weather,advanced,jet stream,styled
+gulf-stream-weather,gulf_stream,noun,gulf stream in the context of weather,weather,advanced,gulf stream,styled
+monsoon-weather,monsoon,noun,monsoon in the context of weather,weather,advanced,monsoon,styled
+chinook-wind-weather,chinook_wind,noun,chinook wind in the context of weather,weather,advanced,chinook wind,styled
+sirocco-weather,sirocco,noun,sirocco in the context of weather,weather,advanced,sirocco,styled
+mistral-weather,mistral,noun,mistral in the context of weather,weather,advanced,mistral,styled
+coriolis-effect-weather,coriolis_effect,noun,coriolis effect in the context of weather,weather,power_user,coriolis effect,styled
+atmospheric-pressure-weather,atmospheric_pressure,noun,atmospheric pressure in the context of weather,weather,power_user,atmospheric pressure,styled
+hygrometer-weather,hygrometer,noun,hygrometer in the context of weather,weather,power_user,hygrometer,styled
+anemometer-weather,anemometer,noun,anemometer in the context of weather,weather,power_user,anemometer,styled
+barometer-weather,barometer,noun,barometer in the context of weather,weather,power_user,barometer,styled
+weather-balloon-weather,weather_balloon,noun,weather balloon in the context of weather,weather,power_user,weather balloon,styled
+doppler-radar-weather,doppler_radar,noun,doppler radar in the context of weather,weather,power_user,doppler radar,styled
+weather-satellite-weather,weather_satellite,noun,weather satellite in the context of weather,weather,power_user,weather satellite,styled
+climate-model-weather,climate_model,noun,climate model in the context of weather,weather,power_user,climate model,styled
+paleoclimatology-weather,paleoclimatology,noun,paleoclimatology in the context of weather,weather,power_user,paleoclimatology,styled
+ice-core-weather,ice_core,noun,ice core in the context of weather,weather,power_user,ice core,styled
+tree-ring-weather,tree_ring,noun,tree ring in the context of weather,weather,power_user,tree ring,styled
+proxy-data-weather,proxy_data,noun,proxy data in the context of weather,weather,power_user,proxy data,styled
+albedo-weather,albedo,noun,albedo in the context of weather,weather,power_user,albedo,styled
+cloud-seeding-weather,cloud_seeding,noun,cloud seeding in the context of weather,weather,power_user,cloud seeding,styled
+storm-chasing-weather,storm_chasing,noun,storm chasing in the context of weather,weather,power_user,storm chasing,styled
+mesocyclone-weather,mesocyclone,noun,mesocyclone in the context of weather,weather,power_user,mesocyclone,styled
+supercell-weather,supercell,noun,supercell in the context of weather,weather,power_user,supercell,styled
+microburst-weather,microburst,noun,microburst in the context of weather,weather,power_user,microburst,styled
+haboob-weather,haboob,noun,haboob in the context of weather,weather,power_user,haboob,styled
+map-travel,map,noun,map in the context of travel,travel,beginner,map,styled
+ticket-travel,ticket,noun,ticket in the context of travel,travel,beginner,ticket,styled
+passport-travel,passport,noun,passport in the context of travel,travel,beginner,passport,styled
+hotel-travel,hotel,noun,hotel in the context of travel,travel,beginner,hotel,styled
+airport-travel,airport,noun,airport in the context of travel,travel,beginner,airport,styled
+station-travel,station,noun,station in the context of travel,travel,beginner,station,styled
+suitcase-travel,suitcase,noun,suitcase in the context of travel,travel,beginner,suitcase,styled
+backpack-travel,backpack,noun,backpack in the context of travel,travel,beginner,backpack,styled
+camera-travel,camera,noun,camera in the context of travel,travel,beginner,camera,styled
+sunglasses-travel,sunglasses,noun,sunglasses in the context of travel,travel,beginner,sunglasses,styled
+guide-travel,guide,noun,guide in the context of travel,travel,beginner,guide,styled
+tour-travel,tour,noun,tour in the context of travel,travel,beginner,tour,styled
+trip-travel,trip,noun,trip in the context of travel,travel,beginner,trip,styled
+journey-travel,journey,noun,journey in the context of travel,travel,beginner,journey,styled
+flight-travel,flight,noun,flight in the context of travel,travel,beginner,flight,styled
+ferry-travel,ferry,noun,ferry in the context of travel,travel,beginner,ferry,styled
+hostel-travel,hostel,noun,hostel in the context of travel,travel,beginner,hostel,styled
+museum-travel,museum,noun,museum in the context of travel,travel,beginner,museum,styled
+beach-travel,beach,noun,beach in the context of travel,travel,beginner,beach,styled
+mountain-travel,mountain,noun,mountain in the context of travel,travel,beginner,mountain,styled
+itinerary-travel,itinerary,noun,itinerary in the context of travel,travel,intermediate,itinerary,styled
+reservation-travel,reservation,noun,reservation in the context of travel,travel,intermediate,reservation,styled
+boarding-pass-travel,boarding_pass,noun,boarding pass in the context of travel,travel,intermediate,boarding pass,styled
+customs-travel,customs,noun,customs in the context of travel,travel,intermediate,customs,styled
+visa-travel,visa,noun,visa in the context of travel,travel,intermediate,visa,styled
+currency-travel,currency,noun,currency in the context of travel,travel,intermediate,currency,styled
+exchange-rate-travel,exchange_rate,noun,exchange rate in the context of travel,travel,intermediate,exchange rate,styled
+backpacker-travel,backpacker,noun,backpacker in the context of travel,travel,intermediate,backpacker,styled
+sightseeing-travel,sightseeing,noun,sightseeing in the context of travel,travel,intermediate,sightseeing,styled
+landmark-travel,landmark,noun,landmark in the context of travel,travel,intermediate,landmark,styled
+monument-travel,monument,noun,monument in the context of travel,travel,intermediate,monument,styled
+cathedral-travel,cathedral,noun,cathedral in the context of travel,travel,intermediate,cathedral,styled
+castle-travel,castle,noun,castle in the context of travel,travel,intermediate,castle,styled
+ruins-travel,ruins,noun,ruins in the context of travel,travel,intermediate,ruins,styled
+excursion-travel,excursion,noun,excursion in the context of travel,travel,intermediate,excursion,styled
+expedition-travel,expedition,noun,expedition in the context of travel,travel,intermediate,expedition,styled
+voyage-travel,voyage,noun,voyage in the context of travel,travel,intermediate,voyage,styled
+cruise-travel,cruise,noun,cruise in the context of travel,travel,intermediate,cruise,styled
+road-trip-travel,road_trip,noun,road trip in the context of travel,travel,intermediate,road trip,styled
+layover-travel,layover,noun,layover in the context of travel,travel,intermediate,layover,styled
+vagabond-travel,vagabond,noun,vagabond in the context of travel,travel,advanced,vagabond,styled
+nomad-travel,nomad,noun,nomad in the context of travel,travel,advanced,nomad,styled
+globetrotter-travel,globetrotter,noun,globetrotter in the context of travel,travel,advanced,globetrotter,styled
+pilgrimage-travel,pilgrimage,noun,pilgrimage in the context of travel,travel,advanced,pilgrimage,styled
+safari-travel,safari,noun,safari in the context of travel,travel,advanced,safari,styled
+ecotourism-travel,ecotourism,noun,ecotourism in the context of travel,travel,advanced,ecotourism,styled
+sustainable-travel-travel,sustainable_travel,noun,sustainable travel in the context of travel,travel,advanced,sustainable travel,styled
+carbon-offset-travel,carbon_offset,noun,carbon offset in the context of travel,travel,advanced,carbon offset,styled
+frequent-flyer-travel,frequent_flyer,noun,frequent flyer in the context of travel,travel,advanced,frequent flyer,styled
+jet-lag-travel,jet_lag,noun,jet lag in the context of travel,travel,advanced,jet lag,styled
+time-zone-travel,time_zone,noun,time zone in the context of travel,travel,advanced,time zone,styled
+round-the-world-travel,round_the_world,noun,round the world in the context of travel,travel,advanced,round the world,styled
+overland-travel,overland,noun,overland in the context of travel,travel,advanced,overland,styled
+hitchhiking-travel,hitchhiking,noun,hitchhiking in the context of travel,travel,advanced,hitchhiking,styled
+couchsurfing-travel,couchsurfing,noun,couchsurfing in the context of travel,travel,advanced,couchsurfing,styled
+homestay-travel,homestay,noun,homestay in the context of travel,travel,advanced,homestay,styled
+workaway-travel,workaway,noun,workaway in the context of travel,travel,advanced,workaway,styled
+digital-nomad-travel,digital_nomad,noun,digital nomad in the context of travel,travel,advanced,digital nomad,styled
+slow-travel-travel,slow_travel,noun,slow travel in the context of travel,travel,advanced,slow travel,styled
+micro-adventure-travel,micro_adventure,noun,micro adventure in the context of travel,travel,advanced,micro adventure,styled
+transsiberian-travel,transsiberian,noun,transsiberian in the context of travel,travel,power_user,transsiberian,styled
+pan-american-highway-travel,pan_american_highway,noun,pan american highway in the context of travel,travel,power_user,pan american highway,styled
+silk-road-travel,silk_road,noun,silk road in the context of travel,travel,power_user,silk road,styled
+inca-trail-travel,inca_trail,noun,inca trail in the context of travel,travel,power_user,inca trail,styled
+camino-de-santiago-travel,camino_de_santiago,noun,camino de santiago in the context of travel,travel,power_user,camino de santiago,styled
+appalachian-trail-travel,appalachian_trail,noun,appalachian trail in the context of travel,travel,power_user,appalachian trail,styled
+pacific-crest-trail-travel,pacific_crest_trail,noun,pacific crest trail in the context of travel,travel,power_user,pacific crest trail,styled
+great-wall-hike-travel,great_wall_hike,noun,great wall hike in the context of travel,travel,power_user,great wall hike,styled
+antarctic-cruise-travel,antarctic_cruise,noun,antarctic cruise in the context of travel,travel,power_user,antarctic cruise,styled
+space-tourism-travel,space_tourism,noun,space tourism in the context of travel,travel,power_user,space tourism,styled
+suborbital-flight-travel,suborbital_flight,noun,suborbital flight in the context of travel,travel,power_user,suborbital flight,styled
+zero-gravity-travel,zero_gravity,noun,zero gravity in the context of travel,travel,power_user,zero gravity,styled
+extreme-tourism-travel,extreme_tourism,noun,extreme tourism in the context of travel,travel,power_user,extreme tourism,styled
+dark-tourism-travel,dark_tourism,noun,dark tourism in the context of travel,travel,power_user,dark tourism,styled
+volcano-boarding-travel,volcano_boarding,noun,volcano boarding in the context of travel,travel,power_user,volcano boarding,styled
+ice-hotel-travel,ice_hotel,noun,ice hotel in the context of travel,travel,power_user,ice hotel,styled
+treehouse-hotel-travel,treehouse_hotel,noun,treehouse hotel in the context of travel,travel,power_user,treehouse hotel,styled
+underwater-hotel-travel,underwater_hotel,noun,underwater hotel in the context of travel,travel,power_user,underwater hotel,styled
+capsule-hotel-travel,capsule_hotel,noun,capsule hotel in the context of travel,travel,power_user,capsule hotel,styled
+ryokan-travel,ryokan,noun,ryokan in the context of travel,travel,power_user,ryokan,styled
+ball-sports,ball,noun,ball in the context of sports,sports,beginner,ball,styled
+run-sports,run,verb,to run,sports,beginner,a person performing the action of running,styled
+jump-sports,jump,verb,to jump,sports,beginner,a person performing the action of jumping,styled
+swim-sports,swim,verb,to swim,sports,beginner,a person performing the action of swimming,styled
+kick-sports,kick,verb,to kick,sports,beginner,a person performing the action of kicking,styled
+throw-sports,throw,verb,to throw,sports,beginner,a person performing the action of throwing,styled
+catch-sports,catch,verb,to catch,sports,beginner,a person performing the action of catching,styled
+goal-sports,goal,noun,goal in the context of sports,sports,beginner,goal,styled
+game-sports,game,noun,game in the context of sports,sports,beginner,game,styled
+team-sports,team,noun,team in the context of sports,sports,beginner,team,styled
+player-sports,player,noun,player in the context of sports,sports,beginner,player,styled
+coach-sports,coach,noun,coach in the context of sports,sports,beginner,coach,styled
+race-sports,race,noun,race in the context of sports,sports,beginner,race,styled
+win-sports,win,verb,to win,sports,beginner,a person performing the action of winning,styled
+lose-sports,lose,verb,to lose,sports,beginner,a person performing the action of losing,styled
+tie-sports,tie,noun,tie in the context of sports,sports,beginner,tie,styled
+score-sports,score,verb,to score,sports,beginner,a person performing the action of scoring,styled
+field-sports,field,noun,field in the context of sports,sports,beginner,field,styled
+court-sports,court,noun,court in the context of sports,sports,beginner,court,styled
+pool-sports,pool,noun,pool in the context of sports,sports,beginner,pool,styled
+soccer-sports,soccer,noun,soccer in the context of sports,sports,intermediate,soccer,styled
+basketball-sports,basketball,noun,basketball in the context of sports,sports,intermediate,basketball,styled
+tennis-sports,tennis,noun,tennis in the context of sports,sports,intermediate,tennis,styled
+baseball-sports,baseball,noun,baseball in the context of sports,sports,intermediate,baseball,styled
+volleyball-sports,volleyball,noun,volleyball in the context of sports,sports,intermediate,volleyball,styled
+hockey-sports,hockey,noun,hockey in the context of sports,sports,intermediate,hockey,styled
+golf-sports,golf,noun,golf in the context of sports,sports,intermediate,golf,styled
+boxing-sports,boxing,noun,boxing in the context of sports,sports,intermediate,boxing,styled
+wrestling-sports,wrestling,noun,wrestling in the context of sports,sports,intermediate,wrestling,styled
+cycling-sports,cycling,noun,cycling in the context of sports,sports,intermediate,cycling,styled
+skiing-sports,skiing,noun,skiing in the context of sports,sports,intermediate,skiing,styled
+surfing-sports,surfing,noun,surfing in the context of sports,sports,intermediate,surfing,styled
+skateboarding-sports,skateboarding,noun,skateboarding in the context of sports,sports,intermediate,skateboarding,styled
+climbing-sports,climbing,noun,climbing in the context of sports,sports,intermediate,climbing,styled
+fencing-sports,fencing,noun,fencing in the context of sports,sports,intermediate,fencing,styled
+archery-sports,archery,noun,archery in the context of sports,sports,intermediate,archery,styled
+gymnastics-sports,gymnastics,noun,gymnastics in the context of sports,sports,intermediate,gymnastics,styled
+swimming-sports,swimming,noun,swimming in the context of sports,sports,intermediate,swimming,styled
+athletics-sports,athletics,noun,athletics in the context of sports,sports,intermediate,athletics,styled
+badminton-sports,badminton,noun,badminton in the context of sports,sports,intermediate,badminton,styled
+triathlon-sports,triathlon,noun,triathlon in the context of sports,sports,advanced,triathlon,styled
+marathon-sports,marathon,noun,marathon in the context of sports,sports,advanced,marathon,styled
+pentathlon-sports,pentathlon,noun,pentathlon in the context of sports,sports,advanced,pentathlon,styled
+decathlon-sports,decathlon,noun,decathlon in the context of sports,sports,advanced,decathlon,styled
+biathlon-sports,biathlon,noun,biathlon in the context of sports,sports,advanced,biathlon,styled
+bobsled-sports,bobsled,noun,bobsled in the context of sports,sports,advanced,bobsled,styled
+luge-sports,luge,noun,luge in the context of sports,sports,advanced,luge,styled
+curling-sports,curling,noun,curling in the context of sports,sports,advanced,curling,styled
+cricket-sports,cricket,noun,cricket in the context of sports,sports,advanced,cricket,styled
+rugby-sports,rugby,noun,rugby in the context of sports,sports,advanced,rugby,styled
+polo-sports,polo,noun,polo in the context of sports,sports,advanced,polo,styled
+lacrosse-sports,lacrosse,noun,lacrosse in the context of sports,sports,advanced,lacrosse,styled
+handball-sports,handball,noun,handball in the context of sports,sports,advanced,handball,styled
+water-polo-sports,water_polo,noun,water polo in the context of sports,sports,advanced,water polo,styled
+diving-sports,diving,noun,diving in the context of sports,sports,advanced,diving,styled
+synchronized-swimming-sports,synchronized_swimming,noun,synchronized swimming in the context of sports,sports,advanced,synchronized swimming,styled
+figure-skating-sports,figure_skating,noun,figure skating in the context of sports,sports,advanced,figure skating,styled
+speed-skating-sports,speed_skating,noun,speed skating in the context of sports,sports,advanced,speed skating,styled
+snowboarding-sports,snowboarding,noun,snowboarding in the context of sports,sports,advanced,snowboarding,styled
+freestyle-skiing-sports,freestyle_skiing,noun,freestyle skiing in the context of sports,sports,advanced,freestyle skiing,styled
+parkour-sports,parkour,noun,parkour in the context of sports,sports,power_user,parkour,styled
+free-running-sports,free_running,noun,free running in the context of sports,sports,power_user,free running,styled
+calisthenics-sports,calisthenics,noun,calisthenics in the context of sports,sports,power_user,calisthenics,styled
+crossfit-sports,crossfit,noun,crossfit in the context of sports,sports,power_user,crossfit,styled
+ironman-sports,ironman,noun,ironman in the context of sports,sports,power_user,ironman,styled
+ultramarathon-sports,ultramarathon,noun,ultramarathon in the context of sports,sports,power_user,ultramarathon,styled
+trail-running-sports,trail_running,noun,trail running in the context of sports,sports,power_user,trail running,styled
+obstacle-course-sports,obstacle_course,noun,obstacle course in the context of sports,sports,power_user,obstacle course,styled
+orienteering-sports,orienteering,noun,orienteering in the context of sports,sports,power_user,orienteering,styled
+geocaching-sports,geocaching,noun,geocaching in the context of sports,sports,power_user,geocaching,styled
+disc-golf-sports,disc_golf,noun,disc golf in the context of sports,sports,power_user,disc golf,styled
+pickleball-sports,pickleball,noun,pickleball in the context of sports,sports,power_user,pickleball,styled
+racketball-sports,racketball,noun,racketball in the context of sports,sports,power_user,racketball,styled
+squash-sports,squash,noun,squash in the context of sports,sports,power_user,squash,styled
+bouldering-sports,bouldering,noun,bouldering in the context of sports,sports,power_user,bouldering,styled
+speed-climbing-sports,speed_climbing,noun,speed climbing in the context of sports,sports,power_user,speed climbing,styled
+ice-climbing-sports,ice_climbing,noun,ice climbing in the context of sports,sports,power_user,ice climbing,styled
+paragliding-sports,paragliding,noun,paragliding in the context of sports,sports,power_user,paragliding,styled
+hang-gliding-sports,hang_gliding,noun,hang gliding in the context of sports,sports,power_user,hang gliding,styled
+base-jumping-sports,base_jumping,noun,base jumping in the context of sports,sports,power_user,base jumping,styled
+song-music,song,noun,song in the context of music,music,beginner,song,styled
+music-music,music,noun,music in the context of music,music,beginner,music,styled
+singer-music,singer,noun,singer in the context of music,music,beginner,singer,styled
+guitar-music,guitar,noun,guitar in the context of music,music,beginner,guitar,styled
+piano-music,piano,noun,piano in the context of music,music,beginner,piano,styled
+drums-music,drums,noun,drums in the context of music,music,beginner,drums,styled
+violin-music,violin,noun,violin in the context of music,music,beginner,violin,styled
+flute-music,flute,noun,flute in the context of music,music,beginner,flute,styled
+trumpet-music,trumpet,noun,trumpet in the context of music,music,beginner,trumpet,styled
+microphone-music,microphone,noun,microphone in the context of music,music,beginner,microphone,styled
+concert-music,concert,noun,concert in the context of music,music,beginner,concert,styled
+band-music,band,noun,band in the context of music,music,beginner,band,styled
+dance-music,dance,verb,to dance,music,beginner,a person performing the action of dancing,styled
+rhythm-music,rhythm,noun,rhythm in the context of music,music,beginner,rhythm,styled
+melody-music,melody,noun,melody in the context of music,music,beginner,melody,styled
+note-music,note,noun,note in the context of music,music,beginner,note,styled
+tune-music,tune,noun,tune in the context of music,music,beginner,tune,styled
+lyrics-music,lyrics,noun,lyrics in the context of music,music,beginner,lyrics,styled
+album-music,album,noun,album in the context of music,music,beginner,album,styled
+radio-music,radio,noun,radio in the context of music,music,beginner,radio,styled
+symphony-music,symphony,noun,symphony in the context of music,music,intermediate,symphony,styled
+orchestra-music,orchestra,noun,orchestra in the context of music,music,intermediate,orchestra,styled
+conductor-music,conductor,noun,conductor in the context of music,music,intermediate,conductor,styled
+composer-music,composer,noun,composer in the context of music,music,intermediate,composer,styled
+chorus-music,chorus,noun,chorus in the context of music,music,intermediate,chorus,styled
+choir-music,choir,noun,choir in the context of music,music,intermediate,choir,styled
+opera-music,opera,noun,opera in the context of music,music,intermediate,opera,styled
+sonata-music,sonata,noun,sonata in the context of music,music,intermediate,sonata,styled
+concerto-music,concerto,noun,concerto in the context of music,music,intermediate,concerto,styled
+jazz-music,jazz,noun,jazz in the context of music,music,intermediate,jazz,styled
+blues-music,blues,noun,blues in the context of music,music,intermediate,blues,styled
+classical-music,classical,noun,classical in the context of music,music,intermediate,classical,styled
+reggae-music,reggae,noun,reggae in the context of music,music,intermediate,reggae,styled
+hip-hop-music,hip_hop,noun,hip hop in the context of music,music,intermediate,hip hop,styled
+electronic-music,electronic,noun,electronic in the context of music,music,intermediate,electronic,styled
+folk-music,folk,noun,folk in the context of music,music,intermediate,folk,styled
+country-music,country,noun,country in the context of music,music,intermediate,country,styled
+rock-music,rock,noun,rock in the context of music,music,intermediate,rock,styled
+pop-music,pop,noun,pop in the context of music,music,intermediate,pop,styled
+metal-music,metal,noun,metal in the context of music,music,intermediate,metal,styled
+crescendo-music,crescendo,noun,crescendo in the context of music,music,advanced,crescendo,styled
+diminuendo-music,diminuendo,noun,diminuendo in the context of music,music,advanced,diminuendo,styled
+fortissimo-music,fortissimo,noun,fortissimo in the context of music,music,advanced,fortissimo,styled
+pianissimo-music,pianissimo,noun,pianissimo in the context of music,music,advanced,pianissimo,styled
+allegro-music,allegro,noun,allegro in the context of music,music,advanced,allegro,styled
+adagio-music,adagio,noun,adagio in the context of music,music,advanced,adagio,styled
+andante-music,andante,noun,andante in the context of music,music,advanced,andante,styled
+presto-music,presto,noun,presto in the context of music,music,advanced,presto,styled
+staccato-music,staccato,noun,staccato in the context of music,music,advanced,staccato,styled
+legato-music,legato,noun,legato in the context of music,music,advanced,legato,styled
+arpeggio-music,arpeggio,noun,arpeggio in the context of music,music,advanced,arpeggio,styled
+glissando-music,glissando,noun,glissando in the context of music,music,advanced,glissando,styled
+vibrato-music,vibrato,noun,vibrato in the context of music,music,advanced,vibrato,styled
+tremolo-music,tremolo,noun,tremolo in the context of music,music,advanced,tremolo,styled
+harmonics-music,harmonics,noun,harmonics in the context of music,music,advanced,harmonics,styled
+syncopation-music,syncopation,noun,syncopation in the context of music,music,advanced,syncopation,styled
+modulation-music,modulation,noun,modulation in the context of music,music,advanced,modulation,styled
+chromatic-scale-music,chromatic_scale,noun,chromatic scale in the context of music,music,advanced,chromatic scale,styled
+pentatonic-scale-music,pentatonic_scale,noun,pentatonic scale in the context of music,music,advanced,pentatonic scale,styled
+counterpoint-music,counterpoint,noun,counterpoint in the context of music,music,advanced,counterpoint,styled
+polyphony-music,polyphony,noun,polyphony in the context of music,music,power_user,polyphony,styled
+homophony-music,homophony,noun,homophony in the context of music,music,power_user,homophony,styled
+monophony-music,monophony,noun,monophony in the context of music,music,power_user,monophony,styled
+heterophony-music,heterophony,noun,heterophony in the context of music,music,power_user,heterophony,styled
+atonality-music,atonality,noun,atonality in the context of music,music,power_user,atonality,styled
+serialism-music,serialism,noun,serialism in the context of music,music,power_user,serialism,styled
+minimalism-music,minimalism,noun,minimalism in the context of music,music,power_user,minimalism,styled
+aleatoric-music-music,aleatoric_music,noun,aleatoric music in the context of music,music,power_user,aleatoric music,styled
+sprechgesang-music,sprechgesang,noun,sprechgesang in the context of music,music,power_user,sprechgesang,styled
+bel-canto-music,bel_canto,noun,bel canto in the context of music,music,power_user,bel canto,styled
+castrato-music,castrato,noun,castrato in the context of music,music,power_user,castrato,styled
+falsetto-music,falsetto,noun,falsetto in the context of music,music,power_user,falsetto,styled
+melisma-music,melisma,noun,melisma in the context of music,music,power_user,melisma,styled
+coloratura-music,coloratura,noun,coloratura in the context of music,music,power_user,coloratura,styled
+contralto-music,contralto,noun,contralto in the context of music,music,power_user,contralto,styled
+mezzo-soprano-music,mezzo_soprano,noun,mezzo soprano in the context of music,music,power_user,mezzo soprano,styled
+soprano-music,soprano,noun,soprano in the context of music,music,power_user,soprano,styled
+tenor-music,tenor,noun,tenor in the context of music,music,power_user,tenor,styled
+baritone-music,baritone,noun,baritone in the context of music,music,power_user,baritone,styled
+bass-music,bass,noun,bass in the context of music,music,power_user,bass,styled
+job-work,job,noun,job in the context of work,work,beginner,job,styled
+office-work,office,noun,office in the context of work,work,beginner,office,styled
+desk-work,desk,noun,desk in the context of work,work,beginner,desk,styled
+computer-work,computer,noun,computer in the context of work,work,beginner,computer,styled
+phone-work,phone,noun,phone in the context of work,work,beginner,phone,styled
+meeting-work,meeting,noun,meeting in the context of work,work,beginner,meeting,styled
+colleague-work,colleague,noun,colleague in the context of work,work,beginner,colleague,styled
+boss-work,boss,noun,boss in the context of work,work,beginner,boss,styled
+salary-work,salary,noun,salary in the context of work,work,beginner,salary,styled
+contract-work,contract,noun,contract in the context of work,work,beginner,contract,styled
+email-work,email,noun,email in the context of work,work,beginner,email,styled
+report-work,report,noun,report in the context of work,work,beginner,report,styled
+project-work,project,noun,project in the context of work,work,beginner,project,styled
+deadline-work,deadline,noun,deadline in the context of work,work,beginner,deadline,styled
+task-work,task,noun,task in the context of work,work,beginner,task,styled
+team-work,team,noun,team in the context of work,work,beginner,team,styled
+manager-work,manager,noun,manager in the context of work,work,beginner,manager,styled
+employee-work,employee,noun,employee in the context of work,work,beginner,employee,styled
+interview-work,interview,noun,interview in the context of work,work,beginner,interview,styled
+resume-work,resume,noun,resume in the context of work,work,beginner,resume,styled
+promotion-work,promotion,noun,promotion in the context of work,work,intermediate,promotion,styled
+raise-work,raise,noun,raise in the context of work,work,intermediate,raise,styled
+bonus-work,bonus,noun,bonus in the context of work,work,intermediate,bonus,styled
+benefit-work,benefit,noun,benefit in the context of work,work,intermediate,benefit,styled
+pension-work,pension,noun,pension in the context of work,work,intermediate,pension,styled
+insurance-work,insurance,noun,insurance in the context of work,work,intermediate,insurance,styled
+freelance-work,freelance,noun,freelance in the context of work,work,intermediate,freelance,styled
+remote-work-work,remote_work,noun,remote work in the context of work,work,intermediate,remote work,styled
+coworking-work,coworking,noun,coworking in the context of work,work,intermediate,coworking,styled
+startup-work,startup,noun,startup in the context of work,work,intermediate,startup,styled
+corporation-work,corporation,noun,corporation in the context of work,work,intermediate,corporation,styled
+board-work,board,noun,board in the context of work,work,intermediate,board,styled
+stakeholder-work,stakeholder,noun,stakeholder in the context of work,work,intermediate,stakeholder,styled
+revenue-work,revenue,noun,revenue in the context of work,work,intermediate,revenue,styled
+profit-work,profit,noun,profit in the context of work,work,intermediate,profit,styled
+budget-work,budget,noun,budget in the context of work,work,intermediate,budget,styled
+forecast-work,forecast,noun,forecast in the context of work,work,intermediate,forecast,styled
+strategy-work,strategy,noun,strategy in the context of work,work,intermediate,strategy,styled
+quarterly-work,quarterly,noun,quarterly in the context of work,work,intermediate,quarterly,styled
+annual-work,annual,noun,annual in the context of work,work,intermediate,annual,styled
+acquisition-work,acquisition,noun,acquisition in the context of work,work,advanced,acquisition,styled
+merger-work,merger,noun,merger in the context of work,work,advanced,merger,styled
+ipo-work,ipo,noun,ipo in the context of work,work,advanced,ipo,styled
+valuation-work,valuation,noun,valuation in the context of work,work,advanced,valuation,styled
+equity-work,equity,noun,equity in the context of work,work,advanced,equity,styled
+stock-option-work,stock_option,noun,stock option in the context of work,work,advanced,stock option,styled
+vesting-work,vesting,noun,vesting in the context of work,work,advanced,vesting,styled
+non-disclosure-work,non_disclosure,noun,non disclosure in the context of work,work,advanced,non disclosure,styled
+non-compete-work,non_compete,noun,non compete in the context of work,work,advanced,non compete,styled
+arbitration-work,arbitration,noun,arbitration in the context of work,work,advanced,arbitration,styled
+mediation-work,mediation,noun,mediation in the context of work,work,advanced,mediation,styled
+collective-bargaining-work,collective_bargaining,noun,collective bargaining in the context of work,work,advanced,collective bargaining,styled
+union-work,union,noun,union in the context of work,work,advanced,union,styled
+downsizing-work,downsizing,noun,downsizing in the context of work,work,advanced,downsizing,styled
+restructuring-work,restructuring,noun,restructuring in the context of work,work,advanced,restructuring,styled
+outsourcing-work,outsourcing,noun,outsourcing in the context of work,work,advanced,outsourcing,styled
+offshoring-work,offshoring,noun,offshoring in the context of work,work,advanced,offshoring,styled
+consultancy-work,consultancy,noun,consultancy in the context of work,work,advanced,consultancy,styled
+retainer-work,retainer,noun,retainer in the context of work,work,advanced,retainer,styled
+pro-bono-work,pro_bono,noun,pro bono in the context of work,work,advanced,pro bono,styled
+fiduciary-work,fiduciary,noun,fiduciary in the context of work,work,power_user,fiduciary,styled
+due-diligence-work,due_diligence,noun,due diligence in the context of work,work,power_user,due diligence,styled
+proxy-voting-work,proxy_voting,noun,proxy voting in the context of work,work,power_user,proxy voting,styled
+hostile-takeover-work,hostile_takeover,noun,hostile takeover in the context of work,work,power_user,hostile takeover,styled
+golden-parachute-work,golden_parachute,noun,golden parachute in the context of work,work,power_user,golden parachute,styled
+poison-pill-work,poison_pill,noun,poison pill in the context of work,work,power_user,poison pill,styled
+white-knight-work,white_knight,noun,white knight in the context of work,work,power_user,white knight,styled
+black-knight-work,black_knight,noun,black knight in the context of work,work,power_user,black knight,styled
+leveraged-buyout-work,leveraged_buyout,noun,leveraged buyout in the context of work,work,power_user,leveraged buyout,styled
+venture-capital-work,venture_capital,noun,venture capital in the context of work,work,power_user,venture capital,styled
+angel-investor-work,angel_investor,noun,angel investor in the context of work,work,power_user,angel investor,styled
+series-funding-work,series_funding,noun,series funding in the context of work,work,power_user,series funding,styled
+unicorn-startup-work,unicorn_startup,noun,unicorn startup in the context of work,work,power_user,unicorn startup,styled
+decacorn-work,decacorn,noun,decacorn in the context of work,work,power_user,decacorn,styled
+hectocorn-work,hectocorn,noun,hectocorn in the context of work,work,power_user,hectocorn,styled
+exit-strategy-work,exit_strategy,noun,exit strategy in the context of work,work,power_user,exit strategy,styled
+liquidity-event-work,liquidity_event,noun,liquidity event in the context of work,work,power_user,liquidity event,styled
+secondary-market-work,secondary_market,noun,secondary market in the context of work,work,power_user,secondary market,styled
+underwriting-work,underwriting,noun,underwriting in the context of work,work,power_user,underwriting,styled
+syndicate-work,syndicate,noun,syndicate in the context of work,work,power_user,syndicate,styled
+book-school,book,noun,book in the context of school,school,beginner,book,styled
+pencil-school,pencil,noun,pencil in the context of school,school,beginner,pencil,styled
+teacher-school,teacher,noun,teacher in the context of school,school,beginner,teacher,styled
+student-school,student,noun,student in the context of school,school,beginner,student,styled
+class-school,class,noun,class in the context of school,school,beginner,class,styled
+lesson-school,lesson,noun,lesson in the context of school,school,beginner,lesson,styled
+homework-school,homework,noun,homework in the context of school,school,beginner,homework,styled
+test-school,test,noun,test in the context of school,school,beginner,test,styled
+grade-school,grade,noun,grade in the context of school,school,beginner,grade,styled
+school-school,school,noun,school in the context of school,school,beginner,school,styled
+desk-school,desk,noun,desk in the context of school,school,beginner,desk,styled
+chair-school,chair,noun,chair in the context of school,school,beginner,chair,styled
+board-school,board,noun,board in the context of school,school,beginner,board,styled
+paper-school,paper,noun,paper in the context of school,school,beginner,paper,styled
+pen-school,pen,noun,pen in the context of school,school,beginner,pen,styled
+eraser-school,eraser,noun,eraser in the context of school,school,beginner,eraser,styled
+ruler-school,ruler,noun,ruler in the context of school,school,beginner,ruler,styled
+bag-school,bag,noun,bag in the context of school,school,beginner,bag,styled
+lunch-school,lunch,noun,lunch in the context of school,school,beginner,lunch,styled
+bell-school,bell,noun,bell in the context of school,school,beginner,bell,styled
+lecture-school,lecture,noun,lecture in the context of school,school,intermediate,lecture,styled
+seminar-school,seminar,noun,seminar in the context of school,school,intermediate,seminar,styled
+workshop-school,workshop,noun,workshop in the context of school,school,intermediate,workshop,styled
+tutorial-school,tutorial,noun,tutorial in the context of school,school,intermediate,tutorial,styled
+curriculum-school,curriculum,noun,curriculum in the context of school,school,intermediate,curriculum,styled
+syllabus-school,syllabus,noun,syllabus in the context of school,school,intermediate,syllabus,styled
+assignment-school,assignment,noun,assignment in the context of school,school,intermediate,assignment,styled
+essay-school,essay,noun,essay in the context of school,school,intermediate,essay,styled
+thesis-school,thesis,noun,thesis in the context of school,school,intermediate,thesis,styled
+dissertation-school,dissertation,noun,dissertation in the context of school,school,intermediate,dissertation,styled
+exam-school,exam,noun,exam in the context of school,school,intermediate,exam,styled
+quiz-school,quiz,noun,quiz in the context of school,school,intermediate,quiz,styled
+midterm-school,midterm,noun,midterm in the context of school,school,intermediate,midterm,styled
+final-school,final,noun,final in the context of school,school,intermediate,final,styled
+degree-school,degree,noun,degree in the context of school,school,intermediate,degree,styled
+diploma-school,diploma,noun,diploma in the context of school,school,intermediate,diploma,styled
+certificate-school,certificate,noun,certificate in the context of school,school,intermediate,certificate,styled
+scholarship-school,scholarship,noun,scholarship in the context of school,school,intermediate,scholarship,styled
+tuition-school,tuition,noun,tuition in the context of school,school,intermediate,tuition,styled
+dean-school,dean,noun,dean in the context of school,school,intermediate,dean,styled
+pedagogy-school,pedagogy,noun,pedagogy in the context of school,school,advanced,pedagogy,styled
+andragogy-school,andragogy,noun,andragogy in the context of school,school,advanced,andragogy,styled
+heutagogy-school,heutagogy,noun,heutagogy in the context of school,school,advanced,heutagogy,styled
+parsing-school,parsing,noun,parsing in the context of school,school,advanced,parsing,styled
+epistemology-school,epistemology,noun,epistemology in the context of school,school,advanced,epistemology,styled
+ontology-school,ontology,noun,ontology in the context of school,school,advanced,ontology,styled
+phenomenology-school,phenomenology,noun,phenomenology in the context of school,school,advanced,phenomenology,styled
+hermeneutics-school,hermeneutics,noun,hermeneutics in the context of school,school,advanced,hermeneutics,styled
+didactics-school,didactics,noun,didactics in the context of school,school,advanced,didactics,styled
+socratic-method-school,socratic_method,noun,socratic method in the context of school,school,advanced,socratic method,styled
+montessori-school,montessori,noun,montessori in the context of school,school,advanced,montessori,styled
+waldorf-school,waldorf,noun,waldorf in the context of school,school,advanced,waldorf,styled
+unschooling-school,unschooling,noun,unschooling in the context of school,school,advanced,unschooling,styled
+homeschooling-school,homeschooling,noun,homeschooling in the context of school,school,advanced,homeschooling,styled
+distance-learning-school,distance_learning,noun,distance learning in the context of school,school,advanced,distance learning,styled
+asynchronous-school,asynchronous,noun,asynchronous in the context of school,school,advanced,asynchronous,styled
+synchronous-school,synchronous,noun,synchronous in the context of school,school,advanced,synchronous,styled
+flipped-classroom-school,flipped_classroom,noun,flipped classroom in the context of school,school,advanced,flipped classroom,styled
+gamification-school,gamification,noun,gamification in the context of school,school,advanced,gamification,styled
+spaced-repetition-school,spaced_repetition,noun,spaced repetition in the context of school,school,advanced,spaced repetition,styled
+metacognition-school,metacognition,noun,metacognition in the context of school,school,power_user,metacognition,styled
+neuroplasticity-school,neuroplasticity,noun,neuroplasticity in the context of school,school,power_user,neuroplasticity,styled
+cognitive-load-school,cognitive_load,noun,cognitive load in the context of school,school,power_user,cognitive load,styled
+retrieval-practice-school,retrieval_practice,noun,retrieval practice in the context of school,school,power_user,retrieval practice,styled
+interleaving-school,interleaving,noun,interleaving in the context of school,school,power_user,interleaving,styled
+elaboration-school,elaboration,noun,elaboration in the context of school,school,power_user,elaboration,styled
+dual-coding-school,dual_coding,noun,dual coding in the context of school,school,power_user,dual coding,styled
+affective-filter-school,affective_filter,noun,affective filter in the context of school,school,power_user,affective filter,styled
+zone-of-proximal-development-school,zone_of_proximal_development,noun,zone of proximal development in the context of school,school,power_user,zone of proximal development,styled
+scaffolding-school,scaffolding,noun,scaffolding in the context of school,school,power_user,scaffolding,styled
+differentiation-school,differentiation,noun,differentiation in the context of school,school,power_user,differentiation,styled
+universal-design-school,universal_design,noun,universal design in the context of school,school,power_user,universal design,styled
+response-to-intervention-school,response_to_intervention,noun,response to intervention in the context of school,school,power_user,response to intervention,styled
+individualized-education-school,individualized_education,noun,individualized education in the context of school,school,power_user,individualized education,styled
+gifted-talented-school,gifted_talented,noun,gifted talented in the context of school,school,power_user,gifted talented,styled
+enrichment-school,enrichment,noun,enrichment in the context of school,school,power_user,enrichment,styled
+acceleration-school,acceleration,noun,acceleration in the context of school,school,power_user,acceleration,styled
+remediation-school,remediation,noun,remediation in the context of school,school,power_user,remediation,styled
+mainstreaming-school,mainstreaming,noun,mainstreaming in the context of school,school,power_user,mainstreaming,styled
+inclusion-school,inclusion,noun,inclusion in the context of school,school,power_user,inclusion,styled
+doctor-health,doctor,noun,doctor in the context of health,health,beginner,doctor,styled
+nurse-health,nurse,noun,nurse in the context of health,health,beginner,nurse,styled
+hospital-health,hospital,noun,hospital in the context of health,health,beginner,hospital,styled
+medicine-health,medicine,noun,medicine in the context of health,health,beginner,medicine,styled
+pill-health,pill,noun,pill in the context of health,health,beginner,pill,styled
+bandage-health,bandage,noun,bandage in the context of health,health,beginner,bandage,styled
+wound-health,wound,noun,wound in the context of health,health,beginner,wound,styled
+fever-health,fever,noun,fever in the context of health,health,beginner,fever,styled
+cold-health,cold,adjective,describing something as cold,health,beginner,a scene showing cold,styled
+cough-health,cough,noun,cough in the context of health,health,beginner,cough,styled
+headache-health,headache,noun,headache in the context of health,health,beginner,headache,styled
+stomachache-health,stomachache,noun,stomachache in the context of health,health,beginner,stomachache,styled
+toothache-health,toothache,noun,toothache in the context of health,health,beginner,toothache,styled
+exercise-health,exercise,verb,to exercise,health,beginner,a person performing the action of exercising,styled
+diet-health,diet,noun,diet in the context of health,health,beginner,diet,styled
+sleep-health,sleep,verb,to sleep,health,beginner,a person sleeping,styled
+rest-health,rest,verb,to rest,health,beginner,a person resting,styled
+water-health,water,noun,water in the context of health,health,beginner,water,styled
+fruit-health,fruit,noun,fruit in the context of health,health,beginner,fruit,styled
+vegetable-health,vegetable,noun,vegetable in the context of health,health,beginner,vegetable,styled
+surgery-health,surgery,noun,surgery in the context of health,health,intermediate,surgery,styled
+therapy-health,therapy,noun,therapy in the context of health,health,intermediate,therapy,styled
+diagnosis-health,diagnosis,noun,diagnosis in the context of health,health,intermediate,diagnosis,styled
+prescription-health,prescription,noun,prescription in the context of health,health,intermediate,prescription,styled
+vaccine-health,vaccine,noun,vaccine in the context of health,health,intermediate,vaccine,styled
+antibiotic-health,antibiotic,noun,antibiotic in the context of health,health,intermediate,antibiotic,styled
+symptom-health,symptom,noun,symptom in the context of health,health,intermediate,symptom,styled
+allergy-health,allergy,noun,allergy in the context of health,health,intermediate,allergy,styled
+asthma-health,asthma,noun,asthma in the context of health,health,intermediate,asthma,styled
+diabetes-health,diabetes,noun,diabetes in the context of health,health,intermediate,diabetes,styled
+blood-pressure-health,blood_pressure,noun,blood pressure in the context of health,health,intermediate,blood pressure,styled
+cholesterol-health,cholesterol,noun,cholesterol in the context of health,health,intermediate,cholesterol,styled
+x-ray-health,x_ray,noun,x ray in the context of health,health,intermediate,x ray,styled
+mri-health,mri,noun,mri in the context of health,health,intermediate,mri,styled
+ultrasound-health,ultrasound,noun,ultrasound in the context of health,health,intermediate,ultrasound,styled
+specialist-health,specialist,noun,specialist in the context of health,health,intermediate,specialist,styled
+pediatrician-health,pediatrician,noun,pediatrician in the context of health,health,intermediate,pediatrician,styled
+dermatologist-health,dermatologist,noun,dermatologist in the context of health,health,intermediate,dermatologist,styled
+cardiologist-health,cardiologist,noun,cardiologist in the context of health,health,intermediate,cardiologist,styled
+neurologist-health,neurologist,noun,neurologist in the context of health,health,intermediate,neurologist,styled
+epidemiology-health,epidemiology,noun,epidemiology in the context of health,health,advanced,epidemiology,styled
+etiology-health,etiology,noun,etiology in the context of health,health,advanced,etiology,styled
+pathology-health,pathology,noun,pathology in the context of health,health,advanced,pathology,styled
+prognosis-health,prognosis,noun,prognosis in the context of health,health,advanced,prognosis,styled
+remission-health,remission,noun,remission in the context of health,health,advanced,remission,styled
+metastasis-health,metastasis,noun,metastasis in the context of health,health,advanced,metastasis,styled
+benign-health,benign,noun,benign in the context of health,health,advanced,benign,styled
+malignant-health,malignant,noun,malignant in the context of health,health,advanced,malignant,styled
+chronic-health,chronic,noun,chronic in the context of health,health,advanced,chronic,styled
+acute-health,acute,noun,acute in the context of health,health,advanced,acute,styled
+autoimmune-health,autoimmune,noun,autoimmune in the context of health,health,advanced,autoimmune,styled
+immunodeficiency-health,immunodeficiency,noun,immunodeficiency in the context of health,health,advanced,immunodeficiency,styled
+neuropathy-health,neuropathy,noun,neuropathy in the context of health,health,advanced,neuropathy,styled
+cardiopathy-health,cardiopathy,noun,cardiopathy in the context of health,health,advanced,cardiopathy,styled
+nephropathy-health,nephropathy,noun,nephropathy in the context of health,health,advanced,nephropathy,styled
+hepatitis-health,hepatitis,noun,hepatitis in the context of health,health,advanced,hepatitis,styled
+cirrhosis-health,cirrhosis,noun,cirrhosis in the context of health,health,advanced,cirrhosis,styled
+fibrosis-health,fibrosis,noun,fibrosis in the context of health,health,advanced,fibrosis,styled
+sclerosis-health,sclerosis,noun,sclerosis in the context of health,health,advanced,sclerosis,styled
+stenosis-health,stenosis,noun,stenosis in the context of health,health,advanced,stenosis,styled
+pharmacokinetics-health,pharmacokinetics,noun,pharmacokinetics in the context of health,health,power_user,pharmacokinetics,styled
+pharmacodynamics-health,pharmacodynamics,noun,pharmacodynamics in the context of health,health,power_user,pharmacodynamics,styled
+bioavailability-health,bioavailability,noun,bioavailability in the context of health,health,power_user,bioavailability,styled
+therapeutic-index-health,therapeutic_index,noun,therapeutic index in the context of health,health,power_user,therapeutic index,styled
+half-life-drug-health,half_life_drug,noun,half life drug in the context of health,health,power_user,half life drug,styled
+placebo-effect-health,placebo_effect,noun,placebo effect in the context of health,health,power_user,placebo effect,styled
+nocebo-effect-health,nocebo_effect,noun,nocebo effect in the context of health,health,power_user,nocebo effect,styled
+double-blind-health,double_blind,noun,double blind in the context of health,health,power_user,double blind,styled
+randomized-control-health,randomized_control,noun,randomized control in the context of health,health,power_user,randomized control,styled
+longitudinal-study-health,longitudinal_study,noun,longitudinal study in the context of health,health,power_user,longitudinal study,styled
+cross-sectional-health,cross_sectional,noun,cross sectional in the context of health,health,power_user,cross sectional,styled
+case-control-health,case_control,noun,case control in the context of health,health,power_user,case control,styled
+cohort-study-health,cohort_study,noun,cohort study in the context of health,health,power_user,cohort study,styled
+meta-analysis-health,meta_analysis,noun,meta analysis in the context of health,health,power_user,meta analysis,styled
+systematic-review-health,systematic_review,noun,systematic review in the context of health,health,power_user,systematic review,styled
+evidence-based-health,evidence_based,noun,evidence based in the context of health,health,power_user,evidence based,styled
+precision-medicine-health,precision_medicine,noun,precision medicine in the context of health,health,power_user,precision medicine,styled
+personalized-treatment-health,personalized_treatment,noun,personalized treatment in the context of health,health,power_user,personalized treatment,styled
+gene-therapy-health,gene_therapy,noun,gene therapy in the context of health,health,power_user,gene therapy,styled
+crispr-health,crispr,noun,crispr in the context of health,health,power_user,crispr,styled
+happy-emotions,happy,adjective,describing something as happy,emotions,beginner,a scene showing happy,styled
+sad-emotions,sad,adjective,describing something as sad,emotions,beginner,a scene showing sad,styled
+angry-emotions,angry,adjective,describing something as angry,emotions,beginner,a scene showing angry,styled
+scared-emotions,scared,adjective,describing something as scared,emotions,beginner,a scene showing scared,styled
+surprised-emotions,surprised,adjective,describing something as surprised,emotions,beginner,a scene showing surprised,styled
+tired-emotions,tired,adjective,describing something as tired,emotions,beginner,a scene showing tired,styled
+hungry-emotions,hungry,adjective,describing something as hungry,emotions,beginner,a scene showing hungry,styled
+thirsty-emotions,thirsty,adjective,describing something as thirsty,emotions,beginner,a scene showing thirsty,styled
+love-emotions,love,verb,to love,emotions,beginner,a person expressing love,styled
+like-emotions,like,verb,to like,emotions,beginner,a person showing approval,styled
+hate-emotions,hate,verb,to hate,emotions,beginner,a person expressing strong dislike,styled
+funny-emotions,funny,adjective,describing something as funny,emotions,beginner,a scene showing funny,styled
+boring-emotions,boring,adjective,describing something as boring,emotions,beginner,a scene showing boring,styled
+nice-emotions,nice,adjective,describing something as nice,emotions,beginner,a scene showing nice,styled
+mean-emotions,mean,adjective,describing something as mean,emotions,beginner,a scene showing mean,styled
+kind-emotions,kind,adjective,describing something as kind,emotions,beginner,a scene showing kind,styled
+brave-emotions,brave,adjective,describing something as brave,emotions,beginner,a scene showing brave,styled
+shy-emotions,shy,adjective,describing something as shy,emotions,beginner,a scene showing shy,styled
+proud-emotions,proud,adjective,describing something as proud,emotions,beginner,a scene showing proud,styled
+lonely-emotions,lonely,adjective,describing something as lonely,emotions,beginner,a scene showing lonely,styled
+anxious-emotions,anxious,adjective,describing something as anxious,emotions,intermediate,a scene showing anxious,styled
+nervous-emotions,nervous,adjective,describing something as nervous,emotions,intermediate,a scene showing nervous,styled
+excited-emotions,excited,adjective,describing something as excited,emotions,intermediate,a scene showing excited,styled
+frustrated-emotions,frustrated,adjective,describing something as frustrated,emotions,intermediate,a scene showing frustrated,styled
+confused-emotions,confused,adjective,describing something as confused,emotions,intermediate,a scene showing confused,styled
+embarrassed-emotions,embarrassed,adjective,describing something as embarrassed,emotions,intermediate,a scene showing embarrassed,styled
+jealous-emotions,jealous,adjective,describing something as jealous,emotions,intermediate,a scene showing jealous,styled
+envious-emotions,envious,adjective,describing something as envious,emotions,intermediate,a scene showing envious,styled
+grateful-emotions,grateful,adjective,describing something as grateful,emotions,intermediate,a scene showing grateful,styled
+hopeful-emotions,hopeful,adjective,describing something as hopeful,emotions,intermediate,a scene showing hopeful,styled
+disappointed-emotions,disappointed,adjective,describing something as disappointed,emotions,intermediate,a scene showing disappointed,styled
+overwhelmed-emotions,overwhelmed,adjective,describing something as overwhelmed,emotions,intermediate,a scene showing overwhelmed,styled
+stressed-emotions,stressed,adjective,describing something as stressed,emotions,intermediate,a scene showing stressed,styled
+relieved-emotions,relieved,adjective,describing something as relieved,emotions,intermediate,a scene showing relieved,styled
+content-emotions,content,adjective,describing something as content,emotions,intermediate,a scene showing content,styled
+curious-emotions,curious,adjective,describing something as curious,emotions,intermediate,a scene showing curious,styled
+determined-emotions,determined,adjective,describing something as determined,emotions,intermediate,a scene showing determined,styled
+inspired-emotions,inspired,adjective,describing something as inspired,emotions,intermediate,a scene showing inspired,styled
+passionate-emotions,passionate,adjective,describing something as passionate,emotions,intermediate,a scene showing passionate,styled
+compassionate-emotions,compassionate,adjective,describing something as compassionate,emotions,intermediate,a scene showing compassionate,styled
+melancholy-emotions,melancholy,noun,melancholy in the context of emotions,emotions,advanced,melancholy,styled
+nostalgia-emotions,nostalgia,noun,nostalgia in the context of emotions,emotions,advanced,nostalgia,styled
+serenity-emotions,serenity,noun,serenity in the context of emotions,emotions,advanced,serenity,styled
+euphoria-emotions,euphoria,noun,euphoria in the context of emotions,emotions,advanced,euphoria,styled
+elation-emotions,elation,noun,elation in the context of emotions,emotions,advanced,elation,styled
+rapture-emotions,rapture,noun,rapture in the context of emotions,emotions,advanced,rapture,styled
+reverie-emotions,reverie,noun,reverie in the context of emotions,emotions,advanced,reverie,styled
+contemplation-emotions,contemplation,noun,contemplation in the context of emotions,emotions,advanced,contemplation,styled
+wistful-emotions,wistful,adjective,describing something as wistful,emotions,advanced,a scene showing wistful,styled
+yearning-emotions,yearning,noun,yearning in the context of emotions,emotions,advanced,yearning,styled
+longing-emotions,longing,noun,longing in the context of emotions,emotions,advanced,longing,styled
+dread-emotions,dread,noun,dread in the context of emotions,emotions,advanced,dread,styled
+apprehension-emotions,apprehension,noun,apprehension in the context of emotions,emotions,advanced,apprehension,styled
+trepidation-emotions,trepidation,noun,trepidation in the context of emotions,emotions,advanced,trepidation,styled
+foreboding-emotions,foreboding,noun,foreboding in the context of emotions,emotions,advanced,foreboding,styled
+resignation-emotions,resignation,noun,resignation in the context of emotions,emotions,advanced,resignation,styled
+indifference-emotions,indifference,noun,indifference in the context of emotions,emotions,advanced,indifference,styled
+apathy-emotions,apathy,noun,apathy in the context of emotions,emotions,advanced,apathy,styled
+ambivalence-emotions,ambivalence,noun,ambivalence in the context of emotions,emotions,advanced,ambivalence,styled
+detachment-emotions,detachment,noun,detachment in the context of emotions,emotions,advanced,detachment,styled
+sonder-emotions,sonder,noun,sonder in the context of emotions,emotions,power_user,sonder,styled
+kenopsia-emotions,kenopsia,noun,kenopsia in the context of emotions,emotions,power_user,kenopsia,styled
+anemoia-emotions,anemoia,noun,anemoia in the context of emotions,emotions,power_user,anemoia,styled
+vemodalen-emotions,vemodalen,noun,vemodalen in the context of emotions,emotions,power_user,vemodalen,styled
+onism-emotions,onism,noun,onism in the context of emotions,emotions,power_user,onism,styled
+ecstasy-of-influence-emotions,ecstasy_of_influence,noun,ecstasy of influence in the context of emotions,emotions,power_user,ecstasy of influence,styled
+deja-vu-emotions,déjà_vu,noun,déjà vu in the context of emotions,emotions,power_user,déjà vu,styled
+jamais-vu-emotions,jamais_vu,noun,jamais vu in the context of emotions,emotions,power_user,jamais vu,styled
+presque-vu-emotions,presque_vu,noun,presque vu in the context of emotions,emotions,power_user,presque vu,styled
+limerence-emotions,limerence,noun,limerence in the context of emotions,emotions,power_user,limerence,styled
+torschlusspanik-emotions,torschlusspanik,noun,torschlusspanik in the context of emotions,emotions,power_user,torschlusspanik,styled
+waldeinsamkeit-emotions,waldeinsamkeit,noun,waldeinsamkeit in the context of emotions,emotions,power_user,waldeinsamkeit,styled
+fernweh-emotions,fernweh,noun,fernweh in the context of emotions,emotions,power_user,fernweh,styled
+heimweh-emotions,heimweh,noun,heimweh in the context of emotions,emotions,power_user,heimweh,styled
+schadenfreude-emotions,schadenfreude,noun,schadenfreude in the context of emotions,emotions,power_user,schadenfreude,styled
+wanderlust-emotions,wanderlust,noun,wanderlust in the context of emotions,emotions,power_user,wanderlust,styled
+hygge-emotions,hygge,noun,hygge in the context of emotions,emotions,power_user,hygge,styled
+gemuetlichkeit-emotions,gemuetlichkeit,noun,gemuetlichkeit in the context of emotions,emotions,power_user,gemuetlichkeit,styled
+ubuntu-emotions,ubuntu,noun,ubuntu in the context of emotions,emotions,power_user,ubuntu,styled
+amae-emotions,amae,noun,amae in the context of emotions,emotions,power_user,amae,styled
+computer-technology,computer,noun,computer in the context of technology,technology,beginner,computer,styled
+phone-technology,phone,noun,phone in the context of technology,technology,beginner,phone,styled
+tablet-technology,tablet,noun,tablet in the context of technology,technology,beginner,tablet,styled
+screen-technology,screen,noun,screen in the context of technology,technology,beginner,screen,styled
+keyboard-technology,keyboard,noun,keyboard in the context of technology,technology,beginner,keyboard,styled
+mouse-technology,mouse,noun,mouse in the context of technology,technology,beginner,mouse,styled
+internet-technology,internet,noun,internet in the context of technology,technology,beginner,internet,styled
+website-technology,website,noun,website in the context of technology,technology,beginner,website,styled
+email-technology,email,noun,email in the context of technology,technology,beginner,email,styled
+password-technology,password,noun,password in the context of technology,technology,beginner,password,styled
+wifi-technology,wifi,noun,wifi in the context of technology,technology,beginner,wifi,styled
+app-technology,app,noun,app in the context of technology,technology,beginner,app,styled
+game-technology,game,noun,game in the context of technology,technology,beginner,game,styled
+video-technology,video,noun,video in the context of technology,technology,beginner,video,styled
+photo-technology,photo,noun,photo in the context of technology,technology,beginner,photo,styled
+camera-technology,camera,noun,camera in the context of technology,technology,beginner,camera,styled
+speaker-technology,speaker,noun,speaker in the context of technology,technology,beginner,speaker,styled
+headphones-technology,headphones,noun,headphones in the context of technology,technology,beginner,headphones,styled
+printer-technology,printer,noun,printer in the context of technology,technology,beginner,printer,styled
+scanner-technology,scanner,noun,scanner in the context of technology,technology,beginner,scanner,styled
+software-technology,software,noun,software in the context of technology,technology,intermediate,software,styled
+hardware-technology,hardware,noun,hardware in the context of technology,technology,intermediate,hardware,styled
+database-technology,database,noun,database in the context of technology,technology,intermediate,database,styled
+server-technology,server,noun,server in the context of technology,technology,intermediate,server,styled
+network-technology,network,noun,network in the context of technology,technology,intermediate,network,styled
+cloud-technology,cloud,noun,cloud in the context of technology,technology,intermediate,cloud,styled
+algorithm-technology,algorithm,noun,algorithm in the context of technology,technology,intermediate,algorithm,styled
+programming-technology,programming,noun,programming in the context of technology,technology,intermediate,programming,styled
+encryption-technology,encryption,noun,encryption in the context of technology,technology,intermediate,encryption,styled
+firewall-technology,firewall,noun,firewall in the context of technology,technology,intermediate,firewall,styled
+protocol-technology,protocol,noun,protocol in the context of technology,technology,intermediate,protocol,styled
+bandwidth-technology,bandwidth,noun,bandwidth in the context of technology,technology,intermediate,bandwidth,styled
+latency-technology,latency,noun,latency in the context of technology,technology,intermediate,latency,styled
+cache-technology,cache,noun,cache in the context of technology,technology,intermediate,cache,styled
+backup-technology,backup,noun,backup in the context of technology,technology,intermediate,backup,styled
+update-technology,update,noun,update in the context of technology,technology,intermediate,update,styled
+upgrade-technology,upgrade,noun,upgrade in the context of technology,technology,intermediate,upgrade,styled
+download-technology,download,noun,download in the context of technology,technology,intermediate,download,styled
+upload-technology,upload,noun,upload in the context of technology,technology,intermediate,upload,styled
+streaming-technology,streaming,noun,streaming in the context of technology,technology,intermediate,streaming,styled
+machine-learning-technology,machine_learning,noun,machine learning in the context of technology,technology,advanced,machine learning,styled
+neural-network-technology,neural_network,noun,neural network in the context of technology,technology,advanced,neural network,styled
+deep-learning-technology,deep_learning,noun,deep learning in the context of technology,technology,advanced,deep learning,styled
+natural-language-technology,natural_language,noun,natural language in the context of technology,technology,advanced,natural language,styled
+computer-vision-technology,computer_vision,noun,computer vision in the context of technology,technology,advanced,computer vision,styled
+blockchain-technology,blockchain,noun,blockchain in the context of technology,technology,advanced,blockchain,styled
+smart-contract-technology,smart_contract,noun,smart contract in the context of technology,technology,advanced,smart contract,styled
+quantum-computing-technology,quantum_computing,noun,quantum computing in the context of technology,technology,advanced,quantum computing,styled
+edge-computing-technology,edge_computing,noun,edge computing in the context of technology,technology,advanced,edge computing,styled
+distributed-system-technology,distributed_system,noun,distributed system in the context of technology,technology,advanced,distributed system,styled
+microservice-technology,microservice,noun,microservice in the context of technology,technology,advanced,microservice,styled
+containerization-technology,containerization,noun,containerization in the context of technology,technology,advanced,containerization,styled
+orchestration-technology,orchestration,noun,orchestration in the context of technology,technology,advanced,orchestration,styled
+serverless-technology,serverless,noun,serverless in the context of technology,technology,advanced,serverless,styled
+api-gateway-technology,api_gateway,noun,api gateway in the context of technology,technology,advanced,api gateway,styled
+load-balancer-technology,load_balancer,noun,load balancer in the context of technology,technology,advanced,load balancer,styled
+reverse-proxy-technology,reverse_proxy,noun,reverse proxy in the context of technology,technology,advanced,reverse proxy,styled
+content-delivery-technology,content_delivery,noun,content delivery in the context of technology,technology,advanced,content delivery,styled
+data-pipeline-technology,data_pipeline,noun,data pipeline in the context of technology,technology,advanced,data pipeline,styled
+etl-process-technology,etl_process,noun,etl process in the context of technology,technology,advanced,etl process,styled
+transformer-architecture-technology,transformer_architecture,noun,transformer architecture in the context of technology,technology,power_user,transformer architecture,styled
+attention-mechanism-technology,attention_mechanism,noun,attention mechanism in the context of technology,technology,power_user,attention mechanism,styled
+diffusion-model-technology,diffusion_model,noun,diffusion model in the context of technology,technology,power_user,diffusion model,styled
+generative-adversarial-technology,generative_adversarial,noun,generative adversarial in the context of technology,technology,power_user,generative adversarial,styled
+reinforcement-learning-technology,reinforcement_learning,noun,reinforcement learning in the context of technology,technology,power_user,reinforcement learning,styled
+federated-learning-technology,federated_learning,noun,federated learning in the context of technology,technology,power_user,federated learning,styled
+differential-privacy-technology,differential_privacy,noun,differential privacy in the context of technology,technology,power_user,differential privacy,styled
+homomorphic-encryption-technology,homomorphic_encryption,noun,homomorphic encryption in the context of technology,technology,power_user,homomorphic encryption,styled
+zero-knowledge-proof-technology,zero_knowledge_proof,noun,zero knowledge proof in the context of technology,technology,power_user,zero knowledge proof,styled
+quantum-entanglement-technology,quantum_entanglement,noun,quantum entanglement in the context of technology,technology,power_user,quantum entanglement,styled
+quantum-supremacy-technology,quantum_supremacy,noun,quantum supremacy in the context of technology,technology,power_user,quantum supremacy,styled
+topological-quantum-technology,topological_quantum,noun,topological quantum in the context of technology,technology,power_user,topological quantum,styled
+neuromorphic-chip-technology,neuromorphic_chip,noun,neuromorphic chip in the context of technology,technology,power_user,neuromorphic chip,styled
+memristor-technology,memristor,noun,memristor in the context of technology,technology,power_user,memristor,styled
+spintronics-technology,spintronics,noun,spintronics in the context of technology,technology,power_user,spintronics,styled
+photonic-computing-technology,photonic_computing,noun,photonic computing in the context of technology,technology,power_user,photonic computing,styled
+dna-computing-technology,dna_computing,noun,dna computing in the context of technology,technology,power_user,dna computing,styled
+quantum-dot-technology,quantum_dot,noun,quantum dot in the context of technology,technology,power_user,quantum dot,styled
+meta-material-technology,meta_material,noun,meta material in the context of technology,technology,power_user,meta material,styled
+tesseract-technology,tesseract,noun,tesseract in the context of technology,technology,power_user,tesseract,styled
+street-city,street,noun,street in the context of city,city,beginner,street,styled
+road-city,road,noun,road in the context of city,city,beginner,road,styled
+building-city,building,noun,building in the context of city,city,beginner,building,styled
+house-city,house,noun,house in the context of city,city,beginner,house,styled
+store-city,store,noun,store in the context of city,city,beginner,store,styled
+shop-city,shop,noun,shop in the context of city,city,beginner,shop,styled
+park-city,park,noun,park in the context of city,city,beginner,park,styled
+bank-city,bank,noun,bank in the context of city,city,beginner,bank,styled
+library-city,library,noun,library in the context of city,city,beginner,library,styled
+school-city,school,noun,school in the context of city,city,beginner,school,styled
+hospital-city,hospital,noun,hospital in the context of city,city,beginner,hospital,styled
+police-city,police,noun,police in the context of city,city,beginner,police,styled
+fire-city,fire,noun,fire in the context of city,city,beginner,fire,styled
+church-city,church,noun,church in the context of city,city,beginner,church,styled
+restaurant-city,restaurant,noun,restaurant in the context of city,city,beginner,restaurant,styled
+cafe-city,cafe,noun,cafe in the context of city,city,beginner,cafe,styled
+market-city,market,noun,market in the context of city,city,beginner,market,styled
+bridge-city,bridge,noun,bridge in the context of city,city,beginner,bridge,styled
+traffic-city,traffic,noun,traffic in the context of city,city,beginner,traffic,styled
+sidewalk-city,sidewalk,noun,sidewalk in the context of city,city,beginner,sidewalk,styled
+skyscraper-city,skyscraper,noun,skyscraper in the context of city,city,intermediate,skyscraper,styled
+apartment-city,apartment,noun,apartment in the context of city,city,intermediate,apartment,styled
+condominium-city,condominium,noun,condominium in the context of city,city,intermediate,condominium,styled
+neighborhood-city,neighborhood,noun,neighborhood in the context of city,city,intermediate,neighborhood,styled
+district-city,district,noun,district in the context of city,city,intermediate,district,styled
+downtown-city,downtown,noun,downtown in the context of city,city,intermediate,downtown,styled
+suburb-city,suburb,noun,suburb in the context of city,city,intermediate,suburb,styled
+square-city,square,noun,square in the context of city,city,intermediate,square,styled
+plaza-city,plaza,noun,plaza in the context of city,city,intermediate,plaza,styled
+fountain-city,fountain,noun,fountain in the context of city,city,intermediate,fountain,styled
+monument-city,monument,noun,monument in the context of city,city,intermediate,monument,styled
+statue-city,statue,noun,statue in the context of city,city,intermediate,statue,styled
+cathedral-city,cathedral,noun,cathedral in the context of city,city,intermediate,cathedral,styled
+temple-city,temple,noun,temple in the context of city,city,intermediate,temple,styled
+mosque-city,mosque,noun,mosque in the context of city,city,intermediate,mosque,styled
+synagogue-city,synagogue,noun,synagogue in the context of city,city,intermediate,synagogue,styled
+theater-city,theater,noun,theater in the context of city,city,intermediate,theater,styled
+stadium-city,stadium,noun,stadium in the context of city,city,intermediate,stadium,styled
+museum-city,museum,noun,museum in the context of city,city,intermediate,museum,styled
+gallery-city,gallery,noun,gallery in the context of city,city,intermediate,gallery,styled
+infrastructure-city,infrastructure,noun,infrastructure in the context of city,city,advanced,infrastructure,styled
+municipality-city,municipality,noun,municipality in the context of city,city,advanced,municipality,styled
+metropolis-city,metropolis,noun,metropolis in the context of city,city,advanced,metropolis,styled
+megalopolis-city,megalopolis,noun,megalopolis in the context of city,city,advanced,megalopolis,styled
+conurbation-city,conurbation,noun,conurbation in the context of city,city,advanced,conurbation,styled
+gentrification-city,gentrification,noun,gentrification in the context of city,city,advanced,gentrification,styled
+urbanization-city,urbanization,noun,urbanization in the context of city,city,advanced,urbanization,styled
+suburbanization-city,suburbanization,noun,suburbanization in the context of city,city,advanced,suburbanization,styled
+zoning-city,zoning,noun,zoning in the context of city,city,advanced,zoning,styled
+ordinance-city,ordinance,noun,ordinance in the context of city,city,advanced,ordinance,styled
+permitting-city,permitting,noun,permitting in the context of city,city,advanced,permitting,styled
+inspector-city,inspector,noun,inspector in the context of city,city,advanced,inspector,styled
+bylaw-city,bylaw,noun,bylaw in the context of city,city,advanced,bylaw,styled
+civic-center-city,civic_center,noun,civic center in the context of city,city,advanced,civic center,styled
+city-hall-city,city_hall,noun,city hall in the context of city,city,advanced,city hall,styled
+chamber-commerce-city,chamber_commerce,noun,chamber commerce in the context of city,city,advanced,chamber commerce,styled
+public-transit-city,public_transit,noun,public transit in the context of city,city,advanced,public transit,styled
+bike-share-city,bike_share,noun,bike share in the context of city,city,advanced,bike share,styled
+urban-planning-city,urban_planning,noun,urban planning in the context of city,city,advanced,urban planning,styled
+smart-city-city,smart_city,noun,smart city in the context of city,city,advanced,smart city,styled
+biophilic-design-city,biophilic_design,noun,biophilic design in the context of city,city,power_user,biophilic design,styled
+vertical-garden-city,vertical_garden,noun,vertical garden in the context of city,city,power_user,vertical garden,styled
+green-roof-city,green_roof,noun,green roof in the context of city,city,power_user,green roof,styled
+permeable-pavement-city,permeable_pavement,noun,permeable pavement in the context of city,city,power_user,permeable pavement,styled
+rain-garden-city,rain_garden,noun,rain garden in the context of city,city,power_user,rain garden,styled
+urban-heat-island-city,urban_heat_island,noun,urban heat island in the context of city,city,power_user,urban heat island,styled
+heat-recovery-city,heat_recovery,noun,heat recovery in the context of city,city,power_user,heat recovery,styled
+cogeneration-city,cogeneration,noun,cogeneration in the context of city,city,power_user,cogeneration,styled
+district-cooling-city,district_cooling,noun,district cooling in the context of city,city,power_user,district cooling,styled
+district-heating-city,district_heating,noun,district heating in the context of city,city,power_user,district heating,styled
+microgrid-city,microgrid,noun,microgrid in the context of city,city,power_user,microgrid,styled
+smart-grid-city,smart_grid,noun,smart grid in the context of city,city,power_user,smart grid,styled
+waste-to-energy-city,waste_to_energy,noun,waste to energy in the context of city,city,power_user,waste to energy,styled
+anaerobic-digestion-city,anaerobic_digestion,noun,anaerobic digestion in the context of city,city,power_user,anaerobic digestion,styled
+circular-economy-city,circular_economy,noun,circular economy in the context of city,city,power_user,circular economy,styled
+cradle-to-cradle-city,cradle_to_cradle,noun,cradle to cradle in the context of city,city,power_user,cradle to cradle,styled
+urban-mining-city,urban_mining,noun,urban mining in the context of city,city,power_user,urban mining,styled
+adaptive-reuse-city,adaptive_reuse,noun,adaptive reuse in the context of city,city,power_user,adaptive reuse,styled
+retrofit-city,retrofit,noun,retrofit in the context of city,city,power_user,retrofit,styled
+passive-house-city,passive_house,noun,passive house in the context of city,city,power_user,passive house,styled
