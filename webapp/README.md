@@ -75,14 +75,15 @@ The static site is written to `webapp/dist/`. It includes the configured CLI dat
 
 ## GitHub Pages
 
-The repository includes `.github/workflows/webapp-pages.yml`. By default, it publishes the included demo data whenever `main` changes.
+The repository includes `.github/workflows/webapp-pages.yml`. It publishes the web app with the generated data from `data/dist/` when the web app, generated data, or workflow changes on `main`. Vite copies the configured data into `webapp/dist/`, which is uploaded as the Pages artifact.
 
-To publish generated content instead:
+To deploy:
 
-1. Make the generated data available inside the repository or fetch it in the workflow.
-2. Update `flashi.config.json` to point to that directory.
-3. In the GitHub repository settings, set Pages source to **GitHub Actions**.
-4. Push to `main`, or run the workflow manually.
+1. Commit the generated `data/dist/` content. `flashi.config.json` already points to `../data/dist`, resolved from `webapp/`.
+2. In the GitHub repository settings, set Pages source to **GitHub Actions**.
+3. Push to `main`, or run the workflow manually.
+
+The deployed data is served alongside the app at the Pages site root (for example, `/flashi/langs.csv` and `/flashi/images/`). No deployment-specific configuration path is needed.
 
 Do not commit `config.yaml` from the CLI project because it can contain API keys. Only the generated static `dist/` content is needed by the web app.
 
