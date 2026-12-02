@@ -78,6 +78,16 @@ describe("App", () => {
     expect(card.querySelector("img")).toHaveAttribute("draggable", "false");
   });
 
+  it("shows only the English word when English is enabled", async () => {
+    localStorage.setItem("flashi.preferences.v1", JSON.stringify({ languageId: "es", selectedLevels: ["beginner"], showEnglish: true }));
+    render(<App />);
+
+    expect(await screen.findByText("Cat")).toBeInTheDocument();
+    expect(screen.getByText("Apple")).toBeInTheDocument();
+    expect(screen.queryByText(/a small feline/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/a round fruit/)).not.toBeInTheDocument();
+  });
+
   it("persists card settings", async () => {
     localStorage.setItem("flashi.preferences.v1", JSON.stringify({ languageId: "es", selectedLevels: ["beginner"] }));
     const user = userEvent.setup();
@@ -85,7 +95,7 @@ describe("App", () => {
     await screen.findByText("la manzana");
     await user.click(screen.getByRole("button", { name: "Card settings" }));
     await user.click(await screen.findByText("A to Z"));
-    await user.click(screen.getByRole("checkbox", { name: /English Show the English meaning too/ }));
+    await user.click(screen.getByRole("checkbox", { name: /English Show the English word too/ }));
     await waitFor(() => {
       const saved = JSON.parse(localStorage.getItem("flashi.preferences.v1") ?? "{}");
       expect(saved.order).toBe("alphabetical");

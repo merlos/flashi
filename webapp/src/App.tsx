@@ -148,7 +148,7 @@ function CardFace({ card, preferences, isPlaying, onPlay, large = false }: CardF
       <div className="card-copy">
         <div className="word-group">
           {preferences.showLearning && <h3>{card.translationWithArticle}</h3>}
-          {preferences.showEnglish && <p>{humanize(card.word)}: {card.definition}</p>}
+          {preferences.showEnglish && <p>{humanize(card.word)}</p>}
           {!preferences.showLearning && !preferences.showEnglish && <span className="image-only-label">Picture challenge</span>}
         </div>
         {!large && (
@@ -192,7 +192,7 @@ function SettingsPage({ preferences, update, onBack }: {
         <section className="setting-section">
           <div className="setting-heading"><span className="setting-icon coral">Aa</span><div><h2>Words on cards</h2><p>Choose which names you want to see.</p></div></div>
           <label className="switch-row"><span><strong>Learning language</strong><small>Show the word you are practicing</small></span><input type="checkbox" checked={preferences.showLearning} onChange={(event) => update({ showLearning: event.target.checked })}/><i /></label>
-          <label className="switch-row"><span><strong>English</strong><small>Show the English meaning too</small></span><input type="checkbox" checked={preferences.showEnglish} onChange={(event) => update({ showEnglish: event.target.checked })}/><i /></label>
+          <label className="switch-row"><span><strong>English</strong><small>Show the English word too</small></span><input type="checkbox" checked={preferences.showEnglish} onChange={(event) => update({ showEnglish: event.target.checked })}/><i /></label>
         </section>
         <section className="setting-section setting-section-full">
           <div className="setting-heading"><span className="setting-icon mint"><Icon name="volume" /></span><div><h2>What should Play say?</h2><p>Choose what you hear when you tap the Play button.</p></div></div>
