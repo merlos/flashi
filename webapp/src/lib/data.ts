@@ -69,10 +69,13 @@ export async function loadCatalog(): Promise<Catalog> {
 }
 
 type DictionaryRecord = {
+  sense_id?: unknown;
   word?: unknown;
+  part_of_speech?: unknown;
+  definition?: unknown;
   category_code?: unknown;
   level_code?: unknown;
-  genre?: unknown;
+  grammatical_gender?: unknown;
   translation?: unknown;
   translation_with_article?: unknown;
 };
@@ -88,18 +91,23 @@ export function parseDictionary(source: string): Card[] {
       throw new Error(`The dictionary contains invalid JSON on line ${index + 1}.`);
     }
 
+    const senseId = typeof record.sense_id === "string" ? record.sense_id : "";
     const word = typeof record.word === "string" ? record.word : "";
+    const partOfSpeech = typeof record.part_of_speech === "string" ? record.part_of_speech : "";
+    const definition = typeof record.definition === "string" ? record.definition : "";
     const categoryCode = typeof record.category_code === "string" ? record.category_code : "";
     const levelCode = typeof record.level_code === "string" ? record.level_code : "";
     const translation = typeof record.translation === "string" ? record.translation : "";
-    if (!word || !categoryCode || !levelCode || !translation) return;
-    const id = [word, categoryCode, levelCode].join("::");
-    cards.set(id, {
-      id,
+    if (!senseId || !word || !partOfSpeech || !definition || !categoryCode || !levelCode || !translation) return;
+    cards.set(senseId, {
+      id: senseId,
+      senseId,
       word,
+      partOfSpeech,
+      definition,
       categoryCode,
       levelCode,
-      genre: typeof record.genre === "string" ? record.genre : "",
+      grammaticalGender: typeof record.grammatical_gender === "string" ? record.grammatical_gender : null,
       translation,
       translationWithArticle:
         typeof record.translation_with_article === "string" && record.translation_with_article
@@ -115,10 +123,10 @@ export async function loadDictionary(languageId: string): Promise<Card[]> {
   return parseDictionary(source);
 }
 
-export function imageUrl(word: string): string {
-  return dataUrl("images", `${word}.webp`);
+export function imageUrl(senseId: string): string {
+  return dataUrl("images", `${senseId}.webp`);
 }
 
-export function audioUrl(languageId: string, word: string): string {
-  return dataUrl(languageId, "audio", `${word}.mp3`);
+export function audioUrl(languageId: string, senseId: string): string {
+  return dataUrl(languageId, "audio", `${senseId}.mp3`);
 }

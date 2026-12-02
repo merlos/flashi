@@ -139,7 +139,7 @@ function CardFace({ card, preferences, isPlaying, onPlay, large = false }: CardF
     >
       <div className={`card-picture ${imageFailed ? "picture-fallback" : ""}`}>
         {!imageFailed ? (
-          <img src={imageUrl(card.word)} alt="" draggable={false} onError={() => setImageFailed(true)} />
+          <img src={imageUrl(card.senseId)} alt="" draggable={false} onError={() => setImageFailed(true)} />
         ) : (
           <span aria-hidden="true">{categorySymbols[card.categoryCode] ?? "✦"}</span>
         )}
@@ -148,7 +148,7 @@ function CardFace({ card, preferences, isPlaying, onPlay, large = false }: CardF
       <div className="card-copy">
         <div className="word-group">
           {preferences.showLearning && <h3>{card.translationWithArticle}</h3>}
-          {preferences.showEnglish && <p>{humanize(card.word)}</p>}
+          {preferences.showEnglish && <p>{humanize(card.word)}: {card.definition}</p>}
           {!preferences.showLearning && !preferences.showEnglish && <span className="image-only-label">Picture challenge</span>}
         </div>
         {!large && (
@@ -300,11 +300,11 @@ function Workspace({ catalog, cards, preferences, playedCards, updatePreferences
     const started = () => markPlayed(card.id);
     try {
       if (preferences.speechMode === "learning" || preferences.speechMode === "both") {
-        await playClip(audioUrl(language.id, card.word), generation, started);
+        await playClip(audioUrl(language.id, card.senseId), generation, started);
       }
       if (generation !== playGeneration.current) return;
       if (preferences.speechMode === "english" || preferences.speechMode === "both") {
-        await playClip(audioUrl("en", card.word), generation, started);
+        await playClip(audioUrl("en", card.senseId), generation, started);
       }
     } catch (error) {
       if (generation === playGeneration.current && (!(error instanceof DOMException) || error.name !== "AbortError")) {

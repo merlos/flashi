@@ -8,9 +8,9 @@ const files: Record<string, string> = {
   "categories.csv": "code\nanimals\nfood\n",
   "levels.csv": "code\nbeginner\nintermediate\n",
   "es/dictionary.jsonl": [
-    '{"word":"cat","category_code":"animals","level_code":"beginner","genre":"masculine","translation":"gato","translation_with_article":"el gato"}',
-    '{"word":"dog","category_code":"animals","level_code":"intermediate","genre":"masculine","translation":"perro","translation_with_article":"el perro"}',
-    '{"word":"apple","category_code":"food","level_code":"beginner","genre":"feminine","translation":"manzana","translation_with_article":"la manzana"}',
+    '{"sense_id":"cat-animal","word":"cat","part_of_speech":"noun","definition":"a small feline","category_code":"animals","level_code":"beginner","grammatical_gender":"masculine","translation":"gato","translation_with_article":"el gato"}',
+    '{"sense_id":"dog-animal","word":"dog","part_of_speech":"noun","definition":"a domesticated canine","category_code":"animals","level_code":"intermediate","grammatical_gender":"masculine","translation":"perro","translation_with_article":"el perro"}',
+    '{"sense_id":"apple-food","word":"apple","part_of_speech":"noun","definition":"a round fruit","category_code":"food","level_code":"beginner","grammatical_gender":"feminine","translation":"manzana","translation_with_article":"la manzana"}',
   ].join("\n"),
 };
 

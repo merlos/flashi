@@ -13,10 +13,13 @@ export type Level = {
 
 export type Card = {
   id: string;
+  senseId: string;
   word: string;
+  partOfSpeech: string;
+  definition: string;
   categoryCode: string;
   levelCode: string;
-  genre: string;
+  grammaticalGender: string | null;
   translation: string;
   translationWithArticle: string;
 };

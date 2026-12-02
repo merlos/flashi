@@ -3,11 +3,14 @@ import { humanize, orderCards } from "./cards";
 import type { Card } from "../types";
 
 const card = (word: string): Card => ({
-  id: `${word}::test::beginner`,
+  id: `${word}-test`,
+  senseId: `${word}-test`,
   word,
+  partOfSpeech: "noun",
+  definition: `a ${word}`,
   categoryCode: "test",
   levelCode: "beginner",
-  genre: "common",
+  grammaticalGender: "common",
   translation: word,
   translationWithArticle: word,
 });
