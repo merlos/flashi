@@ -10,7 +10,7 @@ from litellm import completion, image_generation
 from PIL import Image
 
 from flashi.core.logger import log
-from flashi.core.models import AudioConfig, ModelConfig
+from flashi.core.models import AudioConfig, ModelConfig, PicturesConfig
 
 
 def _sdnext_error(data: dict) -> str:
@@ -69,9 +69,14 @@ def _generate_sdnext_image(
     log_context: str | None = None,
 ) -> bytes:
     endpoint = f"{model_config.base_url.rstrip('/')}/sdapi/v1/txt2img"
+    size = model_config.size if isinstance(model_config, PicturesConfig) else "512x512"
+    width, height = map(int, size.split("x"))
     body = json.dumps({
         "prompt": prompt,
         "negative_prompt": "",
+        "steps": model_config.steps if isinstance(model_config, PicturesConfig) else 30,
+        "width": width,
+        "height": height,
     }).encode()
     t0 = time.monotonic()
     req = urllib.request.Request(
@@ -131,6 +136,7 @@ def generate_image(
         "model": model_config.full_model(),
         "prompt": prompt,
         "api_base": model_config.base_url,
+        "size": model_config.size if isinstance(model_config, PicturesConfig) else "512x512",
     }
     if model_config.api_key:
         kwargs["api_key"] = model_config.api_key

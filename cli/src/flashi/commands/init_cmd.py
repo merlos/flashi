@@ -21,6 +21,7 @@ pictures:
   api_key: null
   base_prompt: "A simple flat vector illustration suitable for a flashcard, isolated on a white background, no text. Subject: "
   provider: sdnext
+  size: 512x512
 
 audio:
   model: tts-1

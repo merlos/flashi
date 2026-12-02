@@ -1,4 +1,5 @@
 import dataclasses
+import re
 from dataclasses import dataclass, field, asdict
 from typing import Optional
 
@@ -114,6 +115,14 @@ class ModelConfig:
 @dataclass
 class PicturesConfig(ModelConfig):
     base_prompt: str = ""
+    steps: int = 30
+    size: str = "512x512"
+
+    def __post_init__(self):
+        if isinstance(self.steps, bool) or not isinstance(self.steps, int) or self.steps < 1:
+            raise ValueError("pictures.steps must be a positive integer")
+        if not isinstance(self.size, str) or not re.fullmatch(r"[1-9][0-9]*x[1-9][0-9]*", self.size):
+            raise ValueError("pictures.size must be WIDTHxHEIGHT with positive integers (e.g. 512x512)")
 
     @classmethod
     def from_dict(cls, d: dict) -> "PicturesConfig":
@@ -123,6 +132,8 @@ class PicturesConfig(ModelConfig):
             api_key=d.get("api_key"),
             provider=d.get("provider"),
             base_prompt=d.get("base_prompt", ""),
+            steps=d.get("steps", 30),
+            size=d.get("size", "512x512"),
         )
 
 

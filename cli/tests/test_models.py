@@ -1,3 +1,5 @@
+import pytest
+
 from flashi.core.models import (
     AudioConfig, Lang, Category, Level, Word, Translation, ModelConfig, PicturesConfig, Config,
 )
@@ -101,6 +103,30 @@ class TestPicturesConfig:
     def test_default_base_prompt(self):
         pc = PicturesConfig.from_dict({"model": "sd", "base_url": "http://test"})
         assert pc.base_prompt == ""
+
+    def test_default_steps(self):
+        assert PicturesConfig.from_dict({}).steps == 30
+        assert PicturesConfig(model="sd", base_url="http://test").steps == 30
+
+    def test_custom_steps(self):
+        assert PicturesConfig.from_dict({"steps": 12}).steps == 12
+
+    def test_default_size(self):
+        assert PicturesConfig.from_dict({}).size == "512x512"
+        assert PicturesConfig(model="sd", base_url="http://test").size == "512x512"
+
+    def test_custom_size(self):
+        assert PicturesConfig.from_dict({"size": "768x512"}).size == "768x512"
+
+    @pytest.mark.parametrize("size", ["", "512", "0x512", "512x-1", "512X512", "512x512x512", 512, None, True])
+    def test_invalid_size(self, size):
+        with pytest.raises(ValueError, match="pictures.size must be WIDTHxHEIGHT"):
+            PicturesConfig.from_dict({"size": size})
+
+    @pytest.mark.parametrize("steps", [0, -1, 1.5, "30", None, True])
+    def test_invalid_steps(self, steps):
+        with pytest.raises(ValueError, match="pictures.steps must be a positive integer"):
+            PicturesConfig.from_dict({"steps": steps})
 
 
 class TestAudioConfig:

@@ -7,6 +7,7 @@ from click.testing import CliRunner
 
 from flashi.cli import cli
 from flashi.commands.init_cmd import run_init
+from flashi.core.config import load_config
 
 
 class TestRunInit:
@@ -21,6 +22,7 @@ class TestRunInit:
             assert os.path.isfile(os.path.join(project_dir, "dist", "langs.csv"))
             assert os.path.isfile(os.path.join(project_dir, "dist", "categories.csv"))
             assert os.path.isfile(os.path.join(project_dir, "dist", "levels.csv"))
+            assert load_config(project_dir).pictures.size == "512x512"
 
     def test_fails_if_folder_exists(self):
         with tempfile.TemporaryDirectory() as tmpdir:

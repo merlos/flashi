@@ -192,7 +192,9 @@ pictures:
   base_url: http://localhost:7860
   api_key: null
   base_prompt: "A simple flat vector illustration suitable for a flashcard, isolated on a white background, no text. Subject: "
-  provider: openai
+  provider: sdnext
+  steps: 30
+  size: 512x512
 
 audio:
   model: tts-1
@@ -210,6 +212,10 @@ audio:
 ```
 
 The `text`, `pictures`, and `audio` sections configure OpenAI-compatible API endpoints. The `provider` field (used by pictures) tells litellm which provider API format to use for image generation. Set `api_key` if required by your provider.
+
+**Image generation steps:** `pictures.steps` sets the number of SD.Next inference steps and defaults to `30` when omitted. It must be a positive integer. This setting is not sent to other image providers.
+
+**Image size:** `pictures.size` sets the generated image dimensions as `WIDTHxHEIGHT` (e.g. `768x512`) and defaults to `512x512` when omitted. Both dimensions must be positive integers. SD.Next receives these as `width` and `height`; other providers receive `size` and must support the requested dimensions.
 
 **Translation batches:** `translate.batch_size` controls how many word senses are sent to the text model in one request and defaults to `50`. Increase it for models with larger context windows or reduce it if responses are truncated. The `flashi translate --batch-size <count>` option overrides the configured value for one run.
 

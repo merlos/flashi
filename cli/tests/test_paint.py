@@ -107,19 +107,22 @@ class TestRunPaint:
         assert words[0]["image_prompt"] == "a blue car"
         assert words[0]["image_prompt_mode"] == "styled"
 
+    @patch("flashi.commands.paint.log")
     @patch("flashi.commands.paint.generate_image")
-    def test_full_prompt_does_not_add_style(self, mock_gen, tmp_project):
+    def test_full_prompt_does_not_add_style(self, mock_gen, mock_log, tmp_project):
         mock_gen.return_value = b"webp_data"
         write_csv(os.path.join(tmp_project, "words.csv"), [CAR])
+        prompt = "watercolor car " + "with detailed scenery " * 10
 
         old_cwd = os.getcwd()
         os.chdir(tmp_project)
         try:
-            run_paint(False, "car-vehicle", prompt_override="watercolor car")
+            run_paint(False, "car-vehicle", prompt_override=prompt)
         finally:
             os.chdir(old_cwd)
 
-        assert mock_gen.call_args.args[0] == "watercolor car"
+        assert mock_gen.call_args.args[0] == prompt
+        mock_log.assert_any_call(f"[images] 1/1 Prompt for 'car-vehicle': {prompt}")
         words = read_csv(os.path.join(tmp_project, "words.csv"))
         assert words[0]["image_prompt_mode"] == "full"
 

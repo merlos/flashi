@@ -18,6 +18,8 @@ DEFAULT_CONFIG = {
         "api_key": None,
         "base_prompt": "A simple flat vector illustration suitable for a flashcard app, white background, no text: ",
         "provider": "sdnext",
+        "steps": 30,
+        "size": "512x512",
     },
     "audio": {
         "model": "kokoro",
@@ -62,8 +64,11 @@ def _config_to_dict(config: Config) -> dict:
             d[section]["api_key"] = cfg.api_key
         if cfg.provider:
             d[section]["provider"] = cfg.provider
-        if isinstance(cfg, PicturesConfig) and cfg.base_prompt:
-            d[section]["base_prompt"] = cfg.base_prompt
+        if isinstance(cfg, PicturesConfig):
+            if cfg.base_prompt:
+                d[section]["base_prompt"] = cfg.base_prompt
+            d[section]["steps"] = cfg.steps
+            d[section]["size"] = cfg.size
         if isinstance(cfg, AudioConfig):
             if cfg.voice:
                 d[section]["voice"] = cfg.voice

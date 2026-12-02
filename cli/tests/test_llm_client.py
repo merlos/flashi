@@ -6,7 +6,7 @@ from unittest.mock import patch, MagicMock
 import pytest
 
 from flashi.core.llm_client import complete_text, generate_image, generate_speech
-from flashi.core.models import AudioConfig, ModelConfig
+from flashi.core.models import AudioConfig, ModelConfig, PicturesConfig
 
 
 MODEL_CONFIG = ModelConfig(model="test-model", base_url="http://test:11434")
@@ -89,9 +89,21 @@ class TestGenerateImage:
         result = generate_image("a cat", MODEL_CONFIG)
         assert result == b"image"
         mock_base64.b64decode.assert_called_with("aW1hZ2U=")
+        assert "steps" not in mock_image_gen.call_args.kwargs
+        assert mock_image_gen.call_args.kwargs["size"] == "512x512"
+
+    @patch("flashi.core.llm_client.image_generation")
+    def test_custom_size(self, mock_image_gen):
+        mock_image_gen.return_value.data[0].b64_json = "aW1hZ2U="
+        cfg = PicturesConfig(model="test-model", base_url="http://test", size="768x512")
+
+        assert generate_image("a cat", cfg) == b"image"
+        assert mock_image_gen.call_args.kwargs["size"] == "768x512"
 
     @patch("flashi.core.llm_client.urllib.request.urlopen")
-    def test_sdnext_provider(self, mock_urlopen):
+    @pytest.mark.parametrize("steps", [30, 12])
+    @pytest.mark.parametrize("size", ["512x512", "768x512"])
+    def test_sdnext_provider(self, mock_urlopen, steps, size):
         mock_response = MagicMock()
         mock_response.read.return_value = json.dumps({
             "images": [
@@ -100,7 +112,9 @@ class TestGenerateImage:
         }).encode()
         mock_urlopen.return_value.__enter__.return_value = mock_response
 
-        cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
+        cfg = PicturesConfig(
+            model="sdnext", base_url="http://localhost:7860", provider="sdnext", steps=steps, size=size,
+        )
         result = generate_image("a cat", cfg)
         assert result[:4] == b"RIFF"
         assert result[8:12] == b"WEBP"
@@ -108,8 +122,10 @@ class TestGenerateImage:
         call_url = mock_urlopen.call_args[0][0].full_url
         assert "sdapi/v1/txt2img" in call_url
         call_body = json.loads(mock_urlopen.call_args[0][0].data)
-        assert "width" not in call_body
-        assert "height" not in call_body
+        width, height = map(int, size.split("x"))
+        assert call_body["width"] == width
+        assert call_body["height"] == height
+        assert call_body["steps"] == steps
 
     @patch("flashi.core.llm_client.urllib.request.urlopen")
     def test_sdnext_no_image_data(self, mock_urlopen):

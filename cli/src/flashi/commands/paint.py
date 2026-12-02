@@ -70,7 +70,7 @@ def run_paint(
             ).rstrip("\n")
         current = i + 1
         request_context = f"{context} {current}/{len(to_generate)}"
-        log(f"{request_context} Prompt for '{w['sense_id']}': {prompt[:80]}...")
+        log(f"{request_context} Prompt for '{w['sense_id']}': {prompt}")
         info(
             f"  {request_context} Painting '{w['word']}' ({w['sense_id']}) "
             f"(pending={len(to_generate) - i})"
