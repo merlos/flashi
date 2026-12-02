@@ -29,7 +29,7 @@ def tmp_project():
 @pytest.fixture
 def sample_words():
     return [
-        {"word": "car", "category_code": "vehicles", "level_code": "beginner", "pictogram_prompt": "A red car"},
-        {"word": "dog", "category_code": "animals", "level_code": "beginner", "pictogram_prompt": "A brown dog"},
-        {"word": "house", "category_code": "home", "level_code": "beginner", "pictogram_prompt": "A white house"},
+        {"sense_id": "car-vehicle", "word": "car", "part_of_speech": "noun", "definition": "a road vehicle", "category_code": "vehicles", "level_code": "beginner", "image_prompt": "a red car", "image_prompt_mode": "styled"},
+        {"sense_id": "dog-animal", "word": "dog", "part_of_speech": "noun", "definition": "a domesticated canine", "category_code": "animals", "level_code": "beginner", "image_prompt": "a brown dog", "image_prompt_mode": "styled"},
+        {"sense_id": "house-home", "word": "house", "part_of_speech": "noun", "definition": "a building where people live", "category_code": "home", "level_code": "beginner", "image_prompt": "a white house", "image_prompt_mode": "styled"},
     ]

@@ -2,13 +2,19 @@ You are generating vocabulary for a language learning flashcard app.
 
 Available categories: {categories}
 Available levels: {levels}
-Existing words (avoid these): {existing_words}
+Existing word senses (avoid duplicating these meanings): {existing_senses}
 
-Generate {count} new English words. Each word must include:
-- word: a unique English slug (lowercase, no spaces or special characters)
+Generate {count} new English word senses. Each sense must include:
+- sense_id: a stable, unique lowercase slug that identifies the word and meaning
+- word: the English dictionary form
+- part_of_speech: one of noun, verb, adjective
+- definition: a short English definition that distinguishes this meaning from other senses
 - category_code: one of the categories above
 - level_code: one of the levels above (beginner = easiest, power_user = most advanced)
-- pictogram_prompt: a short visual description for image generation (include the subject, context, and style: flat vector, simple, white background)
+- image_prompt: a short visual description containing only the subject and useful context; do not include an artistic style or background instructions
+- image_prompt_mode: styled
+
+The same word may appear more than once only when the definitions describe genuinely different meanings.
 
 Return ONLY a CSV block with these columns and no additional text:
-word,category_code,level_code,pictogram_prompt
+sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode

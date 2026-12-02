@@ -58,8 +58,8 @@ def deduplicate_words(data: list[dict]) -> list[dict]:
     seen: set[str] = set()
     result = []
     for row in data:
-        word = row.get("word", "").strip().lower()
-        if word and word not in seen:
-            seen.add(word)
+        sense_id = row.get("sense_id", "").strip().lower()
+        if sense_id and sense_id not in seen:
+            seen.add(sense_id)
             result.append(row)
     return result

@@ -1,3 +1,4 @@
+import copy
 import os
 from pathlib import Path
 
@@ -24,6 +25,9 @@ DEFAULT_CONFIG = {
         "api_key": None,
         "voice": "af_bella",
     },
+    "translate": {
+        "batch_size": 50,
+    },
 }
 
 
@@ -33,8 +37,8 @@ def load_config(project_dir: str) -> Config:
         return Config.from_dict(DEFAULT_CONFIG)
     with open(path) as f:
         raw = yaml.safe_load(f) or {}
-    merged = DEFAULT_CONFIG.copy()
-    for key in ("text", "pictures", "audio"):
+    merged = copy.deepcopy(DEFAULT_CONFIG)
+    for key in ("text", "pictures", "audio", "translate"):
         if key in raw:
             merged[key].update(raw[key])
     return Config.from_dict(merged)
@@ -64,4 +68,5 @@ def _config_to_dict(config: Config) -> dict:
             if cfg.voice:
                 d[section]["voice"] = cfg.voice
             d[section]["languages"] = cfg.languages
+    d["translate"] = {"batch_size": config.translate.batch_size}
     return d

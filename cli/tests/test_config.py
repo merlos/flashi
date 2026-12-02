@@ -15,15 +15,20 @@ class TestLoadConfig:
             assert cfg.pictures.base_prompt == DEFAULT_CONFIG["pictures"]["base_prompt"]
             assert cfg.audio.model == DEFAULT_CONFIG["audio"]["model"]
             assert cfg.audio.voice == DEFAULT_CONFIG["audio"]["voice"]
+            assert cfg.translate.batch_size == 50
 
     def test_loads_and_merges(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            custom = {"text": {"model": "custom-model", "base_url": "http://custom"}}
+            custom = {
+                "text": {"model": "custom-model", "base_url": "http://custom"},
+                "translate": {"batch_size": 25},
+            }
             with open(os.path.join(tmpdir, "config.yaml"), "w") as f:
                 yaml.dump(custom, f)
             cfg = load_config(tmpdir)
             assert cfg.text.model == "custom-model"
             assert cfg.text.base_url == "http://custom"
+            assert cfg.translate.batch_size == 25
             # Unset fields fall back to defaults
             assert cfg.pictures.base_prompt == DEFAULT_CONFIG["pictures"]["base_prompt"]
 
@@ -50,6 +55,7 @@ class TestWriteConfig:
             assert loaded.pictures.base_prompt == "bp: "
             assert loaded.audio.model == "m3"
             assert loaded.audio.voice == "alloy"
+            assert loaded.translate.batch_size == 50
 
     def test_writes_and_reads_back_with_languages(self):
         with tempfile.TemporaryDirectory() as tmpdir:

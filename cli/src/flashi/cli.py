@@ -72,8 +72,9 @@ def new_words(words):
 @cli.command()
 @click.option("--force", is_flag=True, help="Regenerate all translations, ignoring existing ones.")
 @click.option("--lang", type=str, default=None, help="Only translate for this language (e.g. 'es', 'fr').")
+@click.option("--batch-size", type=click.IntRange(min=1), default=None, help="Words to translate per LLM request (overrides config).")
 @with_verbose
-def translate(force, lang):
+def translate(force, lang, batch_size):
     """Translate words into target languages.
 
     Loads words.csv and generates missing translations for each
@@ -86,27 +87,38 @@ def translate(force, lang):
         flashi translate --lang es
 
         flashi translate --force --lang fr
+
+        flashi translate --batch-size 100
     """
-    run_translate(force, lang)
+    run_translate(force, lang, batch_size)
 
 
 @cli.command()
+@click.argument("sense_id", required=False)
 @click.option("--force", is_flag=True, help="Regenerate all images.")
+@click.option("--description", type=str, default=None, help="Replace the subject description and apply the configured style.")
+@click.option("--prompt", "prompt_override", type=str, default=None, help="Replace the complete image prompt without applying the configured style.")
 @with_verbose
-def paint(force):
+def paint(sense_id, force, description, prompt_override):
     """Generate pictogram images for words.
 
-    For each word without an existing image (or all with --force),
-    generates an image using the pictogram_prompt and saves it
-    as dist/images/<word>.webp.
+    For each word sense without an existing image (or all with --force),
+    generates an image using its image prompt and saves it under
+    dist/images/<sense_id>.webp. Pass SENSE_ID to regenerate one image.
 
     Examples:
 
         flashi paint
 
         flashi paint --force
+
+        flashi paint bank-financial --description "a bank teller helping a customer"
+
+        flashi paint bank-financial --prompt "A watercolor bank at sunset"
     """
-    run_paint(force)
+    if description is not None and prompt_override is not None:
+        raise click.UsageError("--description and --prompt are mutually exclusive")
+    run_paint(force, sense_id, description, prompt_override)
 
 
 @cli.command()
@@ -117,7 +129,7 @@ def speak(force, lang):
     """Generate audio pronunciations for translated words.
 
     Uses the translations from dist/<lang>/dictionary.jsonl to
-    generate audio files at dist/<lang>/audio/<word>.mp3.
+    generate audio files at dist/<lang>/audio/<sense_id>.mp3.
 
     Examples:
 

@@ -34,7 +34,7 @@ class TestRunInit:
 
             with open(os.path.join(project_dir, "words.csv")) as f:
                 content = f.read()
-            assert "word,category_code,level_code,pictogram_prompt" in content
+            assert "sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode" in content
             assert "car" in content
 
     def test_langs_csv_has_expected(self):

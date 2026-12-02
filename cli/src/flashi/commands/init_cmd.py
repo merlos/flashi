@@ -12,11 +12,14 @@ text:
   base_url: http://localhost:11434
   api_key: null
 
+translate:
+  batch_size: 50
+
 pictures:
   model: sdnext
   base_url: http://localhost:7860
   api_key: null
-  base_prompt: "A simple flat vector illustration suitable for a flashcard app, white background, no text: "
+  base_prompt: "A simple flat vector illustration suitable for a flashcard, isolated on a white background, no text. Subject: "
   provider: sdnext
 
 audio:

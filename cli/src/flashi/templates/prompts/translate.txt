@@ -1,16 +1,17 @@
-Translate the following English word into {target_language} ({target_lang_code}).
+Translate the following English word senses into {target_language} ({target_lang_code}).
 
-Word: {word}
-Category: {category_code}
-Level: {level_code}
-Pictogram: {pictogram_prompt}
+Word senses (JSON):
+{words_json}
 
-Return a JSON object with these exact fields:
-- translation: the translated word in {target_language}
-- translation_with_article: the translated word preceded by its definite article in {target_language}
-- genre: the grammatical gender in {target_language} (one of: masculine, feminine, neuter, common)
+Return a JSON array with one object for every input word sense. Each object must have these exact fields:
+- sense_id: copied exactly from the input
+- translation: the natural dictionary form for this exact meaning in {target_language}
+- translation_with_article: for nouns in languages that use articles, the natural translation with its definite article; otherwise null
+- grammatical_gender: for nouns with grammatical gender, one of masculine, feminine, neuter, common; otherwise null
 
-Example for Spanish:
-{{"translation": "coche", "translation_with_article": "el coche", "genre": "masculine"}}
+Do not turn a verb or adjective into a noun just to add an article.
 
-Return ONLY the JSON object, no additional text.
+Spanish example:
+[{{"sense_id": "car-vehicle", "translation": "coche", "translation_with_article": "el coche", "grammatical_gender": "masculine"}}, {{"sense_id": "sing-perform", "translation": "cantar", "translation_with_article": null, "grammatical_gender": null}}]
+
+Return ONLY the JSON array in the same order as the input, with no additional text.

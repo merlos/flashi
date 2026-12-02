@@ -31,6 +31,7 @@ class TestCli:
         assert result.exit_code == 0
         assert "--force" in result.output
         assert "--lang" in result.output
+        assert "--batch-size" in result.output
 
     def test_paint_help(self):
         runner = CliRunner()

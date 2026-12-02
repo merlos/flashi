@@ -25,13 +25,16 @@ def run_new_words(count: int):
     log(f"Categories: {categories}")
     log(f"Levels: {levels}")
 
-    existing_slugs = ", ".join(w["word"] for w in existing_words) if existing_words else "none"
-    existing_slugs = existing_slugs[:2000]  # avoid huge prompts
+    existing_senses = ", ".join(
+        f"{w['sense_id']}: {w['word']} ({w['part_of_speech']}), {w['definition']}"
+        for w in existing_words
+    ) if existing_words else "none"
+    existing_senses = existing_senses[:4000]  # avoid huge prompts
 
     prompt = load_prompt_template("new_words.txt").format(
         categories=", ".join(categories),
         levels=", ".join(levels),
-        existing_words=existing_slugs or "none",
+        existing_senses=existing_senses or "none",
         count=count,
     )
     log(f"Prompt template loaded, requesting {count} words")
@@ -48,16 +51,33 @@ def run_new_words(count: int):
     # Validate each row has required fields
     valid = []
     for row in parsed:
+        sense_id = row.get("sense_id", "").strip().lower()
         w = row.get("word", "").strip().lower()
+        part_of_speech = row.get("part_of_speech", "").strip().lower()
+        definition = row.get("definition", "").strip()
         cat = row.get("category_code", "").strip()
         lvl = row.get("level_code", "").strip()
-        pict = row.get("pictogram_prompt", "").strip()
-        if w and cat and lvl and pict:
+        image_prompt = row.get("image_prompt", "").strip()
+        image_prompt_mode = row.get("image_prompt_mode", "").strip().lower()
+        if (
+            re.fullmatch(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", sense_id)
+            and w
+            and part_of_speech in {"noun", "verb", "adjective"}
+            and definition
+            and cat in categories
+            and lvl in levels
+            and image_prompt
+            and image_prompt_mode == "styled"
+        ):
             valid.append({
+                "sense_id": sense_id,
                 "word": w,
+                "part_of_speech": part_of_speech,
+                "definition": definition,
                 "category_code": cat,
                 "level_code": lvl,
-                "pictogram_prompt": pict,
+                "image_prompt": image_prompt,
+                "image_prompt_mode": image_prompt_mode,
             })
 
     # Deduplicate against existing + generated
@@ -81,7 +101,7 @@ def _parse_csv_from_text(text: str) -> list[dict]:
     lines = text.strip().splitlines()
     header_idx = None
     for i, line in enumerate(lines):
-        if line.strip().startswith("word"):
+        if line.strip().startswith("sense_id"):
             header_idx = i
             break
     if header_idx is None:

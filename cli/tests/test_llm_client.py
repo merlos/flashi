@@ -1,4 +1,6 @@
 import json
+import urllib.error
+from io import BytesIO
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -12,6 +14,22 @@ AUDIO_CONFIG = AudioConfig(model="test-model", base_url="http://test:11434")
 
 
 class TestCompleteText:
+    @patch("flashi.core.llm_client.log")
+    @patch("flashi.core.llm_client.completion")
+    def test_logs_usage_with_context(self, mock_completion, mock_log):
+        mock_resp = MagicMock()
+        mock_resp.choices = [MagicMock()]
+        mock_resp.choices[0].message.content = "hello world"
+        mock_resp.usage.prompt_tokens = 12
+        mock_resp.usage.completion_tokens = 4
+        mock_completion.return_value = mock_resp
+
+        complete_text("say hello", MODEL_CONFIG, log_context="[es] [translation]")
+
+        assert mock_log.call_args.args[0].startswith(
+            "[es] [translation] tok_in=12 tok_out=4 time="
+        )
+
     @patch("flashi.core.llm_client.completion")
     def test_returns_content(self, mock_completion):
         mock_resp = MagicMock()
@@ -73,31 +91,60 @@ class TestGenerateImage:
         mock_base64.b64decode.assert_called_with("aW1hZ2U=")
 
     @patch("flashi.core.llm_client.urllib.request.urlopen")
-    @patch("flashi.core.llm_client.base64")
-    def test_sdnext_provider(self, mock_base64, mock_urlopen):
+    def test_sdnext_provider(self, mock_urlopen):
         mock_response = MagicMock()
         mock_response.read.return_value = json.dumps({
-            "images": ["aW1hZ2U="],
+            "images": [
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            ],
         }).encode()
         mock_urlopen.return_value.__enter__.return_value = mock_response
-        mock_base64.b64decode.return_value = b"image"
 
         cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
         result = generate_image("a cat", cfg)
-        assert result == b"image"
-        mock_base64.b64decode.assert_called_with("aW1hZ2U=")
+        assert result[:4] == b"RIFF"
+        assert result[8:12] == b"WEBP"
 
         call_url = mock_urlopen.call_args[0][0].full_url
         assert "sdapi/v1/txt2img" in call_url
+        call_body = json.loads(mock_urlopen.call_args[0][0].data)
+        assert "width" not in call_body
+        assert "height" not in call_body
 
     @patch("flashi.core.llm_client.urllib.request.urlopen")
     def test_sdnext_no_image_data(self, mock_urlopen):
         mock_response = MagicMock()
-        mock_response.read.return_value = json.dumps({"images": []}).encode()
+        mock_response.read.return_value = json.dumps({
+            "images": [],
+            "error": "CUDA out of memory",
+        }).encode()
         mock_urlopen.return_value.__enter__.return_value = mock_response
 
         cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
-        with pytest.raises(ValueError, match="No image data returned from sdnext"):
+        with pytest.raises(RuntimeError, match="CUDA out of memory") as exc:
+            generate_image("a cat", cfg)
+        assert "Check the SD.Next console" in str(exc.value)
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    def test_sdnext_http_error_includes_server_detail(self, mock_urlopen):
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            "http://localhost:7860/sdapi/v1/txt2img",
+            500,
+            "Internal Server Error",
+            {},
+            BytesIO(json.dumps({"detail": "No model loaded"}).encode()),
+        )
+
+        cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
+        with pytest.raises(RuntimeError, match="HTTP 500.*No model loaded"):
+            generate_image("a cat", cfg)
+
+    @patch("flashi.core.llm_client.urllib.request.urlopen")
+    def test_sdnext_connection_error_has_recovery_hint(self, mock_urlopen):
+        mock_urlopen.side_effect = urllib.error.URLError("Connection refused")
+
+        cfg = ModelConfig(model="sdnext", base_url="http://localhost:7860", provider="sdnext")
+        with pytest.raises(RuntimeError, match="Start SD.Next.*pictures.base_url"):
             generate_image("a cat", cfg)
 
     @patch("flashi.core.llm_client.image_generation")

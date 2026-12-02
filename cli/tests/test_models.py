@@ -25,18 +25,26 @@ class TestLevel:
 class TestWord:
     def test_from_dict(self):
         w = Word.from_dict({
+            "sense_id": "car-vehicle",
             "word": "car",
+            "part_of_speech": "noun",
+            "definition": "a road vehicle",
             "category_code": "vehicles",
             "level_code": "beginner",
-            "pictogram_prompt": "A red car",
+            "image_prompt": "a red car",
+            "image_prompt_mode": "styled",
         })
         assert w.word == "car"
         assert w.category_code == "vehicles"
         assert w.level_code == "beginner"
-        assert w.pictogram_prompt == "A red car"
+        assert w.image_prompt == "a red car"
 
     def test_to_dict(self):
-        w = Word(word="car", category_code="vehicles", level_code="beginner", pictogram_prompt="A car")
+        w = Word(
+            sense_id="car-vehicle", word="car", part_of_speech="noun",
+            definition="a road vehicle", category_code="vehicles", level_code="beginner",
+            image_prompt="a car", image_prompt_mode="styled",
+        )
         d = w.to_dict()
         assert d["word"] == "car"
         assert d["category_code"] == "vehicles"
@@ -45,21 +53,25 @@ class TestWord:
 class TestTranslation:
     def test_from_dict(self):
         t = Translation.from_dict({
+            "sense_id": "car-vehicle",
             "word": "car",
+            "part_of_speech": "noun",
+            "definition": "a road vehicle",
             "category_code": "vehicles",
             "level_code": "beginner",
-            "genre": "masculine",
+            "grammatical_gender": "masculine",
             "translation": "coche",
             "translation_with_article": "el coche",
         })
         assert t.word == "car"
-        assert t.genre == "masculine"
+        assert t.grammatical_gender == "masculine"
         assert t.translation == "coche"
 
     def test_to_dict(self):
         t = Translation(
-            word="car", category_code="vehicles", level_code="beginner",
-            genre="masculine", translation="coche", translation_with_article="el coche",
+            sense_id="car-vehicle", word="car", part_of_speech="noun",
+            definition="a road vehicle", category_code="vehicles", level_code="beginner",
+            grammatical_gender="masculine", translation="coche", translation_with_article="el coche",
         )
         d = t.to_dict()
         assert d["translation"] == "coche"

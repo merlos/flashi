@@ -1,4 +1,5 @@
 from flashi.core.console import console
+from rich.markup import escape
 
 _verbose = False
 
@@ -14,4 +15,4 @@ def is_verbose() -> bool:
 
 def log(msg: str):
     if _verbose:
-        console.print(f"[dim][DEBUG][/dim] {msg}")
+        console.print(f"[dim][DEBUG][/dim] {escape(msg)}")

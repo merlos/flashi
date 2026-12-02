@@ -1,1 +1,1 @@
-{base_prompt}{pictogram_prompt}
+{base_prompt}{image_prompt}

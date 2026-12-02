@@ -60,7 +60,7 @@ Initializes the folder structure:
 ```
 <folder>/
 ├── config.yaml          # LLM configuration
-├── words.csv            # Vocabulary words (1,600 pre-populated)
+├── words.csv            # Vocabulary word senses (1,597 pre-populated)
 └── dist/
     ├── langs.csv        # Target languages (en, es, fr, de)
     ├── categories.csv   # 20 categories (vehicles, food, home, ...)
@@ -77,7 +77,7 @@ flashi init ./spanish-vocab
 
 Generates new vocabulary words using the configured LLM.
 
-Reads existing categories, levels, and words for context. The LLM generates unique words, which are deduplicated and appended to `words.csv`.
+Reads existing categories, levels, and word senses for context. The LLM generates senses with a part of speech and definition, which are deduplicated by `sense_id` and appended to `words.csv`.
 
 **Examples:**
 ```bash
@@ -85,28 +85,30 @@ flashi new 50
 flashi new 100
 ```
 
-### `flashi translate [--force] [--lang <lang>]`
+### `flashi translate [--force] [--lang <lang>] [--batch-size <count>]`
 
 Translates words into target languages.
 
-Loads `words.csv` and generates translations for each language in `dist/langs.csv`. Outputs to `dist/<lang>/dictionary.jsonl` in JSONL format with fields: `word`, `category_code`, `level_code`, `genre`, `translation`, `translation_with_article`.
+Loads `words.csv` and generates translations for each language in `dist/langs.csv`. Words are sent to the text model in batches of 50 by default, allowing capable models to translate many words in one request. Nouns receive an article-bearing form when appropriate; verbs and adjectives use their natural dictionary form without a forced article. Outputs to `dist/<lang>/dictionary.jsonl`.
 
 **Options:**
 - `--lang <lang>` — Only translate for this language (e.g. `es`, `fr`, `de`)
 - `--force` — Regenerate all translations, ignoring existing ones
+- `--batch-size <count>` — Words per LLM request; overrides `translate.batch_size` from `config.yaml`
 
 **Examples:**
 ```bash
 flashi translate
 flashi translate --lang es
 flashi translate --force --lang fr
+flashi translate --batch-size 100 --lang es
 ```
 
-### `flashi paint [--force]`
+### `flashi paint [SENSE_ID] [--force] [--description TEXT | --prompt TEXT]`
 
-Generates pictogram images for words.
+Generates pictogram images for word senses.
 
-For each word without an existing image (or all with `--force`), generates an image using the `pictogram_prompt` from `words.csv` combined with the `base_prompt` from `config.yaml`. Saves as `dist/images/<word>.webp`.
+For each sense without an existing image (or all with `--force`), generates an image using its `image_prompt`. In `styled` mode, the configured `base_prompt` is prepended. In `full` mode, the stored prompt is used exactly. Images are saved as `dist/images/<sense_id>.webp`.
 
 **Options:**
 - `--force` — Regenerate all images
@@ -115,13 +117,15 @@ For each word without an existing image (or all with `--force`), generates an im
 ```bash
 flashi paint
 flashi paint --force
+flashi paint bank-financial --description "a bank teller helping a customer"
+flashi paint bank-financial --prompt "A watercolor bank at sunset"
 ```
 
 ### `flashi speak [--force] [--lang <lang>]`
 
 Generates audio pronunciations for translated words.
 
-Uses translations from `dist/<lang>/dictionary.jsonl` to generate audio files at `dist/<lang>/audio/<word>.mp3`.
+Uses translations from `dist/<lang>/dictionary.jsonl` to generate audio files at `dist/<lang>/audio/<sense_id>.mp3`.
 
 **Options:**
 - `--lang <lang>` — Only generate audio for this language
@@ -163,7 +167,7 @@ flashi doctor --verbose   # Show debug logs
 
 Starts a local HTTP server serving the `dist/` directory.
 
-Access generated content at `http://localhost:8000`. Images are at `/images/<word>.webp`, audio at `/es/audio/<word>.mp3`, and dictionaries at `/es/dictionary.jsonl`.
+Access generated content at `http://localhost:8000`. Images are at `/images/<sense_id>.webp`, audio at `/es/audio/<sense_id>.mp3`, and dictionaries at `/es/dictionary.jsonl`.
 
 **Examples:**
 ```bash
@@ -172,7 +176,7 @@ flashi serve
 
 ## Configuration
 
-`config.yaml` is created during `flashi init` and has three sections:
+`config.yaml` is created during `flashi init` and configures the generation services and translation behavior:
 
 ```yaml
 text:
@@ -180,11 +184,14 @@ text:
   base_url: http://localhost:11434
   api_key: null
 
+translate:
+  batch_size: 50
+
 pictures:
   model: sdnext
   base_url: http://localhost:7860
   api_key: null
-  base_prompt: "A simple flat vector illustration suitable for a flashcard app, white background, no text: "
+  base_prompt: "A simple flat vector illustration suitable for a flashcard, isolated on a white background, no text. Subject: "
   provider: openai
 
 audio:
@@ -202,7 +209,9 @@ audio:
       voice: alloy
 ```
 
-Each section configures an OpenAI-compatible API endpoint. The `provider` field (used by pictures) tells litellm which provider API format to use for image generation. Set `api_key` if required by your provider.
+The `text`, `pictures`, and `audio` sections configure OpenAI-compatible API endpoints. The `provider` field (used by pictures) tells litellm which provider API format to use for image generation. Set `api_key` if required by your provider.
+
+**Translation batches:** `translate.batch_size` controls how many word senses are sent to the text model in one request and defaults to `50`. Increase it for models with larger context windows or reduce it if responses are truncated. The `flashi translate --batch-size <count>` option overrides the configured value for one run.
 
 **Per-language audio overrides:** The `audio.languages` section lets you customize voice, model, base_url, api_key, and provider per language. When running `flashi speak --lang es`, the language-specific settings merge on top of the base audio config. Any field not specified in the language override falls through to the base config.
 
@@ -212,17 +221,21 @@ Each section configures an OpenAI-compatible API endpoint. The `provider` field 
 
 | Column | Description |
 |--------|-------------|
-| `word` | English slug (e.g. `car`) |
+| `sense_id` | Stable unique sense slug (e.g. `bank-financial`) |
+| `word` | English dictionary form (e.g. `bank`) |
+| `part_of_speech` | `noun`, `verb`, or `adjective` |
+| `definition` | Short English meaning used for disambiguation |
 | `category_code` | Category from `dist/categories.csv` |
 | `level_code` | Level from `dist/levels.csv` |
-| `pictogram_prompt` | Short description for image generation |
+| `image_prompt` | Subject and context for image generation |
+| `image_prompt_mode` | `styled` to add `base_prompt`, or `full` to use the prompt exactly |
 
 ### `dist/<lang>/dictionary.jsonl`
 
 JSONL format (one JSON object per line):
 
 ```json
-{"word": "car", "category_code": "vehicles", "level_code": "beginner", "genre": "masculine", "translation": "coche", "translation_with_article": "el coche"}
+{"sense_id": "car-vehicle", "word": "car", "part_of_speech": "noun", "definition": "a road vehicle", "category_code": "vehicles", "level_code": "beginner", "grammatical_gender": "masculine", "translation": "coche", "translation_with_article": "el coche"}
 ```
 
 ## Architecture

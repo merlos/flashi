@@ -1,6 +1,7 @@
 """Edge-case tests to reach 100% coverage."""
 import json
 import os
+import sys
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -13,6 +14,10 @@ from flashi.commands.paint import run_paint
 from flashi.commands.speak import run_speak
 from flashi.commands.translate import run_translate
 from flashi.commands.serve import run_serve
+
+CAR = {"sense_id": "car-vehicle", "word": "car", "part_of_speech": "noun", "definition": "a road vehicle", "category_code": "vehicles", "level_code": "beginner", "image_prompt": "a car", "image_prompt_mode": "styled"}
+DOG = {"sense_id": "dog-animal", "word": "dog", "part_of_speech": "noun", "definition": "a domesticated canine", "category_code": "animals", "level_code": "beginner", "image_prompt": "a dog", "image_prompt_mode": "styled"}
+DOG_TRANSLATION = {"sense_id": "dog-animal", "word": "dog", "part_of_speech": "noun", "definition": "a domesticated canine", "category_code": "animals", "level_code": "beginner", "grammatical_gender": "masculine", "translation": "perro", "translation_with_article": "el perro"}
 
 
 # --- llm_client.py line 36 (generate_image with api_key) ---
@@ -40,14 +45,12 @@ class TestNewWordsDuplicatesSkipped:
     @patch("flashi.commands.new_words.complete_text")
     def test_duplicates_skipped(self, mock_complete, tmp_project):
         mock_complete.return_value = (
-            "word,category_code,level_code,pictogram_prompt\n"
-            "car,vehicles,beginner,A car\n"
-            "truck,vehicles,beginner,A truck\n"
+            "sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode\n"
+            "car-vehicle,car,noun,a road vehicle,vehicles,beginner,a car,styled\n"
+            "truck-vehicle,truck,noun,a cargo vehicle,vehicles,beginner,a truck,styled\n"
         )
         from flashi.core.csv_utils import write_csv
-        write_csv(os.path.join(tmp_project, "words.csv"),
-                  [{"word": "car", "category_code": "vehicles",
-                    "level_code": "beginner", "pictogram_prompt": "A car"}])
+        write_csv(os.path.join(tmp_project, "words.csv"), [CAR])
         write_csv(os.path.join(tmp_project, "dist", "categories.csv"),
                   [{"code": "vehicles"}])
         write_csv(os.path.join(tmp_project, "dist", "levels.csv"),
@@ -71,12 +74,9 @@ class TestPaintAllImagesExist:
     def test_all_exist(self, mock_gen, tmp_project):
         images_dir = os.path.join(tmp_project, "dist", "images")
         os.makedirs(images_dir)
-        write_csv(os.path.join(tmp_project, "words.csv"), [
-            {"word": "car", "category_code": "vehicles",
-             "level_code": "beginner", "pictogram_prompt": "A car"},
-        ])
+        write_csv(os.path.join(tmp_project, "words.csv"), [CAR])
         # create the image file
-        with open(os.path.join(images_dir, "car.webp"), "wb") as f:
+        with open(os.path.join(images_dir, "car-vehicle.webp"), "wb") as f:
             f.write(b"data")
 
         old_cwd = os.getcwd()
@@ -113,22 +113,14 @@ class TestSpeakWordNotTranslated:
     @patch("flashi.commands.speak.generate_speech")
     def test_skips_untranslated_word(self, mock_speech, tmp_project):
         mock_speech.return_value = b"mp3"
-        write_csv(os.path.join(tmp_project, "words.csv"), [
-            {"word": "car", "category_code": "vehicles",
-             "level_code": "beginner", "pictogram_prompt": "A car"},
-            {"word": "dog", "category_code": "animals",
-             "level_code": "beginner", "pictogram_prompt": "A dog"},
-        ])
+        write_csv(os.path.join(tmp_project, "words.csv"), [CAR, DOG])
         write_csv(os.path.join(tmp_project, "dist", "langs.csv"), [
             {"id": "es", "name": "Español"},
         ])
         es_dir = os.path.join(tmp_project, "dist", "es")
         os.makedirs(es_dir)
         # Only translate dog, not car
-        append_jsonl(os.path.join(es_dir, "dictionary.jsonl"), [
-            {"word": "dog", "category_code": "animals", "level_code": "beginner",
-             "genre": "masculine", "translation": "perro", "translation_with_article": "el perro"},
-        ])
+        append_jsonl(os.path.join(es_dir, "dictionary.jsonl"), [DOG_TRANSLATION])
 
         old_cwd = os.getcwd()
         os.chdir(tmp_project)
@@ -144,14 +136,12 @@ class TestSpeakWordNotTranslated:
 # --- translate.py lines 58-60 (JSON parse failure) ---
 
 class TestTranslateJsonParseFailure:
+    @patch("flashi.commands.translate.warning")
     @patch("flashi.commands.translate.complete_text")
-    def test_skips_on_json_error(self, mock_complete, tmp_project):
+    def test_skips_on_json_error(self, mock_complete, mock_warning, tmp_project):
         mock_complete.return_value = "not valid json at all"
 
-        write_csv(os.path.join(tmp_project, "words.csv"), [
-            {"word": "car", "category_code": "vehicles",
-             "level_code": "beginner", "pictogram_prompt": "A car"},
-        ])
+        write_csv(os.path.join(tmp_project, "words.csv"), [CAR])
         write_csv(os.path.join(tmp_project, "dist", "langs.csv"), [
             {"id": "es", "name": "Español"},
         ])
@@ -165,6 +155,7 @@ class TestTranslateJsonParseFailure:
 
         out_path = os.path.join(tmp_project, "dist", "es", "dictionary.jsonl")
         assert not os.path.exists(out_path)
+        assert mock_warning.call_args.args[0].startswith("[es] Warning:")
 
 
 # --- cli.py command handlers (full invocation) ---
@@ -175,9 +166,9 @@ class TestCliHandlerCoverage:
         from click.testing import CliRunner
         from flashi.cli import cli
         runner = CliRunner()
-        result = runner.invoke(cli, ["translate", "--force", "--lang", "es"])
+        result = runner.invoke(cli, ["translate", "--force", "--lang", "es", "--batch-size", "10"])
         assert result.exit_code == 0
-        mock_run.assert_called_once_with(True, "es")
+        mock_run.assert_called_once_with(True, "es", 10)
 
     @patch("flashi.cli.run_paint")
     def test_paint_command(self, mock_run):
@@ -186,7 +177,7 @@ class TestCliHandlerCoverage:
         runner = CliRunner()
         result = runner.invoke(cli, ["paint", "--force"])
         assert result.exit_code == 0
-        mock_run.assert_called_once_with(True)
+        mock_run.assert_called_once_with(True, None, None, None)
 
     @patch("flashi.cli.run_speak")
     def test_speak_command(self, mock_run):
@@ -237,7 +228,7 @@ class TestMain:
     def test_main_module(self):
         import subprocess
         result = subprocess.run(
-            ["python3.11", "-m", "flashi", "--help"],
+            [sys.executable, "-m", "flashi", "--help"],
             capture_output=True, text=True,
             cwd=os.path.dirname(os.path.dirname(__file__)),
         )

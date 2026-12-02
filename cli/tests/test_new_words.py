@@ -12,9 +12,9 @@ from flashi.commands.new_words import run_new_words, _parse_csv_from_text
 class TestParseCsvFromText:
     def test_parses_csv_block(self):
         text = """Here are the words:
-word,category_code,level_code,pictogram_prompt
-cat,animals,beginner,A cat
-dog,animals,beginner,A dog
+sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode
+cat-animal,cat,noun,a small feline,animals,beginner,a cat,styled
+dog-animal,dog,noun,a domesticated canine,animals,beginner,a dog,styled
 """
         result = _parse_csv_from_text(text)
         assert len(result) == 2
@@ -26,14 +26,14 @@ dog,animals,beginner,A dog
         assert result == []
 
     def test_skips_code_blocks(self):
-        text = """word,category_code,level_code,pictogram_prompt
-```cat,animals,beginner,A cat```"""
+        text = """sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode
+```cat-animal,cat,noun,a small feline,animals,beginner,a cat,styled```"""
         result = _parse_csv_from_text(text)
         assert len(result) == 0
 
     def test_handles_quoted_fields(self):
-        text = """word,category_code,level_code,pictogram_prompt
-"big,red_car",vehicles,beginner,"A big, red car"
+        text = """sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode
+big-red-car,"big,red_car",noun,a car,vehicles,beginner,"a big, red car",styled
 """
         result = _parse_csv_from_text(text)
         assert len(result) == 1
@@ -47,9 +47,9 @@ class TestRunNewWords:
     @patch("flashi.commands.new_words.complete_text")
     def test_generates_and_appends(self, mock_complete, tmp_project):
         mock_complete.return_value = (
-            "word,category_code,level_code,pictogram_prompt\n"
-            "newcar,vehicles,beginner,A new car\n"
-            "newdog,animals,beginner,A new dog\n"
+            "sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode\n"
+            "new-car,newcar,noun,a new car,vehicles,beginner,a new car,styled\n"
+            "new-dog,newdog,noun,a new dog,animals,beginner,a new dog,styled\n"
         )
         # Create words.csv and dist files
         from flashi.core.csv_utils import write_csv
@@ -73,13 +73,14 @@ class TestRunNewWords:
     @patch("flashi.commands.new_words.complete_text")
     def test_deduplicates_existing(self, mock_complete, tmp_project):
         mock_complete.return_value = (
-            "word,category_code,level_code,pictogram_prompt\n"
-            "existingcar,vehicles,beginner,A car\n"
+            "sense_id,word,part_of_speech,definition,category_code,level_code,image_prompt,image_prompt_mode\n"
+            "existing-car,existingcar,noun,a car,vehicles,beginner,a car,styled\n"
         )
         from flashi.core.csv_utils import write_csv
         write_csv(os.path.join(tmp_project, "words.csv"),
-                  [{"word": "existingcar", "category_code": "vehicles",
-                    "level_code": "beginner", "pictogram_prompt": "A car"}])
+                  [{"sense_id": "existing-car", "word": "existingcar", "part_of_speech": "noun",
+                    "definition": "a car", "category_code": "vehicles", "level_code": "beginner",
+                    "image_prompt": "a car", "image_prompt_mode": "styled"}])
         write_csv(os.path.join(tmp_project, "dist", "categories.csv"),
                   [{"code": "vehicles"}])
         write_csv(os.path.join(tmp_project, "dist", "levels.csv"),

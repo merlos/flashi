@@ -105,20 +105,20 @@ class TestAppendJsonl:
 
 
 class TestDeduplicateWords:
-    def test_removes_duplicates_by_word(self):
+    def test_removes_duplicates_by_sense_id(self):
         data = [
-            {"word": "car", "category_code": "a"},
-            {"word": "car", "category_code": "b"},
-            {"word": "dog", "category_code": "a"},
+            {"sense_id": "bank-financial", "word": "bank"},
+            {"sense_id": "bank-financial", "word": "bank"},
+            {"sense_id": "bank-river", "word": "bank"},
         ]
         result = deduplicate_words(data)
         assert len(result) == 2
-        assert result[0]["word"] == "car"
+        assert result[0]["sense_id"] == "bank-financial"
 
     def test_case_insensitive(self):
         data = [
-            {"word": "Car", "category_code": "a"},
-            {"word": "car", "category_code": "b"},
+            {"sense_id": "Car-Vehicle"},
+            {"sense_id": "car-vehicle"},
         ]
         result = deduplicate_words(data)
         assert len(result) == 1
@@ -126,7 +126,7 @@ class TestDeduplicateWords:
     def test_empty_list(self):
         assert deduplicate_words([]) == []
 
-    def test_skips_empty_word(self):
-        data = [{"word": "", "category_code": "a"}, {"word": "dog", "category_code": "b"}]
+    def test_skips_empty_sense_id(self):
+        data = [{"sense_id": ""}, {"sense_id": "dog-animal"}]
         result = deduplicate_words(data)
         assert len(result) == 1

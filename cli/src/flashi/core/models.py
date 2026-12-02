@@ -33,18 +33,26 @@ class Level:
 
 @dataclass
 class Word:
+    sense_id: str
     word: str
+    part_of_speech: str
+    definition: str
     category_code: str
     level_code: str
-    pictogram_prompt: str
+    image_prompt: str
+    image_prompt_mode: str
 
     @classmethod
     def from_dict(cls, d: dict) -> "Word":
         return cls(
+            sense_id=d["sense_id"],
             word=d["word"],
+            part_of_speech=d["part_of_speech"],
+            definition=d["definition"],
             category_code=d["category_code"],
             level_code=d["level_code"],
-            pictogram_prompt=d["pictogram_prompt"],
+            image_prompt=d["image_prompt"],
+            image_prompt_mode=d["image_prompt_mode"],
         )
 
     def to_dict(self) -> dict:
@@ -53,22 +61,28 @@ class Word:
 
 @dataclass
 class Translation:
+    sense_id: str
     word: str
+    part_of_speech: str
+    definition: str
     category_code: str
     level_code: str
-    genre: str
+    grammatical_gender: Optional[str]
     translation: str
-    translation_with_article: str
+    translation_with_article: Optional[str]
 
     @classmethod
     def from_dict(cls, d: dict) -> "Translation":
         return cls(
+            sense_id=d["sense_id"],
             word=d["word"],
+            part_of_speech=d["part_of_speech"],
+            definition=d["definition"],
             category_code=d["category_code"],
             level_code=d["level_code"],
-            genre=d["genre"],
+            grammatical_gender=d.get("grammatical_gender"),
             translation=d["translation"],
-            translation_with_article=d["translation_with_article"],
+            translation_with_article=d.get("translation_with_article"),
         )
 
     def to_dict(self) -> dict:
@@ -143,10 +157,20 @@ class AudioConfig(ModelConfig):
 
 
 @dataclass
+class TranslateConfig:
+    batch_size: int = 50
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "TranslateConfig":
+        return cls(batch_size=d.get("batch_size", 50))
+
+
+@dataclass
 class Config:
     text: ModelConfig = field(default_factory=lambda: ModelConfig(model="", base_url=""))
     pictures: PicturesConfig = field(default_factory=lambda: PicturesConfig(model="", base_url=""))
     audio: AudioConfig = field(default_factory=lambda: AudioConfig(model="", base_url=""))
+    translate: TranslateConfig = field(default_factory=TranslateConfig)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Config":
@@ -154,4 +178,5 @@ class Config:
             text=ModelConfig.from_dict(d.get("text", {})),
             pictures=PicturesConfig.from_dict(d.get("pictures", {})),
             audio=AudioConfig.from_dict(d.get("audio", {})),
+            translate=TranslateConfig.from_dict(d.get("translate", {})),
         )

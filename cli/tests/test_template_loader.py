@@ -21,7 +21,7 @@ class TestLoadCsvTemplate:
     def test_loads_words(self):
         content = load_csv_template("words.csv")
         assert "car" in content
-        assert "word,category_code" in content.splitlines()[0]
+        assert "sense_id,word,part_of_speech,definition" in content.splitlines()[0]
 
     def test_missing_template_raises(self):
         import pytest
@@ -33,18 +33,18 @@ class TestLoadPromptTemplate:
     def test_loads_new_words(self):
         content = load_prompt_template("new_words.txt")
         assert "{categories}" in content
-        assert "{existing_words}" in content
+        assert "{existing_senses}" in content
         assert "{count}" in content
 
     def test_loads_translate(self):
         content = load_prompt_template("translate.txt")
         assert "{target_language}" in content
-        assert "{word}" in content
+        assert "{words_json}" in content
 
     def test_loads_paint(self):
         content = load_prompt_template("paint.txt")
         assert "{base_prompt}" in content
-        assert "{pictogram_prompt}" in content
+        assert "{image_prompt}" in content
 
     def test_loads_speak(self):
         content = load_prompt_template("speak.txt")
